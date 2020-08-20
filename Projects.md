@@ -31,9 +31,9 @@
   - TA is viewing `course_content_history#show`, `xapi_assignment.js` disables editing, highlights, populates fields
 
 ## Project user stories not yet implemented
+- A Designer creates a project in Content Editor. (TBD what that experience is like.)
 - A TA views Fellow's project submissions at the granularity of submission, not input fields. (How to implement TBD.)
 - A Fellow views last previous submission in Canvas. (Where to show link, how to render TBD.)
-- Designer creates project in Content Editor. (TBD what that experience is like.)
 
 ## Tech debt
 
