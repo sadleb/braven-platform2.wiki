@@ -34,6 +34,8 @@
 - A TA views Fellow's project submissions at the granularity of submission, not input fields. (How to implement TBD.)
 - A Fellow views last previous submission in Canvas. (Where to show link, how to render TBD.)
 
+## Designer creates project in Content Editor. (TBD what that experience is like.0
+
 ## Tech debt
 
 Overloaded use of `course_content_histories#show`:
