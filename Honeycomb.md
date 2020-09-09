@@ -1,3 +1,8 @@
+## Viewing Traces
+*TODO*
+
+## Instrumenting Traces
+
 ### Server Side Instrumentation (Rails / Ruby / Beeline)
 *TODO*
 
