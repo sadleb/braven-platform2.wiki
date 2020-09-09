@@ -4,7 +4,7 @@
 ## Instrumenting Traces
 
 ### Server Side Instrumentation (Rails / Ruby / Beeline)
-There docs are pretty good, so just have a look at the examples referenced from the [README](https://github.com/bebraven/platform#honeycomb)
+Their docs are pretty good, so just have a look at the examples referenced from the [README](https://github.com/bebraven/platform#honeycomb)
 
 The auto-instrumented Rails stuff is configured in `config/initializers/honeycomb.rb`
 
