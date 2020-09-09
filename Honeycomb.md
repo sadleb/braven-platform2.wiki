@@ -4,11 +4,9 @@
 ## Instrumenting Traces
 
 ### Server Side Instrumentation (Rails / Ruby / Beeline)
-We use [Honeycomb Beeline](https://docs.honeycomb.io/getting-data-in/ruby/beeline/) to auto-instrument
-a bunch of Rails stuff. Beeline provides utilities to supplement the auto-instrumented stuff. Their docs
-are pretty good, so just have a look at their examples.
+There docs are pretty good, so just have a look at the examples referenced from the [README](https://github.com/bebraven/platform#honeycomb)
 
-The auto-instrumented stuff in configured in `config/initializers/honeycomb.rb`
+The auto-instrumented Rails stuff is configured in `config/initializers/honeycomb.rb`
 
 ### Client Side Instrumentation (Boomerang / Javascript / Proxy)
 We've instrumented our Javascript to measure the page load experience as well as to monitor for
