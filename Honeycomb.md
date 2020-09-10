@@ -1,5 +1,5 @@
 ## Viewing Traces
-*TODO*
+*TODO*: use `trace.trace_id`
 
 ## Instrumenting Traces
 
