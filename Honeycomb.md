@@ -41,3 +41,8 @@ If you just read through their main docs you'll come away with the impression th
 
 ##### Adding manual instrumentation to Boomerang beacons
 As mentioned, we have some JS wrapper classes like `HoneycombXhrSpan` to make it so that you don't need to learn the details of Boomerang, it's plugin architecture, its load and initialization process, etc. If you end up having to get into that, please try and encapsulate what you learn into one of the existing wrappers or a new one that make it easy to get the right information into the right beacon in a way that will translate to a Honeycomb span nicely.
+
+#### Additional Resources
+In addition to the basic docs linked in the overview:
+* I found [this presentation](https://archive.fosdem.org/2020/schedule/event/webperf_boomerang_optimisation/attachments/slides/3750/export/events/attachments/webperf_boomerang_optimisation/slides/3750/Check_Yourself_Before_You_Wreck_Yourself.pdf) on how to make the most of Boomerang VERY useful.
+
