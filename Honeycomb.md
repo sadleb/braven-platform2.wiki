@@ -34,8 +34,8 @@ If you just read through their main docs you'll come away with the impression th
 [HoneycombJsController](https://github.com/bebraven/platform/blob/staging/app/controllers/honeycomb_js_controller.rb) has some pretty extensive comments in there, but high level:
 
 * The original controller that rendered the page with the JS sets a serialized trace `<meta>` element in the HTML.
-* Our custom built Boomerang is looking for that and sends it as a field in every beacon.
-* Middleware adds that to the `X-Honeycomb-Trace` header which Honeycomb Beeline understands.
+* Our custom built Boomerang hosted on S3 is looking for that and sends it as a field in every beacon.
+* Rails middleware adds that to the `X-Honeycomb-Trace` header which Honeycomb Beeline understands.
 * The proxy controller puts all the fields from the beacon into a Honeycomb span and translates some to make it easier to query / troubleshoot.
 * The proxy controller drops down to the underlying `Libhoney` library and manually adjusts the span's duration, parent, and trace in order for it to show up properly in the trace of the original controller.
 
