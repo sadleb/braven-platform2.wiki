@@ -31,7 +31,13 @@ Notably, we've disabled the `Early` plugin used to send information before the i
 If you just read through their main docs you'll come away with the impression that there are different ways to load boomerang and you just need to figure out the right one for your situation. In reality, you're going to have a bad time if you try and figure out the right loading logic yourself. Instead, we just use their [published snippet](https://developer.akamai.com/tools/boomerang/docs/tutorial-loader-snippet.html) and [modify it slightly here](https://github.com/bebraven/platform/blob/staging/app/javascript/packs/boomerang.js). I highly recommend you try and avoid messing with this.
 
 ##### Proxying Boomerang beacons to Honeycomb spans
-[HoneycombJsController](https://github.com/bebraven/platform/blob/staging/app/controllers/honeycomb_js_controller.rb) is where a lot of the magic happens. There are some pretty extensive comments in there, but high level:
+[HoneycombJsController](https://github.com/bebraven/platform/blob/staging/app/controllers/honeycomb_js_controller.rb) has some pretty extensive comments in there, but high level:
 
-* The Honeycomb JS wrapper classes, like `HoneycombXhrSpan` are responsible for making it easy to get information into the right beacon.
-* `HoneycombJsController` is responsible for translating a beacon into a Honeycomb span and making sure it's put in the correct trace.
+* The original controller that rendered the page with the JS sets a serialized trace `<meta>` element in the HTML.
+* Our custom built Boomerang is looking for that and sends it as a field in every beacon.
+* Middleware adds that to the `X-Honeycomb-Trace` header which Honeycomb Beeline understands.
+* The proxy controller puts all the fields from the beacon into a Honeycomb span and translates some to make it easier to query / troubleshoot.
+* The proxy controller drops down to the underlying `Libhoney` library and manually adjusts the span's duration, parent, and trace in order for it to show up properly in the trace of the original controller.
+
+##### Adding manual instrumentation to Boomerang beacons
+As mentioned, we have some JS wrapper classes like `HoneycombXhrSpan` to make it so that you don't need to learn the details of Boomerang, it's plugin architecture, its load and initialization process, etc. If you end up having to get into that, please try and encapsulate what you learn into one of the existing wrappers or a new one that make it easy to get the right information into the right beacon in a way that will translate to a Honeycomb span nicely.
