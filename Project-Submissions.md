@@ -20,6 +20,9 @@ These user stories assume that the project has already been set up as a Canvas a
   - Each submission is an `LTIScore` in Canvas's DB, answers are pulled from Learning Locker LRS
   - TA is viewing `project_submissions#show`, `xapi_assignment.js` disables editing, highlights, populates fields
 
+# User stories not yet implemented
+- A Fellow can view last previous submission in Canvas. (Where to show link, how to render TBD.)
+
 # How it's implemented
 
 See `ProjectSubmissions`.
