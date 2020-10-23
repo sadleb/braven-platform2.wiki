@@ -1,3 +1,11 @@
+# Terminology
+
+A **project submission** is 
+
+# User stories
+
+These user stories assume that the project has already been set up as a Canvas assignment. See [Projects user stories](https://github.com/bebraven/platform/wiki/Projects) for more details.
+
 - A Fellow views and works on a project in a Canvas assignment page
   - Canvas Cloud > Course > Assignments > select the assignment
   - Entries in the project fields are automatically saved in Learning Locker LRS
@@ -11,3 +19,14 @@
   - Shows read-only project with fields highlighted, populated with student's answers
   - Each submission is an `LTIScore` in Canvas's DB, answers are pulled from Learning Locker LRS
   - TA is viewing `project_submissions#show`, `xapi_assignment.js` disables editing, highlights, populates fields
+
+# How it's implemented
+
+See `ProjectSubmissions`.
+
+There are three places project submission data is stored:
+1. Canvas Cloud: has a `line_item` for the project submission so it can appear in Canvas's SpeedGrader for grading purposes (`LTIAdvantageAPI::create_score`)
+2. Learning Locker LRS: stores the responses in the submission (`xapi_assignment.js`)
+3. `project_submissions`: keeps track of when the Fellow submitted (`created_at`) so we can query the LRS to get the Fellow's responses at the time of submission
+
+`ProjectSubmission` is a nested resource of `BaseCourseCustomContentVersion`, where the base course is a `Course` (not a course template) and the custom content version is a `ProjectVersion`. This is because project submissions are always tied to a specific version of a project and that project must be present in a course with actual student enrollments.
