@@ -1,6 +1,8 @@
 # Terminology
 
-A **project submission** is 
+A **project submission** is viewed by a Fellow when they click on a project in the Canvas Assignments page. The submission is created when they click "Submit" on the bottom of the page. 
+
+Project submissions are graded by TAs using Canvas's SpeedGrader.
 
 # User stories
 
