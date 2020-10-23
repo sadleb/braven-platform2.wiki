@@ -1,3 +1,8 @@
+- A Fellow views and works on a project in a Canvas assignment page
+  - Canvas Cloud > Course > Assignments > select the assignment
+  - Entries in the project fields are automatically saved in Learning Locker LRS
+  - Fellow is viewing the `base_course_custom_content_version/{id}/project_submissions#new`
+  - `xapi_assignment.js` sends the `xAPI` statements to Learning Locker (look for `statement` in the network traffic in the developer console)
 - A Fellow creates a project submission from a Canvas assignment page
   - **Submit** creates a submission in Canvas (using the LTI Advantage API's `line_item` and `LTIScore`)
   - Submission creation is handled in `base_course_custom_content_version/{id}/project_submissions#create`
