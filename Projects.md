@@ -12,7 +12,7 @@ Conceptually, a project can be included in a multiple courses (and course templa
 
 An **assignment** is a Canvas concept. It is an **version** of a **project** that belongs to a Canvas course. It is created in Canvas using the Braven LTI Assignment Selection tool. Versions are immutable and created at the time a project is added to a Canvas assignment. It does **not** change when the project is later edited in the Content Editor. This means, for example, the SJSU Fall 2020 Accelerator course's "Design Your Career" project stays the same when we make edits for future courses. 
 
-## Project user stories as currently implemented
+# Project user stories as currently implemented
 
 - A Designer authors and saves a project in [Content Editor](https://platformweb/custom_contents/new)
   - **Don't** use the "Question" content types (e.g., anything that inserts a "Done" button, those were meant for modules)
@@ -30,14 +30,14 @@ An **assignment** is a Canvas concept. It is an **version** of a **project** tha
 
 After saving the Assignment in Canvas, you will be redirected and be looking at a Project Submission page, which Fellows interact with. See [Project Submissions](https://github.com/bebraven/platform/wiki/Project-Submissions) for details.
 
-## Project user stories not yet implemented
+# Project user stories not yet implemented
 - A Designer creates a project in Content Editor.
   - Components needed: https://docs.google.com/document/d/1pW91jTLVPj3IfXif0qbzoLt3gFH_A4Eg-ky5J4dGkuQ
   - Provide a way to set `type` to `"Project"` in the Content Editor UI
   - Remove the publish button **or** have it programmatically create the Canvas assignment (e.g., do the manual steps below)
 - A Fellow can view last previous submission in Canvas. (Where to show link, how to render TBD.)
 
-## How it's implemented
+# How it's implemented
 
 The information we store in `platformdb` is limited to:
 - Project content (e.g., the HTML in `custom_content:body`), which is custom to Braven
@@ -47,13 +47,13 @@ Aside from those pieces of information, Canvas is the source-of-truth for assign
 
 Data model: https://dbdiagram.io/d/5f6e41177da1ea736e2f6328
 
-### Project contents
+## Project contents
 
 A **Project** is implemented using single-table inheritance. It (like a **Survey**) is a **CustomContent** and uses the `custom_contents` table. This allows the Content Editor to operate on a single data model for both projects and surveys. 
 
 A **ProjectVersion** is also implemented using single-table inheritance. It is a **CustomContentVersion**. and uses the `custom_content_versions` table. A version is an immutable snapshot of a project.
 
-### Join table
+## Join table
 
 A **BaseCourse** represents either a **course** or **course template**. See [Courses & Course Templates](https://github.com/bebraven/platform/wiki/Courses-&-Course-Templates) for a more detailed explanation.
 
