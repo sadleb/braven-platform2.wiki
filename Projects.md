@@ -34,14 +34,6 @@ An **assignment** is a Canvas concept. It is an **version** of a **project** tha
   - Entries in the project fields are automatically saved in Learning Locker LRS
   - Fellow is viewing the `base_course_custom_content_version/{id}/project_submissions#new`
   - `xapi_assignment.js` sends the `xAPI` statements to Learning Locker (look for `statement` in the network traffic in the developer console)
-- A Fellow creates a project submission from a Canvas assignment page
-  - **Submit** creates a submission in Canvas (using the LTI Advantage API's `line_item` and `LTIScore`)
-  - Submission creation is handled in `base_course_custom_content_version/{id}/project_submissions#create`
-- A TA views and grades a student's project submission in Canvas grades's SpeedGrader
-  - Canvas Cloud > Course > Grades > SpeedGrader for the assignment
-  - Shows read-only project with fields highlighted, populated with student's answers
-  - Each submission is an `LTIScore` in Canvas's DB, answers are pulled from Learning Locker LRS
-  - TA is viewing `project_submissions#show`, `xapi_assignment.js` disables editing, highlights, populates fields
 
 ## Project user stories not yet implemented
 - A Designer creates a project in Content Editor.
@@ -51,6 +43,12 @@ An **assignment** is a Canvas concept. It is an **version** of a **project** tha
 - A Fellow can view last previous submission in Canvas. (Where to show link, how to render TBD.)
 
 ## How it's implemented
+
+The information we store in `platformdb` is limited to:
+- Project content (e.g., the HTML in `custom_content:body`), which is custom to Braven
+- Any data necessary to create a course from a course template (e.g., `BaseCourseCustomContentVersion`, described below)
+
+Aside from those pieces of information, Canvas is the source-of-truth for assignments. For example, due dates and points possible are stored in Canvas as part of the assignment and not in our database.
 
 Data model: https://dbdiagram.io/d/5f6e41177da1ea736e2f6328
 
