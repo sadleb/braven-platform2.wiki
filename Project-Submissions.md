@@ -8,7 +8,7 @@ Project submissions are graded by TAs using Canvas's SpeedGrader.
 
 These user stories assume that the project has already been set up as a Canvas assignment. See [Projects user stories](https://github.com/bebraven/platform/wiki/Projects) for more details.
 
-- A Fellow views and works on a project in a Canvas assignment page
+- A Fellow views and works on a submission in a Canvas assignment page
   - Canvas Cloud > Course > Assignments > select the assignment
   - Entries in the project fields are automatically saved in Learning Locker LRS
   - Fellow is viewing the `base_course_custom_content_version/{id}/project_submissions#new`
