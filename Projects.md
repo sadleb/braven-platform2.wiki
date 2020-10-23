@@ -1,4 +1,4 @@
-# Terminology (project vs. assignment)
+# Terminology
 
 A **project** is a Braven concept. It is an interactive form that Fellows fill out and receive a grade for. It is created by Braven designers using our custom Content Editor.
 
@@ -12,7 +12,7 @@ Conceptually, a project can be included in a multiple courses (and course templa
 
 An **assignment** is a Canvas concept. It is an **version** of a **project** that belongs to a Canvas course. It is created in Canvas using the Braven LTI Assignment Selection tool. Versions are immutable and created at the time a project is added to a Canvas assignment. It does **not** change when the project is later edited in the Content Editor. This means, for example, the SJSU Fall 2020 Accelerator course's "Design Your Career" project stays the same when we make edits for future courses. 
 
-# Project user stories as currently implemented
+# User stories
 
 - A Designer authors and saves a project in [Content Editor](https://platformweb/custom_contents/new)
   - **Don't** use the "Question" content types (e.g., anything that inserts a "Done" button, those were meant for modules)
@@ -30,7 +30,7 @@ An **assignment** is a Canvas concept. It is an **version** of a **project** tha
 
 After saving the Assignment in Canvas, you will be redirected and be looking at a Project Submission page, which Fellows interact with. See [Project Submissions](https://github.com/bebraven/platform/wiki/Project-Submissions) for details.
 
-# Project user stories not yet implemented
+# User stories not yet implemented
 - A Designer creates a project in Content Editor.
   - Components needed: https://docs.google.com/document/d/1pW91jTLVPj3IfXif0qbzoLt3gFH_A4Eg-ky5J4dGkuQ
   - Provide a way to set `type` to `"Project"` in the Content Editor UI
