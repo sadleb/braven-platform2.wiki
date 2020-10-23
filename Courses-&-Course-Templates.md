@@ -2,7 +2,7 @@
 
 A **course template** contains all of the content (e.g., modules, [projects](https://github.com/bebraven/platform/wiki/Projects), etc.) for a course. It does **not** contain any enrollments or temporal information (e.g., due dates). 
 
-A **course** is created from a template and contains a copy of the template's contents. The contents of a course, after it is copies from the template and configured, is **immutable**. A course, in addition to its contents, has people enrolled in it, sections that people belong to, and also information pertinent to a specific run of the course (e.g., assignment due dates, [project submissions](https://github.com/bebraven/platform/wiki/Project-Submissions), grades).
+A **course** is created from a template and contains a copy of the template's contents. The **contents** of a course, after it is copied from the template and configured, are **immutable**. A course, in addition to its contents, has people enrolled in it, sections that people belong to, and also information pertinent to a specific run of the course (e.g., assignment due dates, [project submissions](https://github.com/bebraven/platform/wiki/Project-Submissions), grades).
 
 Both courses and course templates are built using **Canvas courses** in braven.instructure.com. Canvas itself does **not** distinguish between courses and course templates. 
 
