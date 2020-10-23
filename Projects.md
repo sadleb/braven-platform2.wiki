@@ -52,10 +52,18 @@ An **assignment** is a Canvas concept. It is an **version** of a **project** tha
 
 ## How it's implemented
 
-- Data model: https://dbdiagram.io/d/5f6e41177da1ea736e2f6328
+Data model: https://dbdiagram.io/d/5f6e41177da1ea736e2f6328
 
-A **Project** is implemented using single-table inheritance. It (like a **Survey**) is a **CustomContent** and uses the `custom_contents` table. 
+### Project contents
 
-A **ProjectVersion** is also implemented using single-table inheritance. It is a **CustomContentVersion**. and uses the `custom_content_versions` table. A version is an immutable snapshot of a project. 
+A **Project** is implemented using single-table inheritance. It (like a **Survey**) is a **CustomContent** and uses the `custom_contents` table. This allows the Content Editor to operate on a single data model for both projects and surveys. 
 
-Because a version of a project can be in multiple courses/course templates, we need a join table, `base_course_custom_content_versions`, to keep track of the mapping. 
+A **ProjectVersion** is also implemented using single-table inheritance. It is a **CustomContentVersion**. and uses the `custom_content_versions` table. A version is an immutable snapshot of a project.
+
+### Join table
+
+A **BaseCourse** represents either a **course** or **course template**. 
+
+A **CustomContentVersion** represents a **version** of either a **project** or **survey**.
+
+A **BaseCourseCustomContentVersion** is an entry in the `base_course_custom_content_versions` join table, which tells us which project versions/survey versions are in which courses/templates. Conceptually, this model is a Canvas assignment because it is a specific **version** of a project/survey in a specific Canvas course (which is either a Braven course or Braven course template). Because this is a many-to-many relationship, we need a join table to keep track of the mappings in order to be able to create a course by copying an existing course template with assignments set up in it. 
