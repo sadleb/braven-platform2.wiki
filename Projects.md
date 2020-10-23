@@ -35,7 +35,6 @@ After saving the Assignment in Canvas, you will be redirected and be looking at 
   - Components needed: https://docs.google.com/document/d/1pW91jTLVPj3IfXif0qbzoLt3gFH_A4Eg-ky5J4dGkuQ
   - Provide a way to set `type` to `"Project"` in the Content Editor UI
   - Remove the publish button **or** have it programmatically create the Canvas assignment (e.g., do the manual steps below)
-- A Fellow can view last previous submission in Canvas. (Where to show link, how to render TBD.)
 
 # How it's implemented
 
