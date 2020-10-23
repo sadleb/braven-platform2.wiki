@@ -1,6 +1,4 @@
-# Projects
-
-## Terminology: Project vs. Assignment
+# Terminology (project vs. assignment)
 
 A **project** is a Braven concept. It is an interactive form that Fellows fill out and receive a grade for. It is created by Braven designers using our custom Content Editor.
 
@@ -57,7 +55,7 @@ A **ProjectVersion** is also implemented using single-table inheritance. It is a
 
 ### Join table
 
-A **BaseCourse** represents either a **course** or **course template**. 
+A **BaseCourse** represents either a **course** or **course template**. See [Courses & Course Templates](https://github.com/bebraven/platform/wiki/Courses-&-Course-Templates) for a more detailed explanation.
 
 A **CustomContentVersion** represents a **version** of either a **project** or **survey**.
 
