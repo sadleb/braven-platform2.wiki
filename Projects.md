@@ -29,11 +29,8 @@ An **assignment** is a Canvas concept. It is an **version** of a **project** tha
   - **URL** field gets filled in with the `base_course_custom_content_version/{id}/project_submissions#new` URL (e.g., a new submission for the version of the project tied to the course)
   - **Save** creates the Canvas Assignment
   - **Publish** makes the Canvas Assignment visible to Fellows
-- A Fellow views and works on a project in a Canvas assignment page
-  - Canvas Cloud > Course > Assignments > select the assignment
-  - Entries in the project fields are automatically saved in Learning Locker LRS
-  - Fellow is viewing the `base_course_custom_content_version/{id}/project_submissions#new`
-  - `xapi_assignment.js` sends the `xAPI` statements to Learning Locker (look for `statement` in the network traffic in the developer console)
+
+After saving the Assignment in Canvas, you will be redirected and be looking at a Project Submission page, which Fellows interact with. See [Project Submissions](https://github.com/bebraven/platform/wiki/Project-Submissions) for details.
 
 ## Project user stories not yet implemented
 - A Designer creates a project in Content Editor.
