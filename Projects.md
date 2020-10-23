@@ -12,7 +12,7 @@ Examples of projects are:
 
 Conceptually, a project can be included in a multiple courses (and course templates). For example, "Design Your Career" is in the Accelerator 15 Week and 10 week course templates. It is a project in the SJSU Fall 2020 Fall Accelerator, Rutgers 2020 Spring Accelerator, etc., courses. 
 
-An **assignment** is a Canvas concept. It is an **version** of a **project** that belongs to a Canvas course. It is created in Canvas using the Braven LTI Assignment Selection tool. Versions are immutable and created at the time a project is added to a Canvas assignment. It does **not** change when the project is later edited in the Content Editor. This means, for example, the SJSU Fall 2020 Accelerator course's "Design Your Career" project stays the same when we make edits for future courses. An assignment also contains the due date and points possible. 
+An **assignment** is a Canvas concept. It is an **version** of a **project** that belongs to a Canvas course. It is created in Canvas using the Braven LTI Assignment Selection tool. Versions are immutable and created at the time a project is added to a Canvas assignment. It does **not** change when the project is later edited in the Content Editor. This means, for example, the SJSU Fall 2020 Accelerator course's "Design Your Career" project stays the same when we make edits for future courses. 
 
 ## Project user stories as currently implemented
 
@@ -34,7 +34,7 @@ An **assignment** is a Canvas concept. It is an **version** of a **project** tha
   - Entries in the project fields are automatically saved in Learning Locker LRS
   - Fellow is viewing the `base_course_custom_content_version/{id}/project_submissions#new`
   - `xapi_assignment.js` sends the `xAPI` statements to Learning Locker (look for `statement` in the network traffic in the developer console)
-- A Fellow submits a project from a Canvas assignment page
+- A Fellow creates a project submission from a Canvas assignment page
   - **Submit** creates a submission in Canvas (using the LTI Advantage API's `line_item` and `LTIScore`)
   - Submission creation is handled in `base_course_custom_content_version/{id}/project_submissions#create`
 - A TA views and grades a student's project submission in Canvas grades's SpeedGrader
