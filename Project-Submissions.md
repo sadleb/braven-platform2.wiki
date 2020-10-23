@@ -1,0 +1,8 @@
+- A Fellow creates a project submission from a Canvas assignment page
+  - **Submit** creates a submission in Canvas (using the LTI Advantage API's `line_item` and `LTIScore`)
+  - Submission creation is handled in `base_course_custom_content_version/{id}/project_submissions#create`
+- A TA views and grades a student's project submission in Canvas grades's SpeedGrader
+  - Canvas Cloud > Course > Grades > SpeedGrader for the assignment
+  - Shows read-only project with fields highlighted, populated with student's answers
+  - Each submission is an `LTIScore` in Canvas's DB, answers are pulled from Learning Locker LRS
+  - TA is viewing `project_submissions#show`, `xapi_assignment.js` disables editing, highlights, populates fields
