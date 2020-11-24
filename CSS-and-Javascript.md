@@ -16,7 +16,7 @@ Javascript. We use Webpacker to bundle Javascript. But a lot of our Javascript i
 from `node.js` packages which have their own CSS (and other assets).
 
 So put all custom CSS, images, etc into `app/assets` and put all Javascript in `app/javascript`
-but import CSS from `node.js` packages in `app/javascript/stylesheets`. More details below,
+- but you can import CSS from `node.js` packages in `app/javascript/stylesheets`. More details below,
 but this article does a decent job of talking about Sprockets vs Webpacker in Rails:
 https://rossta.net/blog/why-does-rails-install-both-webpacker-and-sprockets.html 
 
