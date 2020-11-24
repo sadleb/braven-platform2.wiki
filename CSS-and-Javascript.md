@@ -3,8 +3,10 @@
 Wondering "where do I put my CSS and Javascript?" This page is for you!
 
 It's a little confusing, so it's worth writing up. The golden rule:
+
 1. CSS (and images, fonts, etc) go in `app/assets`
-2 Javascript goes in `app/javascript`
+
+1. Javascript goes in `app/javascript`
 
 That's not confusing... what are you talking about?
 
