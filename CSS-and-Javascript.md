@@ -21,14 +21,19 @@ but this article does a decent job of talking about Sprockets vs Webpacker in Ra
 https://rossta.net/blog/why-does-rails-install-both-webpacker-and-sprockets.html 
 
 # CSS
+Here is an overview of where our CSS lives and how it's structured. First we need to talk about layouts.
 
 ## Layouts
-**TODO:** talk about what a layout is Each layout is responsible for specifying all of the separate CSS files needed for the various features used in that layout into a single CSS file on production. These are all in `app/assets/stylesheets/layouts`. We currently have 5 layouts:
+A layout is just that. It lays things out. Think of them as the core navigation for a page. Does it have a navigation bar at the top or on the side? Does it split the page into a sidebar and a main pane? Does it just have a single page that you scroll down? etc. 
+
+In Rails, each layout is responsible for specifying all of the CSS and Javascript files that are needed. These are all in `app/assets/stylesheets/layouts`.
+
+Most web applications have one or two layouts. We have 5 (actually 4)! Head over to `app/views/layouts` to see them. Here is an overview:
 
 ### application:
-The default layout applied to all controllers and all other layouts. This
-serves as the root for anything that is common across our entire application.
-Generally, you shouldn't be using it directly.
+The default layout applied to all controllers and all other layouts. This isn't a real layout. It
+is the root of all others and just adds the global stylesheets and Javascript. Generally, your controller
+shouldn't use this layout directly.
 
 ### admin
 All our admin pages linked from the home controller. Has staff admin tools and logout button in the navbar.
@@ -36,10 +41,9 @@ All our admin pages linked from the home controller. Has staff admin tools and l
 ### accounts
 All pages used for account access and management by an end-user. E.g. signup, forgot password, sign-in, etc.
 Has a top navbar and footer that match the branding of https://bebraven.org
-**TODO** Rename to account_access or something more better?
 
 ### lti_canvas
-All pages shown inside Canvas inside an iframe as part of our LTI Extension. It's a very basic, single pane, vertical layout
+All pages shown inside an iframe in Canvas as part of our LTI Extension. It's a very basic, single pane, vertical layout
 
 ### content_editor
 Our custom Content Editor with a right sidebar, two top tabs, a burger menu to select content, and a Save button in the navbar
