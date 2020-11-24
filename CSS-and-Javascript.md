@@ -12,8 +12,8 @@ That's not confusing... what are you talking about?
 
 Welp, it turns out there is some CSS (and images, etc) in `app/javascript`. You see,
 we use the Rails Sprockets pipeline to bundle all assets, with the *exception* of 
-Javascript. We use Webpacker to bundle Javascript. But a lot of our Javascript c
-from `node.js` packages which have their own CSS.
+Javascript. We use Webpacker to bundle Javascript. But a lot of our Javascript is
+from `node.js` packages which have their own CSS (and other assets).
 
 So put all custom CSS, images, etc into `app/assets` and put all Javascript in `app/javascript`
 but import CSS from `node.js` packages in `app/javascript/stylesheets`. More details below,
