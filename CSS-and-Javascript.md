@@ -10,7 +10,7 @@ It's a little confusing, so it's worth writing up. The golden rule:
 
 That's not confusing... what are you talking about?
 
-Welp, turns out there is some CSS (and images, etc) in `app/javascript`. You see
+Welp, it turns out there is some CSS (and images, etc) in `app/javascript`. You see,
 we use the Rails Sprockets pipeline to bundle all assets, with the *exception* of 
 Javascript. We use Webpacker to bundle Javascript. But a lot of our Javascript c
 from `node.js` packages which have their own CSS.
