@@ -52,6 +52,8 @@ Ok, so we have 5 layouts (actually 4) over in `app/views/layouts` that actually 
 
 ### So where do I put my CSS?
 
+**Is it only used for a single controller?** - put it in `app/assets/stylesheets/<your_controller>`
+
 **TODO** talk about the `shared` dir for things that can be used across different layouts. Esp. `style.css` which
 is where our Braven branding common styles, like fonts, should go that apply to all HTML elements. Don't put things that target a particular class or ID in here.
 
