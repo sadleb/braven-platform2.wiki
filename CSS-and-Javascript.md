@@ -60,6 +60,8 @@ is where our Braven branding common styles, like fonts, should go that apply to 
 **TODO** talk about how all CSS targeted at a particular controller will go at the top level of
 app/assets/stylesheets and be named to match the controller.
 
+**TODO** talk about react. Where does that CSS go?
+
 # Javascript
 **TODO**
 
