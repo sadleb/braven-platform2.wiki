@@ -1,13 +1,21 @@
 # Overview
 
-We use the Rails Sprockets pipeline to bundle all assets, 
-with the *exception* of Javascript. In other words: all custom
-CSS, images, etc should go somewhere in the `app/assets` directory.
+Wondering "where do I put my CSS and Javascript?" This page is for you!
 
-We use Webpacker to bundle all Javascript. All javascript should go
-in `app/javascript`
+It's a little confusing, so it's worth writing up. The golden rule:
+1. CSS (and images, fonts, etc) go in `app/assets`
+2 Javascript goes in `app/javascript`
 
-This article does a decent job of talking about Sprockets vs Webpacker in Rails:
+That's not confusing... what are you talking about?
+
+Welp, turns out there is some CSS (and images, etc) in `app/javascript`. You see
+we use the Rails Sprockets pipeline to bundle all assets, with the *exception* of 
+Javascript. We use Webpacker to bundle Javascript. But a lot of our Javascript c
+from `node.js` packages which have their own CSS.
+
+So put all custom CSS, images, etc into `app/assets` and put all Javascript in `app/javascript`
+but import CSS from `node.js` packages in `app/javascript/stylesheets`. More details below,
+but this article does a decent job of talking about Sprockets vs Webpacker in Rails:
 https://rossta.net/blog/why-does-rails-install-both-webpacker-and-sprockets.html 
 
 # CSS
