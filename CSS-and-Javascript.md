@@ -13,31 +13,28 @@ https://rossta.net/blog/why-does-rails-install-both-webpacker-and-sprockets.html
 # CSS
 
 ## Layouts
-We currently have 5 layouts:
-**TODO:** talk about what a layout is
+**TODO:** talk about what a layout is Each layout is responsible for specifying all of the separate CSS files needed for the various features used in that layout into a single CSS file on production. These are all in `app/assets/stylesheets/layouts`. We currently have 5 layouts:
 
-#### application:
+### application:
 The default layout applied to all controllers and all other layouts. This
 serves as the root for anything that is common across our entire application.
 Generally, you shouldn't be using it directly.
 
-#### admin
+### admin
 All our admin pages linked from the home controller. Has staff admin tools and logout button in the navbar.
 
-#### accounts
+### accounts
 All pages used for account access and management by an end-user. E.g. signup, forgot password, sign-in, etc.
 Has a top navbar and footer that match the branding of https://bebraven.org
 **TODO** Rename to account_access or something more better?
 
-#### lti_canvas
+### lti_canvas
 All pages shown inside Canvas inside an iframe as part of our LTI Extension. It's a very basic, single pane, vertical layout
 
-#### content_editor
+### content_editor
 Our custom Content Editor with a right sidebar, two top tabs, a burger menu to select content, and a Save button in the navbar
 
-
-Each layout is responsible for specifying all of the separate CSS files needed for the various features used in that layout into a single CSS file on production. These are all in `app/assets/stylesheets/layouts`. 
-
+## Structure
 **TODO** talk about the `shared` dir for things that can be used across different layouts. Esp. `style.css` which
 is where our Braven branding common styles, like fonts, should go that apply to all HTML elements. Don't put things that target a particular class or ID in here.
 
