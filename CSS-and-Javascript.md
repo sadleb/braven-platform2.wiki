@@ -50,7 +50,7 @@ Our custom Content Editor with a right sidebar, two top tabs, a burger menu to s
 ## Structure
 Ok, so we have 5 layouts (actually 4) over in `app/views/layouts` that actually layout the HTML. Each layout links in the corresponding stylesheet for it found over in `app/assets/stylesheets/layouts` and each layout stylesheet is responsible for specifying all of the other component stylesheets that are bundled together into a single CSS file for production.
 
-So where do I put my CSS?
+### So where do I put my CSS?
 
 **TODO** talk about the `shared` dir for things that can be used across different layouts. Esp. `style.css` which
 is where our Braven branding common styles, like fonts, should go that apply to all HTML elements. Don't put things that target a particular class or ID in here.
