@@ -53,7 +53,7 @@ Ok, so we have 5 layouts (actually 4) over in `app/views/layouts` that actually 
 ### So where do I put my CSS?
 
 * **Is it only used for a single controller?**: `app/assets/stylesheets/<your_controller>`
-* **Is it only used for a single Reach component?**: **TODO: where?**
+* **Is it only used for a single Reach component?**: TODO: where?
 * **Is it used for an entire layout?**: `app/assets/stylesheets/layouts/<the_layout>`
 * **Is it used by multiple controllers or layouts?**: `app/assets/stylesheets/shared/_<the_name>` and then `@import` it where you need it
 * **Is it used everywhere, targeting a class or id?**: `app/assets/stylesheets/layouts/application.scss`
