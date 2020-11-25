@@ -52,21 +52,16 @@ Ok, so we have 5 layouts (actually 4) over in `app/views/layouts` that actually 
 
 ### So where do I put my CSS?
 
-**Is it only used for a single controller?** - put it in `app/assets/stylesheets/<your_controller>`
-
-**TODO** talk about the `shared` dir for things that can be used across different layouts. Esp. `style.css` which
-is where our Braven branding common styles, like fonts, should go that apply to all HTML elements. Don't put things that target a particular class or ID in here.
-
-**TODO** talk about how all CSS targeted at a particular controller will go at the top level of
-app/assets/stylesheets and be named to match the controller.
-
-**TODO** talk about react. Where does that CSS go?
+* **Is it only used for a single controller?**: put it in `app/assets/stylesheets/<your_controller>`
+* **Is it only used for a single Reach component?**: put it in **TODO: where?**
+* **Is it used for an entire layout?**: put it in `app/assets/stylesheets/layouts/<the_layout>`
+* **Is it used by multiple controllers or layouts?**: put it in `app/assets/stylesheets/shared/`_<the_name>` and then `@import` it where you need it
+* **Is it used everywhere, targeting a class or id?**: put it in `app/assets/stylesheets/layouts/application.scss`
+* **Is it a general style, used everywhere, for an HTML element (not a class or id)?**: put it in `app/assets/stylesheets/shared/style.scss`
+* **Is it part of a node.js package?**: put it in `app/javascript/stylesheets/<the_pack_tag>` and use `stylesheet_pack_tag` to link it from somewhere in `app/views`
 
 # Javascript
-**TODO**
+**TODO**: talk about how to organize the JS.
 
-A note about `app/javascript/stylesheets/application.scss` - all custom
-CSS should go in `app/assets` however some node.js modules have their own
-CSS and other assets. This file lets us import their CSS. In order to use it,
-you must use a `stylesheet_pack_tag` instead of a `stylesheet_link_tag` (Sprockets pipeline)
-in your view or layout.
+As mentioned before all custom CSS should go in `app/assets` however, some `node.js` modules have their own
+CSS and other assets. Expose this by `@import`ing it from something in `app/javascript/stylesheets/` and then linking in that stylesheet using  `stylesheet_pack_tag` instead of a `stylesheet_link_tag` in your view or layout.
