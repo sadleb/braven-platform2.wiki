@@ -52,13 +52,13 @@ Ok, so we have 5 layouts (actually 4) over in `app/views/layouts` that actually 
 
 ### So where do I put my CSS?
 
-* **Is it only used for a single controller?**: put it in `app/assets/stylesheets/<your_controller>`
-* **Is it only used for a single Reach component?**: put it in **TODO: where?**
-* **Is it used for an entire layout?**: put it in `app/assets/stylesheets/layouts/<the_layout>`
-* **Is it used by multiple controllers or layouts?**: put it in `app/assets/stylesheets/shared/`_<the_name>` and then `@import` it where you need it
-* **Is it used everywhere, targeting a class or id?**: put it in `app/assets/stylesheets/layouts/application.scss`
-* **Is it a general style, used everywhere, for an HTML element (not a class or id)?**: put it in `app/assets/stylesheets/shared/style.scss`
-* **Is it part of a node.js package?**: put it in `app/javascript/stylesheets/<the_pack_tag>` and use `stylesheet_pack_tag` to link it from somewhere in `app/views`
+* **Is it only used for a single controller?**: `app/assets/stylesheets/<your_controller>`
+* **Is it only used for a single Reach component?**: **TODO: where?**
+* **Is it used for an entire layout?**: `app/assets/stylesheets/layouts/<the_layout>`
+* **Is it used by multiple controllers or layouts?**: `app/assets/stylesheets/shared/_<the_name>` and then `@import` it where you need it
+* **Is it used everywhere, targeting a class or id?**: `app/assets/stylesheets/layouts/application.scss`
+* **Is it a general style, used everywhere, for an HTML element (not a class or id)?**: `app/assets/stylesheets/shared/style.scss`
+* **Is it part of a node.js package?**: `app/javascript/stylesheets/<the_pack_tag>` and use `stylesheet_pack_tag` to link it from somewhere in `app/views`
 
 # Javascript
 **TODO**: talk about how to organize the JS.
