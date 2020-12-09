@@ -1,5 +1,6 @@
-# OBSOLETE soon - we’re going to get rid of this concept and replacing with Launched vs Unlaunched courses
+# OBSOLETE - we got rid of this concept and replaced it with Launched vs Unlaunched courses
 
+--------------
 # Terminology
 
 A **course template** contains all of the content (e.g., modules, [projects](https://github.com/bebraven/platform/wiki/Projects), etc.) for a course. It does **not** contain any enrollments or temporal information (e.g., due dates). Examples of course templates are:
