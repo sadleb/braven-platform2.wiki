@@ -1,4 +1,4 @@
-# OBSOLETE soon - we’re going to get rid of this concept 
+# OBSOLETE soon - we’re going to get rid of this concept and replacing with Launched vs Unlaunched courses
 
 # Terminology
 
