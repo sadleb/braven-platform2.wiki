@@ -34,7 +34,6 @@ See branch [`highlander-attendance-react`](https://github.com/bebraven/platform/
   - Modules (user interaction complexity is handled by Rise360, probably no need for additional React wrapper complexity)
   - Submission confirmation pages (no dynamic user interaction to support, probably no need for React overhead, just use ERB)
 
-
 # Development
 
 ## Tools
@@ -56,7 +55,7 @@ The React docs describe a development process in detail [here](https://reactjs.o
   - Add `<%= javascript_pack_tag 'my_component_name' %>` to your layout file
   - Make sure the layout file also has `<%= javascript_pack_tag 'server_rendering' %>` in it
   - If the component is not referenced in ERB, you don't need to do this.
-  - Add the route/controller/view and in the view do: <%= react_component 'MyComponentName', { state: @lti_launch.state, ... } %>
+  - Add the route/controller/view and in the view do: `<%= react_component 'MyComponentName', { state: @lti_launch.state, ... } %>`
 - Go to Canvas and launch the view and verify that it renders.
   - You'll have to do the usual Canvas setup with developer keys and LTI placements to do this.
   - If you don't want to deal with Canvas, you can omit the LTI-related code in your controller and the access endpoint directly in your browser. Once things are working on `platformweb`, you can then port it to Canvas by adding `:set_lti_launch`, `:is_sessionless_lti_launch`, `@lti_state`, etc. back into your controller. The advantage with this approach is that you know the rendering/data fetching works and any issues from the port has to be with the LTI state and Canvas. The major disadvantage is that you might find out something that works in all-`platformweb` land doesn't work (e.g, cross-origin issues, etc.) and you might have to change your code significantly to deal with the Canvas-to-platformweb issues.
