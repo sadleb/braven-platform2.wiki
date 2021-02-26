@@ -49,7 +49,7 @@ The React docs describe a development process in detail [here](https://reactjs.o
   - I doodle something on paper, draw circles, and write names, similar to this [example](https://reactjs.org/docs/thinking-in-react.html#step-1-break-the-ui-into-a-component-hierarchy)
   - But you can get as fancy as making actual mocks and generating code using tools like [Storybook](https://storybook.js.org/)
 - Write skeleton code for React component hierarchy
-  - `render()` in each returns something simple like `<p>MyComponentName</p>`
+  - `render()` in each returns something simple like `<p>"MyComponentName"</p>`
 - For your top-level component that will be used in the ERB file:
   - Add `app/javascript/packs/my_component_name.js`
   - Add `<%= javascript_pack_tag 'my_component_name' %>` to your layout file
