@@ -94,37 +94,35 @@ The React docs describe a development process in detail [here](https://reactjs.o
 
 These are patterns commonly seen in example code and tutorials online, but don't always fit our application needs.
 
-## Routing
+### Routing
 
 - **Pattern**: top-level component be a `<Router>` and with `<Route exact path='/somePath' component={MyComponent} />` entries to go from a path to a component, see `class App` [here](https://ericlondon.com/2019/01/13/rails-5-api-react-bootstrap-crud-example.html)
 - **Code smell**: your feature doesn't need to render a completely different component, just update itself (e.g., your feature only supports a subset of `CRUD`, typically read/update and we're don't need to render a totally different thing for create/after destroy)
 - **Fix**: typically [conditional rendering](https://reactjs.org/docs/conditional-rendering.html) is enough for our features
 
-## Don't initialize `state` from `props`
+### Don't initialize `state` from `props`
 
 - **Pattern**: This is an anti-pattern that the React docs and lots of online sources [warn you against](https://reactjs.org/docs/react-component.html#constructor).
 - **Code smell**: If your UI is behaving strangely because `state` is getting a weird value, this is a pretty common cause.
 - **Fix**: Here's an [example](https://medium.com/@justintulk/react-anti-patterns-props-in-initial-state-28687846cc2e) where the author thinks it's okay to do this, e.g. initial value only. Also, rename `prop` to `initialProp` to make it more obvious what's going on.
 
-## Wrapper `React.Component`s
-
-- **Pattern**: Separate `<MyComponentContainer>` data and `<MyComponent>` presentation components (see [[1]](https://gist.github.com/chantastic/fc9e3853464dffdb1e3c) and [[2]](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) for details)
-- **Ideal use case**: When your React UI, Rails model, JSON API pretty much have a 1:1 mapping between the `<input>` elements, model attribute, and controller actions and the model itself is fairly simple.
-- **Code smell**: Many levels of abstraction by way of wrapper components (for handling network requests, `<input>` fields, user-generated events) around the component that handles the actual rendering. The React docs describe this was ["wrapper hell"](https://reactjs.org/docs/hooks-intro.html#its-hard-to-reuse-stateful-logic-between-components).
-- **Fix**: In practice, I find this usually means I should change my JSON API, either by moving the routes/controllers so they make sense, or by changing the JSON data inputs/outputs to make it easier for the component to (de-)serialize data. This is why React started supporting [hooks](https://reactjs.org/docs/hooks-intro.htm). 
-
-## Separate `Api` namespace for JSON API used by React components
+### Separate `Api` namespace for JSON API used by React components
 
 - **Pattern**: `class Api::SomethingsController < ApplicationController` is what you'll find in most example code (see [1](https://ericlondon.com/2019/01/13/rails-5-api-react-bootstrap-crud-example.html), [2](https://www.nopio.com/blog/react-rails-part-1-tutorial/)]
 - **Ideal use case**: Obvious CRUD/REST interface.
 - **Code smell**: Copying code from existing non-API controller.
 - **Fix**: In our case, if there's an existing ERB UI implementation we're replacing with a React UI, we can rewrite/refactor the existing controller. We probably don't really need the `Api` namespace, since all the JSON API calls come internally from our React components.
 
-## Controlled components for handling form inputs
+### Wrapper `React.Component`s
+
+- **Pattern**: Separate `<MyComponentContainer>` data and `<MyComponent>` presentation components (see [[1]](https://gist.github.com/chantastic/fc9e3853464dffdb1e3c) and [[2]](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) for details)
+- **Ideal use case**: When your React UI, Rails model, JSON API pretty much have a 1:1 mapping between the `<input>` elements, model attribute, and controller actions and the model itself is fairly simple.
+- **Code smell**: Many levels of abstraction by way of wrapper components (for handling network requests, `<input>` fields, user-generated events) around the component that handles the actual rendering. The React docs describe this was ["wrapper hell"](https://reactjs.org/docs/hooks-intro.html#its-hard-to-reuse-stateful-logic-between-components).
+- **Fix**: In practice, I find this usually means I should change my JSON API, either by moving the routes/controllers so they make sense, or by changing the JSON data inputs/outputs to make it easier for the component to (de-)serialize data. This is why React started supporting [hooks](https://reactjs.org/docs/hooks-intro.htm). 
+
+### Controlled components for handling form inputs
 
 - **Pattern**: Input values are tracked by component `state` (see https://reactjs.org/docs/forms.html#controlled-components)
 - **Ideal use case**: Not a lot of inputs (and therefore not a lot of state), no fancy validation
 - **Code smell**: a lot of callback handlers passed into the child component by the parent
 - **Fix**: use [`ref`](https://reactjs.org/docs/uncontrolled-components.html), e.g. uncontrolled components, there are also libraries like [Formik](https://formik.org/), `react-form-hook`(https://react-hook-form.com/get-started) that you can investigate
-
-
