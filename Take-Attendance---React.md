@@ -1,14 +1,13 @@
 
 # Take Attendance example code
-- See branch [`highlander-attendance-react`](https://github.com/bebraven/platform/compare/highlander...highlander-attendance-react?expand=1)
-- Working prototype implemented as a `React.Component` class
-  - Squash commits from beginning of branch to commit [`065b30b`](https://github.com/bebraven/platform/commit/065b30bc0b162cf74524dd5f914c2cb548473478)
-- Converting from `TakeAttendanceApplication` component class to use React Hooks:
-  - `useState` conversion at commit [`f31954b`](https://github.com/bebraven/platform/commit/f31954bfccbe79e512a12d2d045f63edb73d11fd)
-  - `useEffect` conversion at commit [`
+
+See branch [`highlander-attendance-react`](https://github.com/bebraven/platform/compare/highlander...highlander-attendance-react?expand=1)
+
+## React concepts in code
+- `React.Component` class: commits from beginning of branch to commit [`065b30b`]
+- Hooks: `useState` [`f31954b`](https://github.com/bebraven/platform/commit/f31954bfccbe79e512a12d2d045f63edb73d11fd) and `useEffect` [`
 709b0cc`](https://github.com/bebraven/platform/commit/709b0ccd5a461a4dd133aa96976ab48a53cdde80)
-- Vestigial bits
-  - `Api` controllers were implemented, but not used for the final implementation of the components. I left them in as an example of how some React applications implement their data fetching with isolated JSON API endpoints.
+- [Controlled components in forms](https://reactjs.org/docs/forms.html#controlled-components): `<AttendanceEventSubmission{Form, Answer}>`
 
 # High-level approach to React
 
