@@ -8,11 +8,62 @@ Their docs are pretty good, so just have a look at the examples referenced from 
 
 The auto-instrumented Rails stuff is configured in `config/initializers/honeycomb.rb`
 
+Remember, `Honeycomb.add_field` automatically prepends an `app.` namespace to the field name, but `span.add_field` does NOT! So be sure to use `app.` when you're adding app-y things to spans. The following are equivalent:
+
+    Honeycomb.add_field('my_field_name')
+    span.add_field('app.my_field_name')
+
+#### Field names
+
+[Naming Honeycomb fields](https://docs.honeycomb.io/working-with-your-data/best-practices/make-data-discoverable/) in a consistent way makes discovery easier. When choosing a name for a new field. consider the following guidelines.
+
+Things we want to get notifications about:
+
+* `app.alert.blah`
+  * Example: `app.alert.attendance.no_events`
+  * Example: `app.alert.attendance.multiple_sections`
+
+Things that represent objects in our database:
+
+* `app.<snake_case class/model name>.<column name>`
+  * Example: `app.user.id`
+  * Example: `app.user.email`
+  * Example: `app.course.id`
+
+Things that represent objects in the Canvas database:
+
+* `app.canvas.<snake_case class/model name>.<column name>`
+  * Always `app.canvas.user.id`, never `app.user.canvas_user_id`
+  * Always `app.canvas.assignment.id`, never `app.course_project_version.canvas_assignment_id`
+
+Other things we don't want to get notifications about, but might help with debugging. A lot of fields will probably fall under this category:
+
+* `app.<where to look in the code>.blah`
+    * Example: `app.unpublish.canvas_assignment_not_found`
+    * Example: `app.lti_launch_cleanup.current_server_time`
+    * Example: `js.app.rate_this_module_submissions.iframe.search.time`
+
+Things that represent a count of objects, or length of a list:
+
+* `app.<where>.blah.count` (postfix with `.count`)
+    * Example: `app.grade_modules.courses.count`
+
+Exceptions we catch and log manually (note these are discrete from `error` and `error_detail` at the root level; we can't `Honeycomb.add_field` without the `app` prefix):
+
+* Example: `app.error` (always `e.class.name`)
+* Example: `app.error_detail` (always `e.message`)
+
+For more context on our norms, see [the PR where Honeycomb field norms were introduced](https://github.com/bebraven/platform/pull/631), and [its associated Asana task](https://app.asana.com/0/1174274412967132/1200055379602516/f).
+
 ### Client Side Instrumentation (Boomerang / Javascript / Proxy)
 We're using [Boomerang](https://github.com/akamai/boomerang) to instrument our Javascript [as described in the Honeycomb docs](https://docs.honeycomb.io/getting-data-in/javascript/browser-js/). Boomerang sends "beacons" back to our server with data which we proxy to Honeycomb as "spans" for troubleshooting and analysis.
 
 #### Usage
 The main thing to know about are the [wrappers here](https://github.com/bebraven/platform/blob/staging/app/javascript/packs/honeycomb.js) that make it easy to manually add instrumentation and not have to learn the nitty, gritty of Boomerang. When instrumenting your Javascript, this should be all you need to know about. The [README](https://github.com/bebraven/platform#honeycomb) has an example.
+
+#### Field names
+
+Everything from the JS *should* be broken up into two namespaces: `js.boomerang.*` for everything from the Boomerang / autoinstrumentation code, and `js.app.*` for everything we manually add to JS Honeycomb spans (see below). Note these prefixes are added automatically, so you should never manually namespace fields when writing JS code. See the section on server-side field names above for more naming details.
 
 #### Enhancements / Troubleshooting
 If you need to enhance our Boomerang to Honeycomb setup, or something goes wrong, here are some things to know. There are four main components to the setup.
