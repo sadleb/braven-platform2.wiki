@@ -42,7 +42,7 @@ Other things we don't want to get notifications about, but might help with debug
     * Example: `app.unpublish.canvas_assignment_not_found`
     * Example: `app.lti_launch_cleanup.current_server_time`
     * Example: `js.app.rise360_module_versions.addRateThisModuleCSS`
-        * *Note:* the names sent from JavaScript wrappers are a little tricky. See the examples in `packs/honeycomb.js` for how to send them in a way that adheres to these guidelines and makes them discoverable.
+        * *Note:* the names sent from Javascript wrappers are a little tricky. See the examples in `packs/honeycomb.js` for how to send them in a way that adheres to these guidelines and makes them discoverable. More details about instrumenting JS below.
 
 Things that represent a count of objects, or length of a list:
 
