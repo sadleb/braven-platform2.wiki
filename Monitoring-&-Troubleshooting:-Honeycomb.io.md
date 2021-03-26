@@ -1,5 +1,5 @@
 ## Viewing Traces
-*TODO*: use `trace.trace_id`
+Just add `trace.trace_id` to your “Group By” clause when querying and you can click in this to see the trace of all related spans.
 
 ## Instrumenting Traces
 
