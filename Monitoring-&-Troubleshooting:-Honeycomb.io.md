@@ -34,7 +34,7 @@ Things we want to get notifications about:
 Things that represent objects in our database:
 
 * `app.<snake_case class/model name>.<column name>`
-  * Example: `app.user.id`
+  * Example: `app.user.id` (see also [above](#ids-as-strings))
   * Example: `app.user.email`
   * Example: `app.course.id`
 
