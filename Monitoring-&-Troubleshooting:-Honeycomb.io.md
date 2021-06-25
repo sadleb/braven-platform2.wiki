@@ -13,6 +13,14 @@ Remember, `Honeycomb.add_field` automatically prepends an `app.` namespace to th
     Honeycomb.add_field('my_field_name')
     span.add_field('app.my_field_name')
 
+#### IDs as strings
+
+When sending any type of ID (or any numeric value that might be larger than what fits in the float64 data type), ALWAYS convert it to a string before adding to a Honeycomb span. Example:
+
+    Honeycomb.add_field('user.id', user.id.to_s)
+
+If you don't convert it to a string, and the number happens to be "too big", it will be silently truncated when it shows up in Honeycomb. 
+
 #### Field names
 
 [Naming Honeycomb fields](https://docs.honeycomb.io/working-with-your-data/best-practices/make-data-discoverable/) in a consistent way makes discovery easier. When choosing a name for a new field. consider the following guidelines.
