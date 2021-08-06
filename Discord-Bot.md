@@ -1,0 +1,1 @@
+For more information on the Discord Bot (`lib/discord_bot.rb`, `bin/discord_*`), search for the "Discord Guide: Tech/Product Support" document in Braven's Google Drive.
