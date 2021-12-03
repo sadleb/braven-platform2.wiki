@@ -9,9 +9,25 @@ The [SalesforceAPI](https://github.com/bebraven/platform/blob/highlander/lib/sal
 TODO: link to various docs on the API's it uses, like the sObject REST API and the Apex endpoints and the data query API.
 
 ## Heroku Connect
-Heroku Connect is [a Heroku add-on](https://devcenter.heroku.com/categories/heroku-connect) that lets you choose Salesforce objects and sync selected fields from them into a separate database schema in your application's database. We've configured the objects to sync to the `salesforce` schema and setup a [Salesforce::SalesforceRecord](TODO_link_me) base class for models that need to access these tables to subclass. They only have read-only access, which we also enforce by creating a read-only database user and configuring `HEROKU_CONNECT_DATABASE_URL` with it. See the comments on `Salesforce::SalesforceRecord` for more info.
+Heroku Connect is [a Heroku add-on](https://devcenter.heroku.com/categories/heroku-connect) that lets you choose Salesforce objects and sync selected fields from them into a separate database schema in your application's database. We've configured the objects to sync to the `salesforce` schema and setup a [Salesforce::SalesforceRecord](TODO_link_me) base class that models should subclass if they need access to these tables. They have read-only access, which we also enforce by creating a read-only database user and configuring `HEROKU_CONNECT_DATABASE_URL` with it. See the comments on `Salesforce::SalesforceRecord` for more info on why and how.
 
-### Steps for making a new Salesforce field available on a model subclassed from `Salesforce::SalesforceRecord`
+### Steps for making a new Salesforce field available
+Let's imagine we're adding a `Has Grading Access?` field to the Salesforce `Participant__c` and we want to access that in the Ruby code.
+
+#### Map the new field in Heroku Connect
+1. Work with the data team to add the new field in both the Sandbox and Production Salesforce environments
+  1. Currently we're developing using the `highndrdev` Sandbox, so we need it there.
+2. Open the [staging app](https://dashboard.heroku.com/apps/braven-platform-staging) in Heroku and click on the "Heroku Connect" add-on
+3. Click the "Mappings" tab
+4. Choose "Participant__c"
+5. Click "Edit"
+6. Find the `Has Grading Access?` field and click the checkbox.
+  1. This one wouldn't need a database index, but generally make that decision and check off the "Indexed" checkbox. Make sure and do this for anything that will be used as a foreign-key or anything we query directly / frequently.
+7. Click "Save" in the top-right
+8. Repeat for the [production app](https://dashboard.heroku.com/apps/braven-platform-highlander) in Heroku
+
+#### Add it to the Rails model
+TODO
 
 
 ### Motivation for using Heroku Connect
