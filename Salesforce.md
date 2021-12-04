@@ -43,7 +43,9 @@ Let's imagine we're adding a _Has Grading Access?_ field to the Salesforce `Part
 ```
 3. Test it out. Open the rails console and this should work:
 ```Ruby
-  irb(main):001:0> HerokuConnect::Participant.find('TheirSFID').has_grading_access__c
+irb(main):001:0> HerokuConnect::Participant.find('TheirSFID').has_grading_access__c
+    HerokuConnect::Participant Load (12.3ms)  SELECT "participant__c"."id", ..., "participant__c"."has_grading_access__c" FROM "participant__c" ...
+=> true
 ```
 
 ### Motivation for using Heroku Connect
