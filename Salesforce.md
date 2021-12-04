@@ -31,6 +31,14 @@ Let's imagine we're adding a _Has Grading Access?_ field to the Salesforce `Part
 1. Find the corresponding model in `app/models/heroku_connect`. In this case, `app/models/heroku_connect/participant.rb`.
 2. Add the new column to the `default_columns` list.
     1. The Salesforce field name will be converted to all lowercase. In this case, `has_grading_access__c`.
+    2. Example:
+    def self.default_columns
+        [
+          :id, :sfid, :createddate, :isdeleted,
+          ...
+          :has_grading_access__c
+        ]
+    end
 3. Test it out. Open the rails console and this should work: `HerokuConnect::Participant.find('TheirSFID').has_grading_access__c`
 
 ### Motivation for using Heroku Connect
