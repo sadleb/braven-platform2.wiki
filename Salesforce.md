@@ -9,10 +9,10 @@ The [SalesforceAPI](https://github.com/bebraven/platform/blob/highlander/lib/sal
 TODO: link to various docs on the API's it uses, like the sObject REST API and the Apex endpoints and the data query API.
 
 ## Heroku Connect
-Heroku Connect is [a Heroku add-on](https://devcenter.heroku.com/categories/heroku-connect) that lets you choose Salesforce objects and sync selected fields from them into a separate database schema in your application's database. We've configured the objects to sync to the `salesforce` schema and setup a [Salesforce::SalesforceRecord](TODO_link_me) base class that models should subclass if they need access to these tables. They have read-only access, which we also enforce by creating a read-only database user and configuring `HEROKU_CONNECT_DATABASE_URL` with it. See the comments on `Salesforce::SalesforceRecord` for more info on why and how.
+Heroku Connect is [a Heroku add-on](https://devcenter.heroku.com/categories/heroku-connect) that lets you choose Salesforce objects and sync selected fields from them into a separate database schema in your application's database. We've configured the objects to sync to the `salesforce` schema and setup a [HerokuConnect::HerokuConnectRecord](TODO_link_me) base class that models should subclass if they need access to these tables. They have read-only access, which we also enforce by creating a read-only database user and configuring `HEROKU_CONNECT_DATABASE_URL` with it. See the comments on `HerokuConnect::HerokuConnectRecord` for more info on why and how.
 
 ### Steps for making a new Salesforce field available
-Let's imagine we're adding a `Has Grading Access?` field to the Salesforce `Participant__c` and we want to access that in the Ruby code.
+Let's imagine we're adding a _Has Grading Access?_ field to the Salesforce `Participant__c` and we want to access that in the Ruby code.
 
 #### Map the new field in Heroku Connect
 1. Work with the data team to add the new field in both the Sandbox and Production Salesforce environments
@@ -21,14 +21,17 @@ Let's imagine we're adding a `Has Grading Access?` field to the Salesforce `Part
 3. Click the "Mappings" tab
 4. Choose "Participant__c"
 5. Click "Edit"
-6. Find the `Has Grading Access?` field and click the checkbox.
-  1. This one wouldn't need a database index, but generally make that decision and check off the "Indexed" checkbox. Make sure and do this for anything that will be used as a foreign-key or anything we query directly / frequently.
+6. Find the _Has Grading Access?_ field and click the checkbox.
+    1. This one wouldn't need a database index, but generally make that decision and check off the "Indexed" checkbox. Make sure and do this for anything that will be used as a foreign-key or anything we query directly / frequently.
+    2. Note that the field name is `Has_Grading_Access__c`
 7. Click "Save" in the top-right
 8. Repeat for the [production app](https://dashboard.heroku.com/apps/braven-platform-highlander) in Heroku
 
 #### Add it to the Rails model
-TODO
-
+1. Find the corresponding model in `app/models/heroku_connect`. In this case, `app/models/heroku_connect/participant.rb`.
+2. Add the new column to the `default_columns` list.
+    1. The Salesforce field name will be converted to all lowercase. In this case, `has_grading_access__c`.
+3. Test it out. Open the rails console and this should work: `HerokuConnect::Participant.find('TheirSFID').has_grading_access__c`
 
 ### Motivation for using Heroku Connect
 * Local database access is much faster than API calls (GET API calls can range from ~50-500ms)
