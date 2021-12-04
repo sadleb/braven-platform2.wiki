@@ -12,7 +12,7 @@ TODO: link to various docs on the API's it uses, like the sObject REST API and t
 Heroku Connect is [a Heroku add-on](https://devcenter.heroku.com/categories/heroku-connect) that lets you choose Salesforce objects and sync selected fields from them into a separate database schema in your application's database. We've configured the objects to sync to the `salesforce` schema and setup a [HerokuConnect::HerokuConnectRecord](TODO_link_me) base class that models should subclass if they need access to these tables. They have read-only access, which we also enforce by creating a read-only database user and configuring `HEROKU_CONNECT_DATABASE_URL` with it. See the comments on `HerokuConnect::HerokuConnectRecord` for more info on why and how.
 
 ### Steps for making a new Salesforce field available
-Let's imagine we're adding a _Has Grading Access?_ field to the Salesforce `Participant__c` and we want to access that in the Ruby code.
+Let's imagine we're adding a _Has Grading Access?_ field to the Salesforce `Participant__c` object and we want to access that in the Ruby code.
 
 #### Map the new field in Heroku Connect
 1. Work with the data team to add the new field in both the Sandbox and Production Salesforce environments
