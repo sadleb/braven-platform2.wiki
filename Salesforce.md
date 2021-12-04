@@ -41,7 +41,10 @@ Let's imagine we're adding a _Has Grading Access?_ field to the Salesforce `Part
         ]
     end
 ```
-3. Test it out. Open the rails console and this should work: `HerokuConnect::Participant.find('TheirSFID').has_grading_access__c`
+3. Test it out. Open the rails console and this should work:
+```Ruby
+  irb(main):001:0> HerokuConnect::Participant.find('TheirSFID').has_grading_access__c
+```
 
 ### Motivation for using Heroku Connect
 * Local database access is much faster than API calls (GET API calls can range from ~50-500ms)
