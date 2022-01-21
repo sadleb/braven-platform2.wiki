@@ -1,4 +1,4 @@
-TODO: write guidance for how to create and manage.
+TODO: the below is obsolete. UPDATE ME. ALso add guidance for engineers to create test accounts in their Playground and note the "gotcha" about your admin user's enrollment (aka as a Student or a TA limited to only users in their section) causing wonky things where you can't see users in the course even though they're enrolled.
 
 # Overview
 This page describes our approach for creating and managing test accounts in production for staff. Each staff member should only have a handful of test accounts allocated to them. We pay Canvas per user. Also, we don't want to litter our database with tons of obsolete test accounts like we did in the old Portal.
