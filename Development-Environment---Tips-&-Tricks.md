@@ -1,0 +1,36 @@
+TODO: add to this page and move stuff out of the README (deleting obsolete things)
+
+## Speeding up your container restart
+### Redis taking too long to start
+* Over time, the size of the Redis volume becomes massive. You can safely blow it away at any time using:
+```
+docker-compose down
+docker volume rm platform_redis-persistent
+```
+
+Note: if you get an error about:
+```
+Error response from daemon: remove platform_redis-persistent: volume is in use
+```
+Create a `docker-compose-redis.yml` file with the following:
+```
+version: "3.5"
+
+services:
+  platform_redis_persistent:
+    image: redis:6.2
+    command: redis-server --appendonly yes 
+    container_name: redis-persistent
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-persistent:/data
+
+volumes:
+  redis-persistent:
+```
+Then run:
+```
+docker-compose -f docker-compose-redis.yml down -v
+```
+Then delete the file. Don't ask me why that works.
