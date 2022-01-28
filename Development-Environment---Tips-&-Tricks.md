@@ -32,5 +32,5 @@ volumes:
 ```
 Then run: `docker-compose -f docker-compose-redis.yml down -v`
 
-Then delete the file. Don't ask me why that works.
+Then `rm docker-compose-redis.yml`. Don't ask me why that works.
 </details>
