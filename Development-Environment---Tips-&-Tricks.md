@@ -1,5 +1,8 @@
 TODO: add to this page and move stuff out of the README (deleting obsolete things)
 
+## Managing test users
+See [Test & Demo Accounts](https://github.com/bebraven/platform/wiki/Test-&-Demo-Accounts)
+
 ## Speeding up your container restart
 ### Redis taking too long to start
 Over time, the size of the Redis volume becomes massive. You can safely blow it away at any time using:
