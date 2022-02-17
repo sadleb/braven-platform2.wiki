@@ -13,6 +13,9 @@ Before working on any of this code, make sure and have a read through these docs
 ## Flow
 TODO: give high level overview of how the sync works.
 
+## Datasets and Diffing
+TODO: document this
+
 ## SIS IDs
 
 TODO: talk about technical considerations of these. Scratch notes below.
