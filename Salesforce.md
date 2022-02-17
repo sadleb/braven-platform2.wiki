@@ -48,6 +48,13 @@ irb(main):001:0> HerokuConnect::Participant.find('TheirSFID').has_grading_access
     FROM "participant__c" ORDER BY "participant__c"."sfid" ASC LIMIT $1  [["LIMIT", 1]]
 => true
 ```
+### Troubleshooting
+
+#### Updates from Salesforce to the local database are delayed
+Sometimes the "Streaming API" mechanism gets messed up. If you notice delays in the data getting updated (like it takes 10 minutes, which is the default fallback), try this:
+1. In Heroku, open the Heroku Connect add-on
+2. In the "Settings" tab dropdown, choose "Manage Connection"
+3. Click the "Recover" button under the "Recover from Error" section
 
 ### Motivation for using Heroku Connect
 * Local database access is much faster than API calls (GET API calls can range from ~50-500ms)
