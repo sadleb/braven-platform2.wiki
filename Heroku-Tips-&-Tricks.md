@@ -3,7 +3,11 @@ This is just a placeholder page for now, but we should add runbook type of stuff
 # Scheduler
 This Heroku add-on can be used to run scheduled rake tasks. Tip: be CAREFUL copy/pasting commands in the web-browser. White-space non-breaking characters could be hidden in there leading to errors like `bash: rake salesforce:sync_current_and_future: command not found` Make sure the spaces don't have whitespace in there that could break a bash command.
 
-# Console
+# Heroku CLI
+
+Install the Heroku CLI on your machine: https://devcenter.heroku.com/articles/heroku-cli
+
+## Console
 
 To get a Rails console on our production app, you'd normally run:
 
