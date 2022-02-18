@@ -1,10 +1,14 @@
-TODO: add to this page and move stuff out of the README (deleting obsolete things)
+TODO: add to this page
 
-## Managing test users
+# Sign out of Platform
+
+If you're getting permission denied errors on platform.braven.org or platformweb, try hitting the force-logout URL and logging in again. On platformweb, that's `https://platformweb/cas/logout`.
+
+# Managing test users
 See [Test & Demo Accounts](https://github.com/bebraven/platform/wiki/Test-&-Demo-Accounts)
 
-## Speeding up your container restart
-### Redis taking too long to start
+# Speeding up your container restart
+## Redis taking too long to start
 Over time, the size of the Redis volume becomes massive. You can safely blow it away at any time using:
 ```
 docker-compose down
