@@ -64,7 +64,7 @@ first ask someone to create a Salesforce account for you (or get the admin accou
 **Important Note**: whenever you change the password for the account that created the connected app, a new security token
 will be emailed to that user in an email titled "Your new Salesforce security token".
 
-#### Heroku Connect
+## Heroku Connect
 We expose read-only access to Salesforce using [Heroku Connect](https://github.com/bebraven/platform/wiki/Salesforce#heroku-connect).
 To set this up for dev:
 1. Go to the [staging app in Heroku](https://dashboard.heroku.com/apps/braven-platform-staging)
