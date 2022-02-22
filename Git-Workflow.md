@@ -6,7 +6,7 @@ When you click the "Squash and Merge" button in your PR, be sure to use a [commi
 
 ## PR Stacking
 
-Ideally, each Pull Request should be relatively small, not include unrelated changes (I fixed this bug I happened to find while I was in there!), and complete (i.e. leave the main branch in a working state when merged, not necessarily a complete feature).
+Ideally, each Pull Request should be relatively small, not include unrelated changes (i.e not "I fixed this bug I happened to find while I was in there!"), and complete (i.e. leave the main branch in a working state when merged, not necessarily a complete feature).
 
 When developing a new large feature that you want to break into multiple PRs, or making a series of changes that are based on each other, it's often easier to "stack" PRs on top of each other.
 
