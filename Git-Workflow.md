@@ -1,3 +1,19 @@
 # Squash and Merge
 
+To make it easier to find and roll back changes, and to maintain the readability of our main branch's git history, we use the [Squash and Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges#squash-and-merge-your-pull-request-commits) strategy on all Pull Requests. This means you can make as many commits as you want in PR branches, and when the PR is eventually merged, it will be "squashed" into a single commit in the main branch.
+
+When you click the "Squash and Merge" button in your PR, be sure to use a [commit message](https://cbea.ms/git-commit/) that will make sense to future developers.
+
 ## PR Stacking
+
+Ideally, each Pull Request should be relatively small, not include unrelated changes (I fixed this bug I happened to find while I was in there!), and complete (i.e. leave the main branch in a working state when merged, not necessarily a complete feature).
+
+When developing a new large feature that you want to break into multiple PRs, or making a series of changes that are based on each other, it's often easier to "stack" PRs on top of each other.
+
+For example, say you have a branch `new-feature-1` where you set up the bare minimum changes to introduce `New Feature`, then you create a new branch based off of `new-feature-1`, called `new-feature-2`. You open a PR for `new-feature-1` normally. But the next day, you already have the second branch ready to go before the first PR is merged! If you open a PR for `new-feature-2` against the main branch as usual, it'll include all the changes for `new-feature-1`, plus all the changes you intended to include, making it a pain to review. Instead, you choose `new-feature-1` as the "base branch" for your `new-feature-2` PR, and it shows only the commits for `new-feature-2`.
+
+Now, the reviews for `new-feature-1` start coming in, and you have to make some changes. You push those changes to `new-feature-1`, and then check out `new-feature-2` locally, run `git rebase new-feature-1`, and `git push --force` to update the `new-feature-2` PR. Continue doing this as many times as needed until `new-feature-1` is ready to merge.
+
+Eventually, your first PR for `new-feature-1` is approved, you click the "Squash and Merge" button, and the `new-feature-1` branch is automatically deleted from GitHub. Now when you go and look at the second PR, the base branch has changed to the default branch, and it's confusingly showing all the commits from both branches, instead of just the `new-feature-2` commits you expected to see. This is (usually) an easy fix; do a `git pull` in your local repo's main branch (as of this writing, `highlander` is the main branch), then `git checkout new-feature-2` and `git rebase -i highlander`. Git will show you a list of all the commits from both `new-feature-1` and `new-feature-2` branches. For all the commits you know were from `new-feature-1`, change them from `pick` to `drop`, since those changes are already merged as part of your squashed merge commit. For all the remaining commits from `new-feature-2`, leave them as `pick`. Apply the rebase (by saving/exiting from your editor), and do another `git push --force` to update the `new-feature-2` PR. When that second PR is eventually approved, you can go ahead and click "Squash and Merge" as normal.
+
+You can stack as many PRs as you need, following the same steps as above to base each one on the previous one. It does become a bit of a pain to rebase each stacked branch every time one gets merged, but the tradeoff is that each individual PR is smaller and easier to review, and can be more easily rolled back if one of them breaks something.
