@@ -4,7 +4,22 @@ Just add `trace.trace_id` to your “Group By” clause when querying and you ca
 ## Instrumenting Traces
 
 ### Server Side Instrumentation (Rails / Ruby / Beeline)
-Their docs are pretty good, so just have a look at the examples referenced from the [README](https://github.com/bebraven/platform#honeycomb)
+
+On the server-side we use [Honeycomb Beeline](https://docs.honeycomb.io/getting-data-in/ruby/beeline/). Here
+is an example of how to add a piece of interesting information to the current trace:
+
+```
+Honeycomb.add_field('interesting_thing', 'banana')
+```
+
+And here is an example of wrapping something that may be slow in a span so you can find out for sure once
+it comes under load in production:
+
+```
+Honeycomb.start_span(name: 'maybe_slow_operation') do |span|
+  span.add_field('interesting_thing', 'banana')
+end
+```
 
 The auto-instrumented Rails stuff is configured in `config/initializers/honeycomb.rb`
 
@@ -65,19 +80,34 @@ Exceptions we catch and log manually (note these are discrete from `error` and `
 For more context on our norms, see [the PR where Honeycomb field norms were introduced](https://github.com/bebraven/platform/pull/631), and [its associated Asana task](https://app.asana.com/0/1174274412967132/1200055379602516/f).
 
 ### Client Side Instrumentation (Boomerang / Javascript / Proxy)
+
 We're using [Boomerang](https://github.com/akamai/boomerang) to instrument our Javascript [as described in the Honeycomb docs](https://docs.honeycomb.io/getting-data-in/javascript/browser-js/). Boomerang sends "beacons" back to our server with data which we proxy to Honeycomb as "spans" for troubleshooting and analysis.
 
 #### Usage
-The main thing to know about are the [wrappers here](https://github.com/bebraven/platform/blob/staging/app/javascript/packs/honeycomb.js) that make it easy to manually add instrumentation and not have to learn the nitty, gritty of Boomerang. When instrumenting your Javascript, this should be all you need to know about. The [README](https://github.com/bebraven/platform#honeycomb) has an example.
+
+The main thing to know about are the [wrappers here](https://github.com/bebraven/platform/blob/staging/app/javascript/packs/honeycomb.js) that make it easy to manually add instrumentation and not have to learn the nitty, gritty of Boomerang. When instrumenting your Javascript, this should be all you need to know about.
+
+Use the wrapper classes in `honeycomb.js` to add manual instrumentation. E.g.
+
+```
+const honey_span = new HoneycombXhrSpan('controller.name', 'action.name', {
+    'field1.to.add': 'value1',
+    'field2.to.add': 'value2'});
+```
+
+To get an overall view of the user experience on a page including the Javascript that runs, group by
+`trace.trace_id` in Honeycomb and click on the trace you want to see.
 
 #### Field names
 
 Everything from the JS *should* be broken up into two namespaces: `js.boomerang.*` for everything from the Boomerang / autoinstrumentation code, and `js.app.*` for everything we manually add to JS Honeycomb spans (see below). Note these prefixes are added automatically, so you should never manually namespace fields when writing JS code. See the section on server-side field names above for more naming details.
 
 #### Enhancements / Troubleshooting
+
 If you need to enhance our Boomerang to Honeycomb setup, or something goes wrong, here are some things to know. There are four main components to the setup.
 
 ##### Boomerang itself
+
 We've forked the Boomerang code, customized it for our use-case, compiled, and published it to an AWS S3 bucket. This is how they recommend you do it. See the [Braven Cheatsheet](https://github.com/bebraven/boomerang/#braven-cheatsheet) section of the README for details.
 
 We've configured a handful of their plugins and disabled others. The most notable plugin's we use are:
@@ -88,9 +118,11 @@ We've configured a handful of their plugins and disabled others. The most notabl
 Notably, we've disabled the `Early` plugin used to send information before the initial page-load beacon. It was conflicting with our ability to encapsulate all information about an Ajax call into the associated "beacon / span" when we start those calls before page load.
 
 ##### Loading Boomerang
+
 If you just read through their main docs you'll come away with the impression that there are different ways to load boomerang and you just need to figure out the right one for your situation. In reality, you're going to have a bad time if you try and figure out the right loading logic yourself. Instead, we just use their [published snippet](https://developer.akamai.com/tools/boomerang/docs/tutorial-loader-snippet.html) and [modify it slightly here](https://github.com/bebraven/platform/blob/staging/app/javascript/packs/boomerang.js). I highly recommend you try and avoid messing with this.
 
 ##### Proxying Boomerang beacons to Honeycomb spans
+
 [HoneycombJsController](https://github.com/bebraven/platform/blob/staging/app/controllers/honeycomb_js_controller.rb) has some pretty extensive comments in there, but high level:
 
 * The original controller that rendered the page with the JS sets a serialized trace `<meta>` element in the HTML.
@@ -100,9 +132,10 @@ If you just read through their main docs you'll come away with the impression th
 * The proxy controller drops down to the underlying `Libhoney` library and manually adjusts the span's duration, parent, and trace in order for it to show up properly in the trace of the original controller.
 
 ##### Adding manual instrumentation to Boomerang beacons
+
 As mentioned, we have some JS wrapper classes like `HoneycombXhrSpan` to make it so that you don't need to learn the details of Boomerang, it's plugin architecture, its load and initialization process, etc. If you end up having to get into that, please try and encapsulate what you learn into one of the existing wrappers or a new one that make it easy to get the right information into the right beacon in a way that will translate to a Honeycomb span nicely.
 
 #### Additional Resources
+
 In addition to the basic docs linked in the overview:
 * I found [this presentation](https://archive.fosdem.org/2020/schedule/event/webperf_boomerang_optimisation/attachments/slides/3750/export/events/attachments/webperf_boomerang_optimisation/slides/3750/Check_Yourself_Before_You_Wreck_Yourself.pdf) on how to make the most of Boomerang VERY useful.
-
