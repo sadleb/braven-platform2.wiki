@@ -23,6 +23,8 @@ If you change JavaScript dependencies, you need to restart the container, so yar
     docker-compose down
     docker-compose up -d
 
+Changing `.env` variables also requires a container restart, but you can speed it up a little by just running `docker-compose up -d` (without the `down` step), as it will auto-detect your changes. (Avoid running `docker-compose restart`, because it does not reload your `.env`.)
+
 **Note:** there is a bug where on a Mac if you edit a file on the host machine (as opposed to inside the container)
 then live reloading doesn't work. To fix this for vim, add the following to your .vimrc to make it work:
 
@@ -41,7 +43,7 @@ Or only tests in a particular directory, like our feature tests which use Seleni
 
     docker-compose exec platformweb bundle exec rspec spec/feature
 
-You can also run a single spec ofc.
+You can also run a single spec in the same manner.
 
 JavaScript unit tests (using Jest) may not work inside your container. You can run them outside the container by first
 installing the JS dependencies locally with `yarn`, then running Jest with:
@@ -49,7 +51,8 @@ installing the JS dependencies locally with `yarn`, then running Jest with:
     yarn test
 
 # CI/CD Pipeline + Monitoring
-TODO: write an overview of how we deploy, how we've configured CI, Booster vs Braven (vs soon to be Highlander) pipelines
+
+TODO: write an overview of how we deploy, how we've configured CI, Highlander pipelines,
       how Heroku has metrics and logs you can view, etc.
 
 ## Continuous Integration
@@ -65,9 +68,11 @@ However, if you have a flaky test (e.g., one that communicates with external ser
 and it won't run as part of continuous integration.
 
 ## Sentry
-TODO: talk about this
+
+Log into sentry via the addons list on the app in Heroku: https://dashboard.heroku.com/apps/braven-platform-highlander. This can be a quick way to check for recent exceptions, and view the associated traceback that points to the exact line of code that raised the error.
 
 ## Honeycomb
+
 We've instrumented our server-side and client-side code to send traces and spans to [Honeycomb](https://ui.honeycomb.io/braven/datasets)
 so we can troubleshoot and analyze it. While the auto-instrumentation is very useful, when writing new code you should
 always ask yourself *"Is there information here that may be useful if problems arise and I need to troubleshoot?"* and
@@ -77,14 +82,17 @@ instrumentation to your code.
 [See here for more details about our Honeycomb setup](https://github.com/bebraven/platform/wiki/Honeycomb)
 
 ### Server-side instrumentation
+
 On the server-side we use [Honeycomb Beeline](https://docs.honeycomb.io/getting-data-in/ruby/beeline/). Here
 is an example of how to add a piece of interesting information to the current trace:
+
 ```
 Honeycomb.add_field('interesting_thing', 'banana')
 ```
 
 And here is an example of wrapping something that may be slow in a span so you can find out for sure once
 it comes under load in production:
+
 ```
 Honeycomb.start_span(name: 'maybe_slow_operation') do |span|
   span.add_field('interesting_thing', 'banana')
@@ -93,25 +101,25 @@ end
 
 ### Client-side instrumentation
 On the client-side, use the wrapper classes in `honeycomb.js` to add manual instrumentation. E.g.
+
 ```
 const honey_span = new HoneycombXhrSpan('controller.name', 'action.name', {
     'field1.to.add': 'value1',
     'field2.to.add': 'value2'});
 ```
+
 To get an overall view of the user experience on a page including the Javascript that runs, group by
 `trace.trace_id` in Honeycomb and click on the trace you want to see.
 
 ## Codacy - Static Code Analysis (aka linter)
-We use Codacy to run static code analysis. Everytime you push a branch to the repo it runs.
 
-**You can see [status here](https://app.codacy.com/manual/bebraven/platform/dashboard)**
+We use [Codacy](https://app.codacy.com/gh/bebraven/platform/dashboard) to run static code analysis. Every time you push a branch to the repo it runs.
 
-Make sure you get invited to the project so that you'll get emails about your code quality when you push.
+For some Codacy features, you may need to be invited to the Braven org on Codacy.
 
 *Note: you can also run it locally using the `codacy-analysis-cli` but I HIGHLY recommend against it. It's really hard
 to get it working properly and the branch has to be completely clean and fully committed. Just push your branch and open a
 pull request. Go fix any issues as well as get a peer code review before merging the pull request.*
-
 
 # Project structure
 
@@ -164,7 +172,10 @@ Tests:
 
     spec/*
 
+
 # Adding new code
+
+<!-- We don't use generators, update this if we ever write our own.
 
 Rails has generators that let you add new code more easily by automatically creating the scaffolding
 for the particular type of thing you are adding. Rails has a bunch of default generators you can use.
@@ -183,15 +194,19 @@ that matches how the data-central project was structured. See [USAGE here](lib/g
 It is out of date and we're in the early stages of designing how the Braven Platform code will be structured
 and work together. Update it and add more generators that make it easy to add code properly to our codebase.
 
+-->
+
 ## Policies
 
 We use [Pundit](https://github.com/varvet/pundit) for authorization. Each new controller should have
 a corresponding policy with a matching name. For example, `controllers/new_things_controller.rb` would
 have a policy called `NewThingPolicy` in a file `policies/new_thing_policy.rb` (note pluralization).
 
+<!--
 You can generate a new policy with:
 
     rails g pundit:policy NewThing
+-->
 
 After creating a policy, you must explicitly call the `authorize` function in each action of the
 controller, passing in the object to authorize against. Be as specific as possible. For example, in
@@ -203,10 +218,12 @@ Pundit will know to call `NewThingPolicy.show?`, passing in `@new_thing` as the 
 In an `index` view, you don't have access to a specific object instance, so you should scope to
 the class itself:
 
-    autorize NewThing
+    authorize NewThing
 
 This will call `NewThingPolicy.index?` with the `NewThing` class as the scoped record. For more information,
 check the Pundit README and API docs.
+
+**Note**: You will never call authorize with a pluralized object, like `@list_of_things`, only ever a single object.
 
 For an example policy for anonymous (no login) access, see `KeypairPolicy`. For an example controller
 with no authorization, see `CasController`. For an example admin-only policy, see `CoursePolicy`.
@@ -252,6 +269,7 @@ lose any information by doing so. It's also possible to assign roles scoped to a
 `user.add_role :student, Section`. See the Rolify README for more information on scopes.
 
 # Email
+
 In all environments other than production, we need to be careful not to email actual users. The following
 environment variable ensures that
 
@@ -263,12 +281,14 @@ email flows:
 
     spec/mailers/previews/braven_devise_mailer_preview.rb
 
-**TODO** talk about SMTP settings and what to do in the dev environment if you want real emails to go out so you
-can view them in your email client.
+By default, local development environments will not actually send emails. You can run `docker-compose logs -f`
+and look for the email body in the logs. If you need to see the actual emails, ask another developer
+for the SMTP settings.
 
 # Troubleshooting
 
 ## General
+
 If something isn't working, you can watch the docker logs live with:
 
     docker-compose logs -f
@@ -280,8 +300,11 @@ Or search through them with e.g.:
 We also have the [web-console gem](https://github.com/rails/web-console)
 in the dev env so that when you get an error page in the browser, it includes an interactive ruby console at the bottom
 so that you can inspect the variables or run code. E.g. Type `instance_variables` or `local_variables` to see a list.
-Or, for example you can inspect one such as the `@current_user` by writing `instance_variable_get(:@current_user)`
+Or, for example you can inspect one such as the `@current_user` by writing `instance_variable_get(:@current_user)`.
+By clicking on the grey links on the error page that reference a specific line of code, you can switch the console's
+"context" and get access to all the local variables in that part of the code.
 
+<!--
 We also have the pry and rescue gems so that you can break and debug code. Here is an example for how to debug
 a spec that is throwing an exception.
 
@@ -298,11 +321,13 @@ make a mess of things and want to blow it away you need to remove the vendor-bun
     docker volume rm platform_vendor-bundle
 
 **NOTE:** pry doesn't currently work with our setup. Need to figure that out.
+-->
 
 ## CKEditor
+
 For troubleshooting ckeditor-specific issues in the content editor, append '?debug' to the URL:
 
-    http://platformweb/course_contents/new?debug
+    https://platformweb/course_contents/new?debug
 
 That will attach the [CKEditor Inspector](https://ckeditor.com/docs/ckeditor5/latest/framework/guides/development-tools.html#ckeditor-5-inspector).
 
@@ -333,7 +358,7 @@ To update JavaScript dependencies, run:
 
     yarn upgrade-interactive --latest
 
-CKEditor updates tend to have major breaking changes often, so be sure to test and make sure everything still works.
+CKEditor updates tend to have major breaking changes often, so be sure to test and make sure everything still works, or exclude CKEditor from the yarn update entirely.
 
 From time to time, it may be useful to check for JS packages with known vulnerabilities. To do so, run:
 
@@ -349,5 +374,5 @@ Once the dependencies are updated, you will need to rebuild your container:
 
 # Accessibility testing
 
-This project includes [axe](https://www.deque.com/axe/) in development, for live, in-browser accessibility reporting.
-Open your browser's console to view axe reports.
+This project includes [axe](https://www.deque.com/axe/) in development, for live, in-browser accessibility reporting
+on React pages. Open your browser's console to view axe reports.
