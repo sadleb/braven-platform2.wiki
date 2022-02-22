@@ -33,8 +33,8 @@ everything's working correctly, you should be brought to the app's homepage.
 Add a `127.0.0.1   platformweb` to your `/etc/hosts` file to access the Platform app via http://platformweb:3020.
 
 # SSL support
-We have an [nginx-dev
-container](https://github.com/beyond-z/nginx-dev) that will allow you to access the app over SSL and without specifying the port number.
+
+We have an [nginx-dev container](https://github.com/beyond-z/nginx-dev) that will allow you to access the app over SSL and without specifying the port number. Follow steps 4-5 in the nginx readme to set up the SSL certificate for the first time.
 
 # Salesforce
 
@@ -65,6 +65,7 @@ first ask someone to create a Salesforce account for you (or get the admin accou
 will be emailed to that user in an email titled "Your new Salesforce security token".
 
 ## Heroku Connect
+
 We expose read-only access to Salesforce using [Heroku Connect](https://github.com/bebraven/platform/wiki/Salesforce#heroku-connect).
 To set this up for dev:
 1. Go to the [staging app in Heroku](https://dashboard.heroku.com/apps/braven-platform-staging)
@@ -78,6 +79,9 @@ To see if it's working, open the rails console and make sure `HerokuConnect::Con
 
 # Canvas
 
+TODO: Update Canvas docs for initial course/user setup.
+
+<!--
 ## Create a course
 Create a course in Canvas as your sandbox/development environment. Call it `Playground - <insert your name>`. Publish it.
 
@@ -108,6 +112,7 @@ Edit the **email** and **canvas_id** in the following to match those of your tes
 ```
 User.create email: 'some_email', canvas_id: canvas_id, admin: false, first_name: 'Test', last_name: 'Student', password: 'some_password', confirmed_at: DateTime.now
 ```
+-->
 
 ## Configure Canvas API access token
 We use the [Canvas API](https://canvas.instructure.com/doc/api/) to update Canvas Cloud, e.g. add assignments, sections, etc. This is implemented in our `CanvasAPI` library. In order to use this, you need to configure that following in your `.env` file:
@@ -126,6 +131,7 @@ Restart your `platformweb` Docker container to pick up these changes.
 At this point, you should be able to make modifications to your Canvas course using the `CanvasAPI`.
 
 ## Configure and Deploy Your Personal LTI Extension
+
 We add functionality to our [online Portal](https://braven.instructure.com) (aka Canvas) by implementing an LTI Extension. Details of what an LTI Extension is can be [found here](https://docs.google.com/document/d/1sLFnqo8-lr556EwyIUHy_jLWOwzGEkub6nFKDWPO58Y/edit?usp=sharing). In order to work on things are added to the Portal through LTI, you'll need to do the following:
 
 [Configure and deploy an LTI extension](https://docs.google.com/document/d/1sLFnqo8-lr556EwyIUHy_jLWOwzGEkub6nFKDWPO58Y/edit#heading=h.pce3b8uoohrj) that will only work on your computer and hit your local development environment as follows (screenshots in the link):
@@ -136,25 +142,25 @@ We add functionality to our [online Portal](https://braven.instructure.com) (aka
 1. Deploy the LTI extension only to your Playground course by navigating to `Playground Course -> Settings -> Apps -> View App Configurations` OR just use the URL: `https://braven.instructure.com/courses/[YOUR_COURSE_ID]/settings/configurations
 1. Click `+ App`, change the `Configuration Type` dropdown to `By Client Id`, enter yours and submit.
 
-
-## Make Sure Your Dev Env Is Setup For SSL Support
-Make sure you setup the nginx-dev container for [SSL Support](https://github.com/beyond-z/nginx-dev#ssl-support) and that https://platformweb works.
-
 ## Make Your Dev Env Accessible From The Internet
-Setup [ngrok.io](https://dashboard.ngrok.com/) in order to expose your local dev env to the public internet as follows:
+
+Set up [ngrok.io](https://dashboard.ngrok.com/) in order to expose your local dev env to the public internet as follows:
+
 1. Ask the team for an invite to [ngrok.io](https://dashboard.ngrok.com/). Create your account, download the tool, and configure it.
 1. Reserve an ngrok subdomain [here](https://dashboard.ngrok.com/endpoints/domains) - call it `<insertyourname>platform` (e.g. `brianplatform`)
 1. Start an ngrok tunnel with the command: `ngrok http https://platformweb -subdomain=<insertyourname>platform`
 1. Check that you can hit your local dev env from the public internet at: `https://<insertyourname>platform.ngrok.io`
 
+I leave ngrok running at all times, but technically you only need it if you're using your local platformweb via Canvas (braven.instructure.com). Remember to re-start ngrok if you reboot your computer.
+
 ## Does It Work?
+
 At this point, you should be able to use the [Course Management page](`https://platformweb/courses`) to add update your Canvas course.
 
 1. **Add Course Template** to add your Canvas course, using its ID (the ID can be found in the URL when you go to your Playground course, e.g. `https://braven.instructure.com/courses/43`). **For now, you need to do this manually in your Rails console**.
 1. Find your course in the list [here](`https://platformweb/courses`) and **Edit**.
 1. You should be able to **Add** Waivers, Peer Reviews, Modules, Projects, and Impact Surveys in the UI.
 1. Click the link on the content's title and you should see it in Canvas as an Assignment.
-
 
 # Dummy Data
 
