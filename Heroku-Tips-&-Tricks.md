@@ -20,3 +20,7 @@ But since we have a weird login thing that signs you out every day, I find it ea
 Then open a prod console by running:
 
     prod_console
+
+
+TODO: 
+- Is this another way to start prod console - I have been using a different command, just want to make sure this one is an up to date alternative 
