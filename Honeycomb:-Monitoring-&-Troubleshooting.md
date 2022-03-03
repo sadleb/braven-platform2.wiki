@@ -28,6 +28,12 @@ Remember, `Honeycomb.add_field` automatically prepends an `app.` namespace to th
     Honeycomb.add_field('my_field_name')
     span.add_field('app.my_field_name')
 
+
+TODO:
+- Might be helpful to mention that you can send things to Honeycomb if you need to test by starting the prod console and using the above Honeycomb.start_span and Honeycomb.add_field or span.add_field commands used above
+- Might also be useful to add in that you can set up triggers to send alerts via email or slack by going to Honeycomb and selecting ‘triggers’ from the menu to add in what you want to alert on 
+
+
 #### IDs as strings
 
 When sending any type of ID (or any numeric value that might be larger than what fits in the float64 data type), ALWAYS convert it to a string before adding to a Honeycomb span. Example:
