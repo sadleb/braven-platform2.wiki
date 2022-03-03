@@ -45,6 +45,10 @@ Or only tests in a particular directory, like our feature tests which use Seleni
 
 You can also run a single spec in the same manner.
 
+TODO:
+- Add example of running a single test
+- docker-compose exec Platformweb bundle exec rspec spec/feature --example “text from context or description”
+
 JavaScript unit tests (using Jest) may not work inside your container. You can run them outside the container by first
 installing the JS dependencies locally with `yarn`, then running Jest with:
 
