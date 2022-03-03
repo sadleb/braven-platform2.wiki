@@ -47,7 +47,6 @@ TODO:
 General Tips/Tricks
 - How to make alias to shorten git commands
 - Using grep when looking for specific things in console
-- How to start ngrok — where to find your ngrok URL
 
 TODO: 
 Things to try when development environment isn’t working properly:
