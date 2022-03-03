@@ -41,3 +41,19 @@ Then run: `docker-compose -f docker-compose-redis.yml down -v`
 
 Then `rm docker-compose-redis.yml`. Don't ask me why that works.
 </details>
+
+
+TODO: 
+General Tips/Tricks
+- How to make alias to shorten git commands
+- Using grep when looking for specific things in console
+- How to start ngrok — where to find your ngrok URL
+
+TODO: 
+Things to try when development environment isn’t working properly:
+- Restart container for Platform
+- Restart container for nginx
+- Check the console for errors
+- Make sure ngrok is running
+
+
