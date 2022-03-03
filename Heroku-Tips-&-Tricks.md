@@ -23,4 +23,4 @@ Then open a prod console by running:
 
 
 TODO: 
-- Is this another way to start prod console - I have been using a different command, just want to make sure this one is an up to date alternative 
+- Is this another way to start prod console? I have been using a different command, just want to make sure this one is an up to date alternative 
