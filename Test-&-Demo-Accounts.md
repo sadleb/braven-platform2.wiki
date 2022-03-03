@@ -26,6 +26,20 @@ Note: we do not want to create test accounts in launched, live courses. They mes
 
 Now you have a user that you can login to Canvas with, but they won't be enrolled in any Course. See the next section for managing that.
 
+
+TODO: 
+- I think it would be helpful to have info or link to a document that goes through how to make users for the development environment
+- Add info on how to masquerade as a fellow or TA in Platform
+- Add info on steps for making users show up if users are suddenly missing from your Canvas course
+    - Happening because Admin user for the course settings have somehow been changed to only view users in your section instead of all users in the course
+    - To fix: 
+        - Go to the course where your users are missing
+        - Select ‘people’
+        - Click on your main/admin users
+        - Look at ‘privileges’ listed under ‘memberships(s)’
+        - Click the link that says ’this user can view students in any course section’
+
+
 # Managing Enrollments For A Test Account
 1. Go to the Users page on the Platform Admin dashboard
 1. Open the page for your test user
