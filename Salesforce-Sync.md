@@ -1,22 +1,39 @@
 TODO: add more here. This is just a starting placeholder
 
 # Overview
+The Salesforce Sync takes changes in Salesforce and applies them to Canvas, Platform, Zoom, etc. It also sends information about those 
+services/platforms back to Salesforce to be used in reports, dashboards, and by Campaign Monitor communications.
+
+Here is an overview of how the sync works:
+### A recurring job runs kicking off the sync
+<img width="989" alt="image" src="https://user-images.githubusercontent.com/5596986/157113104-80e9c246-190e-4d68-86ce-7973572b034f.png">
+
+### An SIS Import Data Set is built by looping over all Participants in the Program, syncing them, and then sending it to Canvas
+<img width="1356" alt="image" src="https://user-images.githubusercontent.com/5596986/157113276-b946f0c3-67a4-4291-ae3c-ac75ae78ecaa.png">
+
+### Each Participant sync handles Zoom links, Platform users and sections, and adding the Canvas info to the SIS Import Data Set
+<img width="1280" alt="image" src="https://user-images.githubusercontent.com/5596986/157113773-85edfe62-11c1-4759-86ba-85332e45f0ad.png">
+
+[Link to LucidChart](https://lucid.app/lucidchart/4d47928d-e7a0-43e9-883d-c6dadbc079b2/edit?invitationId=inv_0f1f5865-1a24-4d79-bf13-133594ec0f30) presentation / diagram.
+
+## Canvas
+
 The Canvas SIS Imports API provides a way to transfer data from your Student Information System (SIS) into Canvas like users, sections, enrollments, etc. Salesforce is essentially our SIS at the moment. So we use the SIS Imports API to get Fellows, LCs, TAs, etc provisioned properly in Canvas.
 
-## Canvas Documentation
+### Canvas Documentation
 Before working on any of this code, make sure and have a read through these docs:
 
 1. Basics: https://community.canvaslms.com/t5/Canvas-Basics-Guide/What-are-SIS-Imports/ta-p/47
 2. SIS Imports API: https://canvas.instructure.com/doc/api/sis_imports.html
 3. SIS Import Format Documentation (.csvs): https://canvas.instructure.com/doc/api/file.sis_csv.html
 
-## Flow
+### Flow
 TODO: give high level overview of how the sync works.
 
-## Datasets and Diffing
+### Datasets and Diffing
 TODO: document this
 
-## SIS IDs
+### SIS IDs
 
 TODO: talk about technical considerations of these. Scratch notes below.
 We need whatever ID we choose to ALWAYS stay the same. In SF, we have to merge duplicates so we can't rely on SF IDs for anything that could be merged and we need to preserve the entity in Canvas if the wrong one is chosen
