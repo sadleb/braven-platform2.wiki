@@ -1,5 +1,3 @@
-TODO: add more here. This is just a starting placeholder
-
 # Overview
 The Salesforce Sync takes changes in Salesforce and applies them to Canvas, Platform, Zoom, etc. It also sends information about those 
 services/platforms back to Salesforce to be used in reports, dashboards, and by Campaign Monitor communications.
