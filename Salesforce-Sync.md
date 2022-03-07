@@ -38,3 +38,6 @@ TODO: document this
 
 TODO: talk about technical considerations of these. Scratch notes below.
 We need whatever ID we choose to ALWAYS stay the same. In SF, we have to merge duplicates so we can't rely on SF IDs for anything that could be merged and we need to preserve the entity in Canvas if the wrong one is chosen
+
+## Discord
+The Salesforce Sync to/from Discord is handled separately by the Bot. See [Discord Bot](https://github.com/bebraven/platform/wiki/Discord-Bot) for more info.
