@@ -17,6 +17,9 @@ Below is an overview of how the sync works.
 
 [Link to Google Slides](https://docs.google.com/presentation/d/1bnX_g9FbfE6O3HNB56iYcFnLJj624c1p6aWzmblbJ58/edit#slide=id.SLIDES_API142252589_0) version
 
+## Zoom
+TODO: in addition to overview, note how we run this before the Canvas sync stuff b/c we want their Zoom links to be in SF even if their individual Canvas sync fails
+
 ## Canvas
 
 The Canvas SIS Imports API provides a way to transfer data from your Student Information System (SIS) into Canvas like users, sections, enrollments, etc. Salesforce is essentially our SIS at the moment. So we use the SIS Imports API to get Fellows, LCs, TAs, etc provisioned properly in Canvas.
