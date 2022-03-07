@@ -16,6 +16,8 @@ Here is an overview of how the sync works:
 
 [Link to LucidChart](https://lucid.app/lucidchart/4d47928d-e7a0-43e9-883d-c6dadbc079b2/edit?invitationId=inv_0f1f5865-1a24-4d79-bf13-133594ec0f30) presentation / diagram.
 
+[Link to Google Slides](https://docs.google.com/presentation/d/1bnX_g9FbfE6O3HNB56iYcFnLJj624c1p6aWzmblbJ58/edit#slide=id.SLIDES_API142252589_0) version
+
 ## Canvas
 
 The Canvas SIS Imports API provides a way to transfer data from your Student Information System (SIS) into Canvas like users, sections, enrollments, etc. Salesforce is essentially our SIS at the moment. So we use the SIS Imports API to get Fellows, LCs, TAs, etc provisioned properly in Canvas.
