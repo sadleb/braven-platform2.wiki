@@ -27,9 +27,6 @@ Before working on any of this code, make sure and have a read through these docs
 2. SIS Imports API: https://canvas.instructure.com/doc/api/sis_imports.html
 3. SIS Import Format Documentation (.csvs): https://canvas.instructure.com/doc/api/file.sis_csv.html
 
-### Flow
-TODO: give high level overview of how the sync works.
-
 ### Datasets and Diffing
 TODO: document this
 
