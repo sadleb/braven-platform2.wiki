@@ -37,6 +37,8 @@ TODO: document this
 ### Batch Mode
 TODO: document this
 
+also document `SALESFORCE_SYNC_MAX_DELETES` the setting
+
 ### SIS IDs
 
 TODO: talk about technical considerations of these. Scratch notes below.
