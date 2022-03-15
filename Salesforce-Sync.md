@@ -34,6 +34,9 @@ Before working on any of this code, make sure and have a read through these docs
 ### Datasets and Diffing
 TODO: document this
 
+### Batch Mode
+TODO: document this
+
 ### SIS IDs
 
 TODO: talk about technical considerations of these. Scratch notes below.
