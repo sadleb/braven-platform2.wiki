@@ -47,11 +47,13 @@ We need whatever ID we choose to ALWAYS stay the same. In SF, we have to merge d
 ## Troubleshooting
 ### Salesforce changes aren't taking effect in Platform
 <details><summary>Click to expand</summary>
+
 Heroku Connect could be having issues. It's supposed to sync changes from Salesforce to Platform within seconds but sometimes the Streaming API gets messed up and the connection needs to be restarted [See here](https://github.com/bebraven/platform/wiki/Salesforce#troubleshooting) for tips to troubleshoot that.
 </details>
 
 ### No sync errors, but things are messed up in Canvas
 <details><summary>Click to expand</summary>
+
 If the sync appears to be working, but things get messed up in Canvas and don't match what we expect, an engineer can connect to the prod console and run the following to try and "repair" it:
 ```
 salesforce_program_id = 'theProgramId'
@@ -62,6 +64,7 @@ SyncSalesforceProgram.new(program, 10.minutes.to_i, true).run
 
 ### The sync isn't running
 <details><summary>Click to expand</summary>
+
 1. Go to the [Sidekiq recurring jobs tab](https://platform.braven.org/sidekiq/recurring-jobs) and make sure it's enabled
 <img width="894" alt="image" src="https://user-images.githubusercontent.com/5596986/161258103-a41d2ef7-05f0-4c88-bdf5-eeabff704b87.png">
 
