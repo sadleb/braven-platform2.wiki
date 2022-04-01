@@ -55,6 +55,11 @@ Sometimes the "Streaming API" mechanism gets messed up. If you notice delays in 
 1. In Heroku, open the Heroku Connect add-on
 2. In the "Settings" tab dropdown, choose "Manage Connection"
 3. Click the "Recover" button under the "Recover from Error" section
+<img width="919" alt="image" src="https://user-images.githubusercontent.com/5596986/161259388-069d989d-9001-4cd8-88cd-8c6b29a3256f.png">
+
+#### Updates from Salesforce to the local database aren't happening
+Maybe someone paused Heroku connect? On the same page as the "Recover" button above, check the "Pause" button
+<img width="932" alt="image" src="https://user-images.githubusercontent.com/5596986/161259578-6592ca43-dcb8-4fc4-951a-1e105763e0d4.png">
 
 ### Motivation for using Heroku Connect
 * Local database access is much faster than API calls (GET API calls can range from ~50-500ms)
