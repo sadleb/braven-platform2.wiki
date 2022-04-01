@@ -45,14 +45,30 @@ TODO: talk about technical considerations of these. Scratch notes below.
 We need whatever ID we choose to ALWAYS stay the same. In SF, we have to merge duplicates so we can't rely on SF IDs for anything that could be merged and we need to preserve the entity in Canvas if the wrong one is chosen
 
 ## Troubleshooting
-If changes in Salesforce don't take effect quickly, Heroku Connect could be having issues. [See here](https://github.com/bebraven/platform/wiki/Salesforce#troubleshooting) for tips to troubleshoot that.
+### Salesforce changes aren't taking effect in Platform
+<details><summary>Click to expand</summary>
+Heroku Connect could be having issues. It's supposed to sync changes from Salesforce to Platform within seconds but sometimes the Streaming API gets messed up and the connection needs to be restarted [See here](https://github.com/bebraven/platform/wiki/Salesforce#troubleshooting) for tips to troubleshoot that.
+</details>
 
+### No sync errors, but things are messed up in Canvas
+<details><summary>Click to expand</summary>
 If the sync appears to be working, but things get messed up in Canvas and don't match what we expect, an engineer can connect to the prod console and run the following to try and "repair" it:
 ```
 salesforce_program_id = 'theProgramId'
 program = HerokuConnect::Program.find(salesforce_program_id)
 SyncSalesforceProgram.new(program, 10.minutes.to_i, true).run
 ```
+</details>
+
+### The sync isn't running
+<details><summary>Click to expand</summary>
+1. Go to the [Sidekiq recurring jobs tab](https://platform.braven.org/sidekiq/recurring-jobs) and make sure it's enabled
+<img width="894" alt="image" src="https://user-images.githubusercontent.com/5596986/161258103-a41d2ef7-05f0-4c88-bdf5-eeabff704b87.png">
+
+2. Go to the [Sidekiq locks tab](https://platform.braven.org/sidekiq/locks) and delete the lock if one is being held. This can happen if the server restarted or crashed in the middle of a sync and the lock wasn't released. It will expire after `SALESFORCE_SYNC_MAX_DURATION` seconds (10 min by default) and then syncs of that Program should start again.
+
+3. Rare: maybe someone completely disabled the recurring jobs gem? Check for if `SIDEKIQ_SCHEDULER_ENABLED` is set to false.
+</details>
 
 ## Discord
 The Salesforce Sync to/from Discord is handled separately by the Bot. See [Discord Bot](https://github.com/bebraven/platform/wiki/Discord-Bot) for more info.
