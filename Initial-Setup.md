@@ -25,7 +25,7 @@
 
     *Tip: make sure you `source` the file or restart your shell*
 
-5. Make sure your SalesforceAPI credentials are in place from the SalesforceAPI [Development Environment Setup instructions](https://github.com/bebraven/platform/wiki/Salesforce#development-environment-setup). They should be set in your shell, just like the AWS values above.
+5. Make sure your SalesforceAPI credentials are in place from the [SalesforceAPI Development Environment Setup instructions](https://github.com/bebraven/platform/wiki/Salesforce#development-environment-setup). They should be set in your shell, just like the AWS values above.
 
 6. Get your Heroku Connect connection configured with a `HEROKU_CONNECT_DATABASE_URL` value. We expose read-only access to Salesforce using [Heroku Connect](https://github.com/bebraven/platform/wiki/Salesforce#heroku-connect). Follow these steps to the value:
 
