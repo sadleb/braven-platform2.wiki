@@ -7,6 +7,9 @@ If you're getting permission denied errors on platform.braven.org or platformweb
 # Managing test users
 See [Test & Demo Accounts](https://github.com/bebraven/platform/wiki/Test-&-Demo-Accounts)
 
+# Seeing if Heroku Connect is working
+Open the rails console and make sure `HerokuConnect::Contact.first` returns something. For more troubleshooting hints see [Heroku Connect Troubleshooting](https://github.com/bebraven/platform/wiki/Salesforce#troubleshooting)
+
 # Speeding up your container restart
 ## Redis taking too long to start
 Over time, the size of the Redis volume becomes massive. You can safely blow it away at any time using:
@@ -54,5 +57,4 @@ Things to try when development environment isn’t working properly:
 - Restart container for nginx
 - Check the console for errors
 - Make sure ngrok is running
-
 
