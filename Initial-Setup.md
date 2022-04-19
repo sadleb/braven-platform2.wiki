@@ -3,17 +3,13 @@ First, we need to copy a couple of environment files in the app directory:
     cp .env.example .env
     cp .env.database.example .env.database
 
-Then you'll need to add your AWS credentials and the file upload bucket to your shell enviromnment (e.g. in `~/.bash_profile`):
+Then you'll need to add your AWS credentials and the file upload bucket to your shell enviromnment (e.g. in `~/.bash_profile` or `~/.zshrc`):
 
     export AWS_ACCESS_KEY_ID=<your_key>
     export AWS_SECRET_ACCESS_KEY=<your_secret>
     export AWS_PLATFORM_FILES_BUCKET=<the_dev_file_uploads_bucket>
 
 *Tip: make sure you `source` the file or restart your shell*
-
-You don't really need to change the database passwords in these files, so we're doing this mainly to conform to "best
-practices" for Rails apps in general. But if you do want to pick a different database password, make sure it matches in
-both files.
 
 Now fire up and build the docker environment. This will create/launch the Rails app, as well as a PostgreSQL database
 server for the app to use:
