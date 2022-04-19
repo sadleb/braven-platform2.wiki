@@ -12,6 +12,7 @@
 # Platform
 * [Deployment](Heroku-Tips-&-Tricks)
 * [Instrumentation](Honeycomb-Instrumentation)
+* [CSS & Javascript](CSS-&-Javascript)
 
 # Canvas
 * [Development Environment Setup](Canvas#development-environment-setup)
