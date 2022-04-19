@@ -1,5 +1,10 @@
-1. Get the code on your machine.
-    Assuming you'll store your code in `~/src` run the following (you can use a different directory too):
+# Prerequisites
+1. Get setup in Canvas. You'll need an admin account, a dev Playground course, a dev LTI extension, and a `CANVAS_TOKEN`. [Follow the instructions here](https://github.com/bebraven/platform/wiki/Canvas#development-environment-setup).
+
+2. Get setup in Salesforce. You'll need an admin account in the dev Sandbox and a Connected App. [Follow the instructions here](https://github.com/bebraven/platform/wiki/Salesforce)
+
+# Getting started
+1. Get the code on your machine. Assuming you'll store your code in `~/src` run the following (you can use a different directory too):
 
        cd ~/src
        git clone https://github.com/bebraven/platform.git
@@ -12,16 +17,15 @@
 
        cp .env.example .env
 
-
 4. Get your AWS credentials in place. Talk to your team lead to get these values and add them to your shell environment (e.g. in `~/.bash_profile` or `~/.zshrc`):
 
        export AWS_ACCESS_KEY_ID=<your_key>
        export AWS_SECRET_ACCESS_KEY=<your_secret>
        export AWS_PLATFORM_FILES_BUCKET=<the_dev_file_uploads_bucket>
 
-  *Tip: make sure you `source` the file or restart your shell*
+    *Tip: make sure you `source` the file or restart your shell*
 
-5. Get your Salesforce credentials in place. Follow the steps for the [SalesforceAPI](https://github.com/bebraven/platform/wiki/Salesforce#salesforceapi) to create a Connected App where the following values come from. Add them to your shell environment (same place as the AWS vars above)
+5. Make sure your SalesforceAPI credentials are in place. Follow the SalesforceAPI [Development Environment Setup] instructions (https://github.com/bebraven/platform/wiki/Salesforce#development-environment-setup) to create a Connected App where the following values come from. Add them to your shell environment (same place as the AWS vars above)
 
        export SALESFORCE_PLATFORM_CONSUMER_KEY=<the_key>
        export SALESFORCE_PLATFORM_CONSUMER_SECRET=<the_secret>
@@ -29,8 +33,7 @@
        export SALESFORCE_PLATFORM_PASSWORD=<the_password>
        export SALESFORCE_PLATFORM_SECURITY_TOKEN=<the_security_token>
 
-6. Get your Heroku Connect connection setup. We expose read-only access to Salesforce using [Heroku Connect](https://github.com/bebraven/platform/wiki/Salesforce#heroku-connect).
-To get the dev connection setup:
+6. Get your Heroku Connect connection configured with a `HEROKU_CONNECT_DATABASE_URL` value. We expose read-only access to Salesforce using [Heroku Connect](https://github.com/bebraven/platform/wiki/Salesforce#heroku-connect). Follow these steps to the value:
 
     1. Go to the [staging app in Heroku](https://dashboard.heroku.com/apps/braven-platform-staging)
     2. Click on the Postgres add-on.
@@ -38,7 +41,7 @@ To get the dev connection setup:
     4. Choose the read-only user and hit the "Copy" button.
     5. Set the `HEROKU_CONNECT_DATABASE_URL` ENV variable to this value in your `.env` file created above.
 
-7. TODO: Canvas instructions for `CANVAS_TOKEN`
+7. Make sure your `CANVAS_TOKEN` is in place from the [Canvas Development Environment Setup docs](https://github.com/bebraven/platform/wiki/Canvas#development-environment-setup)
 
 8. Now fire up and build the Docker environment. This will create/launch the Rails app, as well as a PostgreSQL database server for the app to use:
 
@@ -61,71 +64,6 @@ Add a `127.0.0.1   platformweb` to your `/etc/hosts` file to access the Platform
 # SSL support
 
 We have an [nginx-dev container](https://github.com/beyond-z/nginx-dev) that will allow you to access the app over SSL and without specifying the port number. Follow steps 4-5 in the nginx readme to set up the SSL certificate for the first time.
-
-# Canvas
-
-TODO: Update Canvas docs for initial course/user setup.
-
-<!--
-## Create a course
-Create a course in Canvas as your sandbox/development environment. Call it `Playground - <insert your name>`. Publish it.
-
-## Create test users
-In your Canvas course, select **People** in navigation and add test users to your course by email.
-
-Your test user's email address will be your Braven email with a suffix identifying the user.
-
-For example:
-
- - `myname+teststudent1@bebraven.org` for a student
- - `myname+testta1@bebraven.org` for a TA
-
-After adding your test users, they need to accept their course invitations. There are a couple of ways to do this:
-
- - Email: check your email, click on the link to accept the invitation.
- - Canvas: go to **People**, select the user, then click **Act as User**. You will either automatically enroll, or be prompted by Canvas to join the course.
-
-You also need to add your test user to your development database with the same email and Canvas ID.
-
-To locate a user's Canvas ID, go to **People**, and hover over the user's name. The ID will appear in the URL.
-For example: `https://braven.instructure.com/courses/48/users/78`. The user's Canvas ID is 78.
-
-In you development directory, run `devc`, and add your test user in the Rails console.
-
-Edit the **email** and **canvas_id** in the following to match those of your test user:
-
-```
-User.create email: 'some_email', canvas_id: canvas_id, admin: false, first_name: 'Test', last_name: 'Student', password: 'some_password', confirmed_at: DateTime.now
-```
--->
-
-## Configure Canvas API access token
-We use the [Canvas API](https://canvas.instructure.com/doc/api/) to update Canvas Cloud, e.g. add assignments, sections, etc. This is implemented in our `CanvasAPI` library. In order to use this, you need to configure that following in your `.env` file:
-
-```
-CANVAS_URL=https://braven.instructure.com
-CANVAS_TOKEN=<your user-generated access token>
-```
-
-To generate a Canvas access token, go to your [Canvas Account Settings](https://braven.instructure.com/profile/settings). In **Approved Integrations**, click **+ New Access Token**, fill out the form, then **Generate Token**.
-
-Copy the token shown in the follow-up dialog and paste it into `CANVAS_TOKEN` in your `.env` file. You can always re-generate the token and update the environment variable if you lose it.
-
-Restart your `platformweb` Docker container to pick up these changes.
-
-At this point, you should be able to make modifications to your Canvas course using the `CanvasAPI`.
-
-## Configure and Deploy Your Personal LTI Extension
-
-We add functionality to our [online Portal](https://braven.instructure.com) (aka Canvas) by implementing an LTI Extension. Details of what an LTI Extension is can be [found here](https://docs.google.com/document/d/1sLFnqo8-lr556EwyIUHy_jLWOwzGEkub6nFKDWPO58Y/edit?usp=sharing). In order to work on things are added to the Portal through LTI, you'll need to do the following:
-
-[Configure and deploy an LTI extension](https://docs.google.com/document/d/1sLFnqo8-lr556EwyIUHy_jLWOwzGEkub6nFKDWPO58Y/edit#heading=h.pce3b8uoohrj) that will only work on your computer and hit your local development environment as follows (screenshots in the link):
-1. Navigate to [Admin -> Developer Keys](https://braven.instructure.com/accounts/1/developer_keys) in the Portal.
-1. Click `+ Developer Key -> + LTI Key`
-1. Open one of the other developer's keys in a new tab and copy all the setting's from theirs, except adjust the names to your own and in the `Public JWK URL` field, enter your own ngrok URL. E.g. `https://<insertyourname>platform.ngrok.io/public_jwk`
-1. Grab the Client ID, e.g. `160050000000000012`
-1. Deploy the LTI extension only to your Playground course by navigating to `Playground Course -> Settings -> Apps -> View App Configurations` OR just use the URL: `https://braven.instructure.com/courses/[YOUR_COURSE_ID]/settings/configurations
-1. Click `+ App`, change the `Configuration Type` dropdown to `By Client Id`, enter yours and submit.
 
 ## Make Your Dev Env Accessible From The Internet
 
