@@ -4,7 +4,22 @@ Salesforce is the source of truth for much of our information about a person, th
 TODO: add more helpful context
 
 ## SalesforceAPI
-The [SalesforceAPI](https://github.com/bebraven/platform/blob/highlander/lib/salesforce_api.rb) library is how we've traditionally integrated with Salesforce. We're in the process of cutting over read access to Salesforce data to use [Heroku Connect](#heroku-connect). However, we still want to use the `SalesforceAPI` for write access. We don't want to deal with data integrity concerns that trying to use Heroku Connect would introduce.
+The [SalesforceAPI](https://github.com/bebraven/platform/blob/main/lib/salesforce_api.rb) library is how we've traditionally integrated with Salesforce. We're in the process of cutting over read access to Salesforce data to use [Heroku Connect](#heroku-connect). However, we still want to use the `SalesforceAPI` for write access. We don't want to deal with data integrity concerns that trying to use Heroku Connect would introduce.
+
+To setup `SalesforceAPI` access we need to create a Connected App in the Salesforce environment the code needs to connect to.
+[Here is an article](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/quickstart_oauth.htm) to help you through the below steps.
+
+Let's say you are setting up your development environment, first you need a Salesforce user in the Sandbox. Then to get the values to set in your `ENV` variables (see the [Initial Setup](https://github.com/bebraven/platform/wiki/Initial-Setup) ) do the following:
+
+1. Login and go to Setup (the little gear in the top right)
+2. In the Quick Find type "App Manager".
+3. Under App Manager, you can create a "New Connected App" in the top right.
+4. Enable OAuth settings, put in anything for the callback URL (since we don't currently use it), and give it Full Access scope.
+
+*Tip*: If you want to get the key/secret for an existing app click on the little dropdown arrow to the right of it and choose "View".
+
+**Important Note**: whenever you change the password for the account that created the connected app, a new security token
+will be emailed to that user in an email titled "Your new Salesforce security token".
 
 TODO: link to various docs on the API's it uses, like the sObject REST API and the Apex endpoints and the data query API.
 
