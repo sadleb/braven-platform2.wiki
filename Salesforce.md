@@ -12,17 +12,26 @@ To setup `SalesforceAPI` access we need to create a Connected App in the Salesfo
 
 First you need a Salesforce admin user in the Sandbox. Ask your team about getting one of these.
 
-Then to get the values that you'll set in your `ENV` variables (see the [Initial Setup](https://github.com/bebraven/platform/wiki/Initial-Setup) ) do the following:
+Then to get the values that you'll set in the `ENV` variables below do the following to create the Connected Appp:
 
 1. Login and go to Setup (the little gear in the top right)
 2. In the Quick Find type "App Manager".
 3. Under App Manager, you can create a "New Connected App" in the top right.
 4. Enable OAuth settings, put in anything for the callback URL (since we don't currently use it), and give it Full Access scope.
 
-*Tip*: If you want to get the key/secret for an existing app click on the little dropdown arrow to the right of it and choose "View".
+Add the following to your shell environment (e.g. in `~/.bash_profile` or `~/.zshrc`)
 
-**Important Note**: whenever you change the password for the account that created the connected app, a new security token
-will be emailed to that user in an email titled "Your new Salesforce security token".
+       export SALESFORCE_PLATFORM_CONSUMER_KEY=<the_connected_appkey>
+       export SALESFORCE_PLATFORM_CONSUMER_SECRET=<the_connected_app_secret>
+       export SALESFORCE_PLATFORM_USERNAME=<your_username>
+       export SALESFORCE_PLATFORM_PASSWORD=<your_password>
+       export SALESFORCE_PLATFORM_SECURITY_TOKEN=<your_security_token>
+
+*Tips*: 
+1. The security token should be emailed to you. If you don't get one, google how to resend a new one
+2. If you want to get the key/secret for an existing app click on the little dropdown arrow to the right of it and choose "View".
+3. whenever you change the password for the account that created the Connected App, a new security token will be emailed to that user in an email titled "Your new Salesforce security token". You'll have to update the configs.
+4. `source` or restart your shell after setting the variables
 
 ## Heroku Connect
 Heroku Connect is [a Heroku add-on](https://devcenter.heroku.com/categories/heroku-connect) that lets you choose Salesforce objects and sync selected fields from them into a separate database schema in your application's database. We've configured the objects to sync to the `salesforce` schema and setup a [HerokuConnect::HerokuConnectRecord](TODO_link_me) base class that models should subclass if they need access to these tables. They have read-only access, which we also enforce by creating a read-only database user and configuring `HEROKU_CONNECT_DATABASE_URL` with it. See the comments on `HerokuConnect::HerokuConnectRecord` for more info on why and how.
