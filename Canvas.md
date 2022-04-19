@@ -1,3 +1,5 @@
+TODO: write an overview of what Canvas is and what we use it for
+
 # Development Environment Setup
 
 ## Create your Canvas admin user
