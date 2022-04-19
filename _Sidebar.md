@@ -11,7 +11,7 @@
 
 # Platform
 * [Deployment](Heroku-Tips-&-Tricks)
-* [Instrumentation](Honeycomb:-Monitoring-&-Troubleshooting)
+* [Instrumentation](Honeycomb-Instrumentation)
 
 # Canvas
 * [Development Environment Setup](Canvas#development-environment-setup)
