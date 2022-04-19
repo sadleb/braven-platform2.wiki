@@ -1,0 +1,46 @@
+# Development Environment Setup
+
+## Create your Canvas admin user
+TODO: write instructions. This will be the same user used for the tokens and LTI extension below.
+
+## Create a course
+Create a course in Canvas as your sandbox/development environment. Call it `Playground - <insert your name>`. Publish it.
+
+## Configure Canvas API access token
+We use the [Canvas API](https://canvas.instructure.com/doc/api/) to update Canvas Cloud, e.g. add assignments, sections, etc. This is implemented in our `CanvasAPI` library. In order to use this, you need to configure that following in your `.env` file:
+
+```
+CANVAS_URL=https://braven.instructure.com
+CANVAS_TOKEN=<your user-generated access token>
+```
+
+To generate a Canvas access token, go to your [Canvas Account Settings](https://braven.instructure.com/profile/settings). In **Approved Integrations**, click **+ New Access Token**, fill out the form, then **Generate Token**.
+
+Copy the token shown in the follow-up dialog and paste it into `CANVAS_TOKEN` in your `.env` file. You can always re-generate the token and update the environment variable if you lose it.
+
+Restart your `platformweb` Docker container to pick up these changes.
+
+At this point, you should be able to make modifications to your Canvas course using the `CanvasAPI`.
+
+## Configure and Deploy Your Personal LTI Extension
+
+We add functionality to our [online Portal](https://braven.instructure.com) (aka Canvas) by implementing an LTI Extension. Details of what an LTI Extension is can be [found here](https://docs.google.com/document/d/1sLFnqo8-lr556EwyIUHy_jLWOwzGEkub6nFKDWPO58Y/edit?usp=sharing). In order to work on things are added to the Portal through LTI, you'll need to do the following:
+
+[Configure and deploy an LTI extension](https://docs.google.com/document/d/1sLFnqo8-lr556EwyIUHy_jLWOwzGEkub6nFKDWPO58Y/edit#heading=h.pce3b8uoohrj) that will only work on your computer and hit your local development environment as follows (screenshots in the link):
+1. Navigate to [Admin -> Developer Keys](https://braven.instructure.com/accounts/1/developer_keys) in the Portal.
+1. Click `+ Developer Key -> + LTI Key`
+1. Open one of the other developer's keys in a new tab and copy all the setting's from theirs, except adjust the names to your own and in the `Public JWK URL` field, enter your own ngrok URL. E.g. `https://<insertyourname>platform.ngrok.io/public_jwk`
+1. Grab the Client ID, e.g. `160050000000000012`
+1. Deploy the LTI extension only to your Playground course by navigating to `Playground Course -> Settings -> Apps -> View App Configurations` OR just use the URL: `https://braven.instructure.com/courses/[YOUR_COURSE_ID]/settings/configurations
+1. Click `+ App`, change the `Configuration Type` dropdown to `By Client Id`, enter yours and submit.
+
+## Create test users
+See https://github.com/bebraven/platform/wiki/Test-&-Demo-Accounts for how to do this
+
+# Terminology
+
+A **course template** contains all of the content (e.g., modules, [projects](https://github.com/bebraven/platform/wiki/Projects), etc.) for a course. It does **not** contain any enrollments or temporal information (e.g., due dates). They can be found here: https://platform.braven.org/courses
+
+A **launched course** is created from a template and contains a copy of the template's contents. The **contents** of a course, after it is copied from the template and configured. A course, in addition to its contents, has people enrolled in it, sections that people belong to, and also information pertinent to a specific run of the course (e.g., assignment due dates, [project submissions](https://github.com/bebraven/platform/wiki/Project-Submissions), grades).
+
+Both launched courses and course templates are built using **Canvas courses** in https://braven.instructure.com. Canvas itself does **not** distinguish between them.
