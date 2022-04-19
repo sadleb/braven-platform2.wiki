@@ -1,4 +1,4 @@
-# Terminology
+# Projects
 
 A **project** is a Braven concept. It is an interactive form that Fellows fill out and receive a grade for. It is created by Braven designers using our custom Content Editor.
 
@@ -12,31 +12,9 @@ Conceptually, a project can be included in a multiple courses (and course templa
 
 An **assignment** is a Canvas concept. It is an **version** of a **project** that belongs to a Canvas course. It is created in Canvas using the Braven LTI Assignment Selection tool. Versions are immutable and created at the time a project is added to a Canvas assignment. It does **not** change when the project is later edited in the Content Editor. This means, for example, the SJSU Fall 2020 Accelerator course's "Design Your Career" project stays the same when we make edits for future courses. 
 
-# User stories
+A Designer authors and saves a project in [Content Editor](https://platform.braven.org/custom_contents/new). They publish them to Canvas from the [Course Management page](https://platform.braven.org/courses).
 
-- A Designer authors and saves a project in [Content Editor](https://platformweb/custom_contents/new)
-  - **Don't** use the "Question" content types (e.g., anything that inserts a "Done" button, those were meant for modules)
-  - **Save** creates a `custom_content`
-  - **Don't** Publish here, it won't work with Canvas Cloud (it only works with Portal)
-  - In your Rails console, manually set the `type` to `"Project"`. This makes the project visible to the LTI assignment selection drop-down in Canvas.
-- A Designer publishes a project in Canvas as an Assignment
-  - Canvas Cloud > Course > Assignments > + Assignment
-  - In the **Submission Type** drop-down select **External Tool** > **Find**, choose Braven LTI Assignment Placement
-  - Select the project you created in Content Editor from the drop-down
-  - **Confirm** creates a `base_course_custom_content_version` (e.g., a version of the project tied to the course)
-  - **URL** field gets filled in with the `base_course_custom_content_version/{id}/project_submissions#new` URL (e.g., a new submission for the version of the project tied to the course)
-  - **Save** creates the Canvas Assignment
-  - **Publish** makes the Canvas Assignment visible to Fellows
-
-After saving the Assignment in Canvas, you will be redirected and be looking at a Project Submission page, which Fellows interact with. See [Project Submissions](https://github.com/bebraven/platform/wiki/Project-Submissions) for details.
-
-# User stories not yet implemented
-- A Designer creates a project in Content Editor.
-  - Components needed: https://docs.google.com/document/d/1pW91jTLVPj3IfXif0qbzoLt3gFH_A4Eg-ky5J4dGkuQ
-  - Provide a way to set `type` to `"Project"` in the Content Editor UI
-  - Remove the publish button **or** have it programmatically create the Canvas assignment (e.g., do the manual steps below)
-
-# How it's implemented
+## How it's implemented
 
 The information we store in `platformdb` is limited to:
 - Project content (e.g., the HTML in `custom_content:body`), which is custom to Braven
@@ -46,16 +24,28 @@ Aside from those pieces of information, Canvas is the source-of-truth for assign
 
 Data model: https://dbdiagram.io/d/5f6e41177da1ea736e2f6328
 
-## Project contents
+### Project contents
 
 A **Project** is implemented using single-table inheritance. It (like a **Survey**) is a **CustomContent** and uses the `custom_contents` table. This allows the Content Editor to operate on a single data model for both projects and surveys. 
 
 A **ProjectVersion** is also implemented using single-table inheritance. It is a **CustomContentVersion**. and uses the `custom_content_versions` table. A version is an immutable snapshot of a project.
 
-## Join table
+### Join table
 
 A **BaseCourse** represents either a **course** or **course template**. See [Courses & Course Templates](https://github.com/bebraven/platform/wiki/Courses-&-Course-Templates) for a more detailed explanation.
 
 A **CustomContentVersion** represents a **version** of either a **project** or **survey**.
 
 A **BaseCourseCustomContentVersion** is an entry in the `base_course_custom_content_versions` join table, which tells us which project versions/survey versions are in which courses/templates. Conceptually, this model is a Canvas assignment because it is a specific **version** of a project/survey in a specific Canvas course (which is either a Braven course or Braven course template). Because this is a many-to-many relationship, we need a join table to keep track of the mappings in order to be able to create a course by copying an existing course template with assignments set up in it. 
+
+# Project Submissions
+A Fellow views and works on a submission in Canvas when launching a Project. Entries in the project fields are automatically saved to a submission as they work on it. Once the **Submit** is pressed, they are available to TAs to view and grade using Canvas's SpeedGrader. The Speedgrader shows a submission as a read-only project with fields highlighted, populated with student's answers
+
+## How it's implemented
+
+There are three places project submission data is stored:
+1. Canvas Cloud: has a `line_item` for the project submission so it can appear in Canvas's SpeedGrader for grading purposes (`LTIAdvantageAPI::create_score`)
+2. Platform DB: stores the answers tied to a submission (`project_answers.js`)
+3. `project_submissions`: keeps track of when the Fellow submitted (`created_at`) so we can query to get the Fellow's answers at the time of submission
+
+`ProjectSubmission` is a nested resource of `BaseCourseCustomContentVersion`, where the base course is a `Course` and the custom content version is a `ProjectVersion`. This is because project submissions are always tied to a specific version of a project and that project must be present in a course with actual student enrollments.
