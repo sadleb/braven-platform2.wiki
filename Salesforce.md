@@ -1,15 +1,18 @@
 ## Context
 Salesforce is the source of truth for much of our information about a person, their role and participation with Braven, and which systems they should have access to, like Canvas or Platform Admin. We use the Salesforce information to provision folks correctly with the proper permission, in the proper courses/sections/etc.
 
-TODO: add more helpful context
-
 ## SalesforceAPI
 The [SalesforceAPI](https://github.com/bebraven/platform/blob/main/lib/salesforce_api.rb) library is how we've traditionally integrated with Salesforce. We're in the process of cutting over read access to Salesforce data to use [Heroku Connect](#heroku-connect). However, we still want to use the `SalesforceAPI` for write access. We don't want to deal with data integrity concerns that trying to use Heroku Connect would introduce.
 
+TODO: link to various docs on the API's it uses, like the sObject REST API and the Apex endpoints and the data query API.
+
+### Development environment setup
 To setup `SalesforceAPI` access we need to create a Connected App in the Salesforce environment the code needs to connect to.
 [Here is an article](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/quickstart_oauth.htm) to help you through the below steps.
 
-Let's say you are setting up your development environment, first you need a Salesforce user in the Sandbox. Then to get the values to set in your `ENV` variables (see the [Initial Setup](https://github.com/bebraven/platform/wiki/Initial-Setup) ) do the following:
+First you need a Salesforce admin user in the Sandbox. Ask your team about getting one of these.
+
+Then to get the values that you'll set in your `ENV` variables (see the [Initial Setup](https://github.com/bebraven/platform/wiki/Initial-Setup) ) do the following:
 
 1. Login and go to Setup (the little gear in the top right)
 2. In the Quick Find type "App Manager".
@@ -20,8 +23,6 @@ Let's say you are setting up your development environment, first you need a Sale
 
 **Important Note**: whenever you change the password for the account that created the connected app, a new security token
 will be emailed to that user in an email titled "Your new Salesforce security token".
-
-TODO: link to various docs on the API's it uses, like the sObject REST API and the Apex endpoints and the data query API.
 
 ## Heroku Connect
 Heroku Connect is [a Heroku add-on](https://devcenter.heroku.com/categories/heroku-connect) that lets you choose Salesforce objects and sync selected fields from them into a separate database schema in your application's database. We've configured the objects to sync to the `salesforce` schema and setup a [HerokuConnect::HerokuConnectRecord](TODO_link_me) base class that models should subclass if they need access to these tables. They have read-only access, which we also enforce by creating a read-only database user and configuring `HEROKU_CONNECT_DATABASE_URL` with it. See the comments on `HerokuConnect::HerokuConnectRecord` for more info on why and how.
