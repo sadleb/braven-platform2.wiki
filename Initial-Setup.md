@@ -1,77 +1,66 @@
-First, we need to copy a couple of environment files in the app directory:
+1. Get the code on your machine.
+    Assuming you'll store your code in `~/src` run the following (you can use a different directory too):
 
-    cp .env.example .env
-    cp .env.database.example .env.database
+       cd ~/src
+       git clone https://github.com/bebraven/platform.git
+       cd platform
 
-Then you'll need to add your AWS credentials and the file upload bucket to your shell enviromnment (e.g. in `~/.bash_profile` or `~/.zshrc`):
 
-    export AWS_ACCESS_KEY_ID=<your_key>
-    export AWS_SECRET_ACCESS_KEY=<your_secret>
-    export AWS_PLATFORM_FILES_BUCKET=<the_dev_file_uploads_bucket>
+2. Download and install Docker. On a Mac [its here](https://docs.docker.com/desktop/mac/install/)
 
-*Tip: make sure you `source` the file or restart your shell*
+3. Get your general environment variables in place
 
-Now fire up and build the docker environment. This will create/launch the Rails app, as well as a PostgreSQL database
-server for the app to use:
+       cp .env.example .env
 
-    docker-compose up -d
+
+4. Get your AWS credentials in place. Talk to your team lead to get these values and add them to your shell environment (e.g. in `~/.bash_profile` or `~/.zshrc`):
+
+       export AWS_ACCESS_KEY_ID=<your_key>
+       export AWS_SECRET_ACCESS_KEY=<your_secret>
+       export AWS_PLATFORM_FILES_BUCKET=<the_dev_file_uploads_bucket>
+
+  *Tip: make sure you `source` the file or restart your shell*
+
+5. Get your Salesforce credentials in place. Follow the steps for the [SalesforceAPI](https://github.com/bebraven/platform/wiki/Salesforce#salesforceapi) to create a Connected App where the following values come from. Add them to your shell environment (same place as the AWS vars above)
+
+       export SALESFORCE_PLATFORM_CONSUMER_KEY=<the_key>
+       export SALESFORCE_PLATFORM_CONSUMER_SECRET=<the_secret>
+       export SALESFORCE_PLATFORM_USERNAME=<the_username>
+       export SALESFORCE_PLATFORM_PASSWORD=<the_password>
+       export SALESFORCE_PLATFORM_SECURITY_TOKEN=<the_security_token>
+
+6. Get your Heroku Connect connection setup. We expose read-only access to Salesforce using [Heroku Connect](https://github.com/bebraven/platform/wiki/Salesforce#heroku-connect).
+To get the dev connection setup:
+
+    1. Go to the [staging app in Heroku](https://dashboard.heroku.com/apps/braven-platform-staging)
+    2. Click on the Postgres add-on.
+    3. Select the "Credentials" tab.
+    4. Choose the read-only user and hit the "Copy" button.
+    5. Set the `HEROKU_CONNECT_DATABASE_URL` ENV variable to this value in your `.env` file created above.
+
+7. TODO: Canvas instructions for `CANVAS_TOKEN`
+
+8. Now fire up and build the Docker environment. This will create/launch the Rails app, as well as a PostgreSQL database server for the app to use:
+
+       docker-compose up -d
 
 This will take a while the first time, because Docker has to download a Ruby image and a PostgreSQL image and set them
 up. It will also install all the necessary Ruby gems and JavaScript libraries the app requires.
 
-Now create the needed databases:
+9. Now create the needed databases:
 
-    docker-compose run platformweb bundle run rake db:create db:schema:load db:dummies
+       docker-compose run platformweb bundle run rake db:create db:schema:load db:dummies
 
 We've configured Docker to run our Rails app on port 3020, so go to http://localhost:3020 in your favorite browser. If
 everything's working correctly, you should be brought to the app's homepage.
+
+# TODO: cleanup the docs below here to fit with first time setup
 
 Add a `127.0.0.1   platformweb` to your `/etc/hosts` file to access the Platform app via http://platformweb:3020.
 
 # SSL support
 
 We have an [nginx-dev container](https://github.com/beyond-z/nginx-dev) that will allow you to access the app over SSL and without specifying the port number. Follow steps 4-5 in the nginx readme to set up the SSL certificate for the first time.
-
-# Salesforce
-
-## API
-If you need to work on anything that hits the Salesforce API, you'll need to setup the following
-environment variables in your `~/.bash_profile`.
-[Here is an article](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/quickstart_oauth.htm) to help you through the below steps.
-
-
-    export SALESFORCE_PLATFORM_CONSUMER_KEY=<the_key>
-    export SALESFORCE_PLATFORM_CONSUMER_SECRET=<the_secret>
-    export SALESFORCE_PLATFORM_USERNAME=<the_username>
-    export SALESFORCE_PLATFORM_PASSWORD=<the_password>
-    export SALESFORCE_PLATFORM_SECURITY_TOKEN=<the_security_token>
-
-The values to use come from the Connected App in the Salesforce environment you are working against and
-for the user that setup that connected app. To create them in a given Salesforce environment (prod, staging, dev)
-first ask someone to create a Salesforce account for you (or get the admin account).
-
-1. Login and go to Setup (the little gear in the top right)
-2. In the Quick Find type "App Manager".
-3. Under App Manager, you can create a "New Connected App" in the top right.
-4. Enable OAuth settings, put in anything for the callback URL (since we don't currently use it), and give it Full Access scope.
-
-*Tip*: If you want to get the key/secret for an existing app click on the little dropdown arrow to the right of it and choose "View".
-
-**Important Note**: whenever you change the password for the account that created the connected app, a new security token
-will be emailed to that user in an email titled "Your new Salesforce security token".
-
-## Heroku Connect
-
-We expose read-only access to Salesforce using [Heroku Connect](https://github.com/bebraven/platform/wiki/Salesforce#heroku-connect).
-To set this up for dev:
-1. Go to the [staging app in Heroku](https://dashboard.heroku.com/apps/braven-platform-staging)
-2. Click on the Postgres add-on.
-3. Select the "Credentials" tab.
-4. Choose the read-only user and hit the "Copy" button.
-5. Set the `HEROKU_CONNECT_DATABASE_URL` ENV variable to this value in your `.env`.
-6. Make sure and restart your container.
-
-To see if it's working, open the rails console and make sure `HerokuConnect::Contact.first` returns something.
 
 # Canvas
 
@@ -157,13 +146,3 @@ At this point, you should be able to use the [Course Management page](`https://p
 1. Find your course in the list [here](`https://platformweb/courses`) and **Edit**.
 1. You should be able to **Add** Waivers, Peer Reviews, Modules, Projects, and Impact Surveys in the UI.
 1. Click the link on the content's title and you should see it in Canvas as an Assignment.
-
-# Dummy Data
-
-In dev or staging environments, we may want a few users, etc to work with. Unlike the seed data above,
-this data is NOT meant for production. Therefore, it has a separate source file (db/dummies.rb) and rake task:
-
-    rake db:dummies
-
-This currently generates a number of users. It uses our the factories from our test suite,
-which have been updated to show more variety in names and emails.
