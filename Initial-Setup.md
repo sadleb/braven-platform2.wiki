@@ -1,9 +1,9 @@
 # Prerequisites
-1. Get setup in Canvas. You'll need an admin account, a dev Playground course, a dev LTI extension, and a `CANVAS_TOKEN`. [Follow the instructions here](https://github.com/bebraven/platform/wiki/Canvas#development-environment-setup).
+1. [Follow the instructions here](https://github.com/bebraven/platform/wiki/Canvas#development-environment-setup) to get setup in Canvas with an admin account, a dev Playground course, a dev LTI extension, and a `CANVAS_TOKEN`. 
 
-2. Get setup in Salesforce. You'll need an admin account in the dev Sandbox and a Connected App. [Follow the instructions here](https://github.com/bebraven/platform/wiki/Salesforce)
+2. [Follow the instructions here](https://github.com/bebraven/platform/wiki/Salesforce) to get setup in Salesforce with an admin account in the dev Sandbox and a Connected App with it's associated `ENV` variables. 
 
-# Getting started
+# Get the app running
 1. Get the code on your machine. Assuming you'll store your code in `~/src` run the following (you can use a different directory too):
 
        cd ~/src
@@ -17,7 +17,7 @@
 
        cp .env.example .env
 
-4. Get your AWS credentials in place. Talk to your team lead to get these values and add them to your shell environment (e.g. in `~/.bash_profile` or `~/.zshrc`):
+4. Get your AWS credentials in place. Talk to your team to get these values and add them to your shell environment (e.g. in `~/.bash_profile` or `~/.zshrc`):
 
        export AWS_ACCESS_KEY_ID=<your_key>
        export AWS_SECRET_ACCESS_KEY=<your_secret>
@@ -27,7 +27,7 @@
 
 5. Make sure your SalesforceAPI credentials are in place from the [SalesforceAPI Development Environment Setup instructions](https://github.com/bebraven/platform/wiki/Salesforce#development-environment-setup). They should be set in your shell, just like the AWS values above.
 
-6. Get your Heroku Connect connection configured with a `HEROKU_CONNECT_DATABASE_URL` value. We expose read-only access to Salesforce using [Heroku Connect](https://github.com/bebraven/platform/wiki/Salesforce#heroku-connect). Follow these steps to the value:
+6. Get your [Heroku Connect](https://github.com/bebraven/platform/wiki/Salesforce#heroku-connect) configured with a `HEROKU_CONNECT_DATABASE_URL` value. This is for read-only access to Salesforce. Follow these steps to get the value:
 
     1. Go to the [staging app in Heroku](https://dashboard.heroku.com/apps/braven-platform-staging)
     2. Click on the Postgres add-on.
@@ -37,40 +37,45 @@
 
 7. Make sure your `CANVAS_TOKEN` is in place from the [Canvas Development Environment Setup docs](https://github.com/bebraven/platform/wiki/Canvas#development-environment-setup)
 
-8. Now fire up and build the Docker environment. This will create/launch the Rails app, as well as a PostgreSQL database server for the app to use:
+8. Make the `platformweb` domain name work on your local machine so that http://platformweb:3020 will work instead of http://localhost:3020. Do this by adding a `127.0.0.1   platformweb` to your `/etc/hosts` file.
+
+    *Tip: you need to edit `/etc/hosts` with root access. E.g. `sudo vim /etc/hosts` or `sudo nano /etc/hosts` to edit it.*
+
+9. Now fire up and build the Docker environment. This will create/launch the Rails app, as well as a PostgreSQL database server for the app to use:
 
        docker-compose up -d
 
-This will take a while the first time, because Docker has to download a Ruby image and a PostgreSQL image and set them
-up. It will also install all the necessary Ruby gems and JavaScript libraries the app requires.
+    *This will take a while the first time, because Docker has to download a Ruby image and a PostgreSQL image and set them
+up. It will also install all the necessary Ruby gems and JavaScript libraries the app requires.*
 
-9. Now create the needed databases:
+10. Now create the needed databases:
 
-       docker-compose run platformweb bundle run rake db:create db:schema:load db:dummies
+        docker-compose run platformweb bundle run rake db:create db:schema:load db:dummies
 
-We've configured Docker to run our Rails app on port 3020, so go to http://localhost:3020 in your favorite browser. If
+11. We've configured Docker to run our Rails app on port 3020, so go to http://platformweb:3020 in your favorite browser. If
 everything's working correctly, you should be brought to the app's homepage.
 
-# TODO: cleanup the docs below here to fit with first time setup
+# Make the app work from Canvas
 
-Add a `127.0.0.1   platformweb` to your `/etc/hosts` file to access the Platform app via http://platformweb:3020.
+1. To launch platform pages from Canvas, the app needs to be accessible over SSL from the external internet.
 
-# SSL support
+3. Make it work over SSL with no port using our `nginx` container by following the [README](https://github.com/bebraven/nginx-dev) to get the container running locally.
 
-We have an [nginx-dev container](https://github.com/beyond-z/nginx-dev) that will allow you to access the app over SSL and without specifying the port number. Follow steps 4-5 in the nginx readme to set up the SSL certificate for the first time.
+4. After the above step, you should be able to hit https://platformweb and not get an error.
 
-## Make Your Dev Env Accessible From The Internet
+5. Make your development environment available from the internet and not just your local machine.
 
-Set up [ngrok.io](https://dashboard.ngrok.com/) in order to expose your local dev env to the public internet as follows:
+    1. Set up [ngrok.io](https://dashboard.ngrok.com/) to expose it to the public internet as follows:
+    2. Ask the team for an invite to [ngrok.io](https://dashboard.ngrok.com/). Create your account, download the tool, and configure it.
+    3. Reserve an ngrok subdomain [here](https://dashboard.ngrok.com/endpoints/domains) - call it `<insertyourname>platform` (e.g. `brianplatform`)
+    4. Start an ngrok tunnel with the command: `ngrok http https://platformweb -subdomain=<insertyourname>platform`
+    5. Check that you can hit your local dev env from the public internet at: `https://<insertyourname>platform.ngrok.io`
 
-1. Ask the team for an invite to [ngrok.io](https://dashboard.ngrok.com/). Create your account, download the tool, and configure it.
-1. Reserve an ngrok subdomain [here](https://dashboard.ngrok.com/endpoints/domains) - call it `<insertyourname>platform` (e.g. `brianplatform`)
-1. Start an ngrok tunnel with the command: `ngrok http https://platformweb -subdomain=<insertyourname>platform`
-1. Check that you can hit your local dev env from the public internet at: `https://<insertyourname>platform.ngrok.io`
+    *Tip: I leave `ngrok` running at all times. Remember to re-start `ngrok` if you reboot your computer.*
 
-I leave ngrok running at all times, but technically you only need it if you're using your local platformweb via Canvas (braven.instructure.com). Remember to re-start ngrok if you reboot your computer.
+# Does It Work?
 
-## Does It Work?
+# TODO: update these instructions
 
 At this point, you should be able to use the [Course Management page](`https://platformweb/courses`) to add update your Canvas course.
 
