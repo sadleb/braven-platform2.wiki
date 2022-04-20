@@ -4,7 +4,7 @@
 * [Git Workflow](Git-Workflow)
 * [Creating Test Users](Test-&-Demo-Accounts)
 * [Engineering Handbook](Engineering-Handbook)
-* [Tips & Tricks](Development-Environment---Tips-&-Tricks)
+* [Tips & Tricks](Dev-Tips-&-Tricks)
 
 # Salesforce
 * [SalesforceAPI](Salesforce#salesforceapi)
