@@ -22,12 +22,12 @@
 * [React](React)
 
 ## Features / functionality
+* [Login](Login) - TODO
 * [Projects](Projects)
 * [Modules](Modules) - TODO
 * [Form Assembly](Form-Assembly) - TODO
 * [Attendance](Attendance) - TODO
 * [Evaluations](Evaluations) - TODO
-* [Single Sign On](Single-Sign-On) - TODO
 
 # Discord
 * [Discord Bot](Discord-Bot)
