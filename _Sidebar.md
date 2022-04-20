@@ -13,6 +13,18 @@
 * [Deployment](Heroku-Tips-&-Tricks)
 * [Instrumentation](Honeycomb-Instrumentation)
 * [CSS & Javascript](CSS-&-Javascript)
+* [React](React)
+
+## Features / functionality
+* [Projects](Projects)
+* [Modules](Modules) - TODO
+* [Form Assembly](Form-Assembly) - TODO
+* [Attendance](Attendance) - TODO
+* [Evaluations](Evaluations) - TODO
+* [Single Sign On](Single-Sign-On) - TODO
 
 # Canvas
 * [Development Environment Setup](Canvas#development-environment-setup)
+
+# Discord
+* [Discord Bot](Discord-Bot)
