@@ -2,7 +2,8 @@
 * [Initial Setup](Initial-Setup)
 * [Making Changes](Making-Changes)
 * [Git Workflow](Git-Workflow)
-* [Engineering-Handbook](Engineering-Handbook)
+* [Creating Test Users](Test-&-Demo-Accounts)
+* [Engineering Handbook](Engineering-Handbook)
 * [Tips & Tricks](Development-Environment---Tips-&-Tricks)
 
 # Salesforce
