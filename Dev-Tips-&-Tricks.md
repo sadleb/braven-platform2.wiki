@@ -5,10 +5,10 @@ TODO: add to this page
 If you're getting permission denied errors on platform.braven.org or platformweb, try hitting the force-logout URL and logging in again. On platformweb, that's `https://platformweb/cas/logout`.
 
 # Managing test users
-See [Test & Demo Accounts](https://github.com/bebraven/platform/wiki/Test-&-Demo-Accounts)
+See [Test & Demo Accounts](Test-&-Demo-Accounts)
 
 # Seeing if Heroku Connect is working
-Open the rails console and make sure `HerokuConnect::Contact.first` returns something. For more troubleshooting hints see [Heroku Connect Troubleshooting](https://github.com/bebraven/platform/wiki/Salesforce#troubleshooting)
+Open the rails console and make sure `HerokuConnect::Contact.first` returns something. For more troubleshooting hints see [Heroku Connect Troubleshooting](Salesforce#troubleshooting)
 
 # Speeding up your container restart
 ## Redis taking too long to start
