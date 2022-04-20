@@ -1,6 +1,8 @@
 # Getting Started
 * [Initial Setup](Initial-Setup)
 * [Making Changes](Making-Changes)
+* [Git Workflow](Git-Workflow)
+* [Engineering-Handbook](Engineering-Handbook)
 * [Tips & Tricks](Development-Environment---Tips-&-Tricks)
 
 # Salesforce
@@ -8,6 +10,9 @@
   * [Development Environment Setup](Salesforce#development-environment-setup)
 * [Heroku Connect](Salesforce#heroku-connect)
 * [Sync](Salesforce-Sync)
+
+# Canvas
+* [Development Environment Setup](Canvas#development-environment-setup)
 
 # Platform
 * [Deployment](Heroku-Tips-&-Tricks)
@@ -22,9 +27,6 @@
 * [Attendance](Attendance) - TODO
 * [Evaluations](Evaluations) - TODO
 * [Single Sign On](Single-Sign-On) - TODO
-
-# Canvas
-* [Development Environment Setup](Canvas#development-environment-setup)
 
 # Discord
 * [Discord Bot](Discord-Bot)
