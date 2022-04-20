@@ -1,7 +1,9 @@
+We started trying to setup the React infrastructure and guidance by implementing the Take Attendance feature using it. We didn't fully finish though but this outlines where we left off if we want to revisit getting React components going properly:
 
 # Take Attendance example code
 
-See branch [`highlander-attendance-react`](https://github.com/bebraven/platform/compare/highlander...highlander-attendance-react?expand=1)
+See the following PR
+*  [PROTOTYPE: Attendance Form using React](https://github.com/bebraven/platform/pull/608)
 
 ## React concepts in code
 - `React.Component` class: commits from beginning of branch to commit [`065b30b`]
