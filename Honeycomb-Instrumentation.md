@@ -30,16 +30,16 @@ it comes under load in production:
 
 ```
 Honeycomb.start_span(name: 'maybe_slow_operation') do |span|
-  span.add_field('interesting_thing', 'banana')
+  Honeycomb.add_field('interesting_thing', 'banana')
 end
 ```
 
 The auto-instrumented Rails stuff is configured in `config/initializers/honeycomb.rb`
 
-Remember, `Honeycomb.add_field` automatically prepends an `app.` namespace to the field name, but `span.add_field` does NOT! So be sure to use `app.` when you're adding app-y things to spans. The following are equivalent:
+Remember, `Honeycomb.add_field_to_trace` automatically prepends an `app.` namespace to the field name, but `Honeycomb.add_field` does NOT! So be sure to use `app.` when you're adding app-y things to spans. The following are equivalent:
 
     Honeycomb.add_field_to_trace('my_field_name')
-    span.add_field('app.my_field_name')
+    Honeycomb.add_field('app.my_field_name')
 
 
 TODO:
