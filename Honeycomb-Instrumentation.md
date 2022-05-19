@@ -22,7 +22,7 @@ For example:
 - `app.salesforce.contact.id`
 
 ```
-Honeycomb.add_field('interesting_thing', 'banana')
+Honeycomb.add_field_to_trace('interesting_thing', 'banana')
 ```
 
 And here is an example of wrapping something that may be slow in a span so you can find out for sure once
@@ -38,7 +38,7 @@ The auto-instrumented Rails stuff is configured in `config/initializers/honeycom
 
 Remember, `Honeycomb.add_field` automatically prepends an `app.` namespace to the field name, but `span.add_field` does NOT! So be sure to use `app.` when you're adding app-y things to spans. The following are equivalent:
 
-    Honeycomb.add_field('my_field_name')
+    Honeycomb.add_field_to_trace('my_field_name')
     span.add_field('app.my_field_name')
 
 
