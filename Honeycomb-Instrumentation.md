@@ -3,6 +3,19 @@ Just add `trace.trace_id` to your “Group By” clause when querying and you ca
 
 ## Instrumenting Traces
 
+### Default Fields
+We have [added the following fields](https://github.com/bebraven/platform/pull/763) to every span in Honeycomb, in order to make gaining context easier when analyzing/debugging:
+- app.user.id
+- app.user.email
+- app.canvas.user.id
+- app.salesforce.contact.id
+
+We also added the following fields to the span where the Honeycomb user context is added (usually the controller span).
+This lets us easily see who can login and with what email:
+- user.registered?
+- user.confirmed?
+- app.user.unconfirmed_email
+
 ### Server Side Instrumentation (Rails / Ruby / Beeline)
 
 On the server-side we use [Honeycomb Beeline](https://docs.honeycomb.io/getting-data-in/ruby/beeline/). Here
