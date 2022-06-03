@@ -35,7 +35,11 @@ alias devs='docker-compose exec platformweb /bin/bash'
 alias devl='docker-compose logs -f | grep -Ev "redis-persistent"'
 ### Run the tests. Note that you can append a specific test to run. E.g. run tests for one controller
 ### devt spec/controllers/the_controller_spec.rb
-alias devt='docker-compose exec platformweb bundle exec rspec'
+### Note: this filters out annoying messages when running the test suite
+devt() {
+    echo "RUNNING rspec tests using script from ~/.bash_scripts"
+    docker-compose exec platformweb bundle exec rspec $1 | grep -Ev "Libhoney::TransmissionClient|Killing session flusher|Shutting down background worker"
+}
 ```
 </details>
 
