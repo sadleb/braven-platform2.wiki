@@ -62,12 +62,6 @@ See `application_controller.rb#add_honeycomb_and_sentry_fields` for the full lis
 #### Auto-instrumentation
 The auto-instrumented Rails stuff is configured in `config/initializers/honeycomb.rb`. This adds things like `process_action.action_controller` related fields
 
-Note, `app.` is automatically prepended to all fields we add using the above guidance. If you need a different namespace, like it's job related or generally not "app" related, see the Beeline docs on how to use `add_field` directly on the span.
-
-TODO:
-- Might be helpful to mention that you can send things to Honeycomb if you need to test by starting the prod console and using the above Honeycomb.start_span and Honeycomb.add_field or span.add_field commands used above
-- Might also be useful to add in that you can set up triggers to send alerts via email or slack by going to Honeycomb and selecting ‘triggers’ from the menu to add in what you want to alert on 
-
 #### IDs as strings
 
 When sending any type of ID (or any numeric value that might be larger than what fits in the float64 data type), ALWAYS convert it to a string before adding to a Honeycomb span. Example:
@@ -79,6 +73,8 @@ If you don't convert it to a string, and the number happens to be "too big", it 
 #### Field names
 
 [Naming Honeycomb fields](https://docs.honeycomb.io/working-with-your-data/best-practices/make-data-discoverable/) in a consistent way makes discovery easier. When choosing a name for a new field. consider the following guidelines.
+
+Note that `app.` is automatically prepended to all fields we add using the below guidance. So when querying for spans you'd query for `app.user.id` instead of `user.id`. If you need a different namespace, like it's job related or generally not "app" related, see the Beeline docs on how to use `add_field` directly on the span.
 
 Things that represent objects in our database:
 
@@ -114,13 +110,23 @@ Exceptions we catch and log manually (note these are discrete from `error` and `
 For more context on our norms, see [the PR where Honeycomb field norms were introduced](https://github.com/bebraven/platform/pull/631), and [its associated Asana task](https://app.asana.com/0/1174274412967132/1200055379602516/f).
 
 #### Alerts
-We added an `add_alert` and `add_support_alert` helper in `lib/honeycomb_braven.rb` module. Use these methods when something happens and we want an alert in either the engineering alerts channel or the product support alerts channel.
-See the docs on the Module for details.
+When something happens that folks should be alerted about in Slack, use the `add_alert` or `add_support_alert` helpers in the `lib/honeycomb_braven.rb` module. See [the docs on the Module](https://github.com/bebraven/platform/blob/main/lib/honeycomb_braven.rb#L26) for details.
 
-E.g.
+E.g. the following would result in a "ALERT: Something's wrong" trigger to ping the `alerts-eng-highlander` Slack channel with this information. Engineers monitor that channel.
+
 ```
 Honeycomb.add_alert('blah_failed', 'Some message about what happened.')
 ```
+
+The following would result in the same alert in the `alerts-platform` Slack channel. Product Support monitors that channel.
+```
+Honeycomb.add_support_alert('blah_failed', 'Some message about what happened.')
+```
+
+### Triggers
+TODO:
+- Might be helpful to mention that you can send things to Honeycomb if you need to test by starting the prod console and using the above Honeycomb.start_span and Honeycomb.add_field or span.add_field commands used above
+- Might also be useful to add in that you can set up triggers to send alerts via email or slack by going to Honeycomb and selecting ‘triggers’ from the menu to add in what you want to alert on 
 
 ### Client Side Instrumentation (Boomerang / Javascript / Proxy)
 
