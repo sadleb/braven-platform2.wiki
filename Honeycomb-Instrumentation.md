@@ -1,51 +1,72 @@
+## Querying for Spans
+TODO: add tips and tricks here.
+
+If you have a list of spans grouped by something, like the path or user, but want to dig into a single group just hover over it in the Results tab and three little dots will show up for each grouping column.
+
+<img width="600" alt="image" src="https://user-images.githubusercontent.com/5596986/172624388-a2bb59e0-74e0-4e17-9c2a-2b6e7a608a78.png">
+
+Click them and choose "show only events in this group"
+
+<img width="600" alt="image" src="https://user-images.githubusercontent.com/5596986/172624460-9372442d-c86e-41ca-bb4a-ad6cc8d8c160.png">
+
 ## Viewing Traces
-Just add `trace.trace_id` to your “Group By” clause when querying and you can click in this to see the trace of all related spans.
+Once you've edited your query down to showing the spans you care about, head over to the Traces tab or the Raw Data tab and click the little icon on the left to view the trace for a given span:
+
+<img width="115" alt="image" src="https://user-images.githubusercontent.com/5596986/172622301-0cc62004-2b46-4888-94c2-855f4b3b7101.png">
+
+A trace shows a waterfall view of all spans in that trace so you can see the code path a request took and the details at each step of the way.
 
 ## Instrumenting Traces
 
 ### Server Side Instrumentation (Rails / Ruby / Beeline)
 
-On the server-side we use [Honeycomb Beeline](https://docs.honeycomb.io/getting-data-in/ruby/beeline/). Here
-is an example of how to add a piece of interesting information to the current trace:
+On the server-side we use [Honeycomb Beeline](https://docs.honeycomb.io/getting-data-in/ruby/beeline/) to instrument the Ruby code.
+
+Here is an example of how to add a piece of interesting information to every span in the current trace:
+
+```
+Honeycomb.add_field_to_trace('interesting_thing_that_applies_to_whole_trace', 'banana')
+```
+
+And here is an example of wrapping something that may be slow in a span so you can find out for sure once it comes under load in production:
+
+```
+Honeycomb.start_span(name: 'maybe_slow_operation') do
+  Honeycomb.add_field('interesting_thing', 'banana')
+end
+```
+
+And here is an example of wrapping something complex with troubleshooting information
+```
+Honeycomb.start_span(name: 'complex_method_name') do
+  Honeycomb.add_field('interesting_thing', 'banana')
+  ... complexity
+  Honeycomb.add_field('interesting_thing_that_will_help_understand_what_the_code_did', 'ate_bananas')
+end
+```
+
+It's very important that you name your fields and spans according to the [guidance below](#Field-names).
 
 #### Default Fields
 
-We add default fields to aid with troubleshooting. It is easier to find user-specific information and issue-specific information, given user fields or a given issue, when these default fields are included in every span in the trace.
+We add some default fields to every span to make it is easier to find what you want if you know the user, course, assignment, etc that you're interested in.
 
-`platform/app/controllers/application_controller.rb` contains the method :add_honeycomb_and_sentry_fields.
-This adds the default fields to the request.
-
-For example:
+Some example default fields:
 - `app.user.id`
 - `app.user.email`
 - `app.canvas.user.id`
 - `app.salesforce.contact.id`
 
-```
-Honeycomb.add_field_to_trace('interesting_thing', 'banana')
-```
+See `application_controller.rb#add_honeycomb_and_sentry_fields` for the full list.
 
-And here is an example of wrapping something that may be slow in a span so you can find out for sure once
-it comes under load in production:
+#### Auto-instrumentation
+The auto-instrumented Rails stuff is configured in `config/initializers/honeycomb.rb`. This adds things like `process_action.action_controller` related fields
 
-```
-Honeycomb.start_span(name: 'maybe_slow_operation') do |span|
-  Honeycomb.add_field('interesting_thing', 'banana')
-end
-```
-
-The auto-instrumented Rails stuff is configured in `config/initializers/honeycomb.rb`
-
-Remember, `Honeycomb.add_field_to_trace` automatically prepends an `app.` namespace to the field name, but `Honeycomb.add_field` does NOT! So be sure to use `app.` when you're adding app-y things to spans. The following are equivalent:
-
-    Honeycomb.add_field_to_trace('my_field_name')
-    Honeycomb.add_field('app.my_field_name')
-
+Note, `app.` is automatically prepended to all fields we add using the above guidance. If you need a different namespace, like it's job related or generally not "app" related, see the Beeline docs on how to use `add_field` directly on the span.
 
 TODO:
 - Might be helpful to mention that you can send things to Honeycomb if you need to test by starting the prod console and using the above Honeycomb.start_span and Honeycomb.add_field or span.add_field commands used above
 - Might also be useful to add in that you can set up triggers to send alerts via email or slack by going to Honeycomb and selecting ‘triggers’ from the menu to add in what you want to alert on 
-
 
 #### IDs as strings
 
@@ -59,44 +80,47 @@ If you don't convert it to a string, and the number happens to be "too big", it 
 
 [Naming Honeycomb fields](https://docs.honeycomb.io/working-with-your-data/best-practices/make-data-discoverable/) in a consistent way makes discovery easier. When choosing a name for a new field. consider the following guidelines.
 
-Things we want to get notifications about:
-
-* `app.alert.blah`
-  * Example: `app.alert.attendance.no_events`
-  * Example: `app.alert.attendance.multiple_sections`
-
 Things that represent objects in our database:
 
-* `app.<snake_case class/model name>.<column name>`
-  * Example: `app.user.id` (see also [above](#ids-as-strings))
-  * Example: `app.user.email`
-  * Example: `app.course.id`
+* `<snake_case class/model name>.<column name>`
+  * Example: `user.id` (see also [above](#ids-as-strings))
+  * Example: `user.email`
+  * Example: `course.id`
 
 Things that represent objects in the Canvas database:
 
-* `app.canvas.<snake_case class/model name>.<column name>`
-  * Always `app.canvas.user.id`, never `app.user.canvas_user_id`
-  * Always `app.canvas.assignment.id`, never `app.course_project_version.canvas_assignment_id`
+* `canvas.<snake_case class/model name>.<column name>`
+  * Always `canvas.user.id`, never `user.canvas_user_id`
+  * Always `canvas.assignment.id`, never `course_project_version.canvas_assignment_id`
 
 Other things we don't want to get notifications about, but might help with debugging. A lot of fields will probably fall under this category:
 
-* `app.<where to look in the code>.blah`
-    * Example: `app.unpublish.canvas_assignment_not_found`
-    * Example: `app.lti_launch_cleanup.current_server_time`
+* `<where to look in the code>.blah`
+    * Example: `rise360_module.unpublish.canvas_assignment_not_found`
+    * Example: `lti_launch_cleanup.current_server_time`
     * Example: `js.app.rise360_module_versions.addRateThisModuleCSS`
         * *Note:* we have Javascript wrappers to make this easier to do from JS. See the examples in `packs/honeycomb.js` and [this PR](https://github.com/bebraven/platform/pull/649) for how to use them. More details about instrumenting JS below.
 
 Things that represent a count of objects, or length of a list:
 
-* `app.<where>.blah.count` (postfix with `.count`)
-    * Example: `app.grade_modules.courses.count`
+* `<where>.blah.count` (postfix with `.count`)
+    * Example: `grade_modules.courses.count`
 
-Exceptions we catch and log manually (note these are discrete from `error` and `error_detail` at the root level; we can't `Honeycomb.add_field` without the `app` prefix):
+Exceptions we catch and log manually (note these are discrete from `error` and `error_detail` that are auto-populated when an exception bubbles through a span or reaches the root level; we can't `Honeycomb.add_field` without it resulting in an `app` prefix):
 
 * Example: `app.error` (always `e.class.name`)
 * Example: `app.error_detail` (always `e.message`)
 
 For more context on our norms, see [the PR where Honeycomb field norms were introduced](https://github.com/bebraven/platform/pull/631), and [its associated Asana task](https://app.asana.com/0/1174274412967132/1200055379602516/f).
+
+#### Alerts
+We added an `add_alert` and `add_support_alert` helper in `lib/honeycomb_braven.rb` module. Use these methods when something happens and we want an alert in either the engineering alerts channel or the product support alerts channel.
+See the docs on the Module for details.
+
+E.g.
+```
+Honeycomb.add_alert('blah_failed', 'Some message about what happened.')
+```
 
 ### Client Side Instrumentation (Boomerang / Javascript / Proxy)
 
