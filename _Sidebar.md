@@ -16,7 +16,7 @@
 
 # Platform
 * [Deployment](Heroku-Tips-&-Tricks)
-* [Instrumentation](Honeycomb-Instrumentation)
+* [Honeycomb Instrumentation](Honeycomb-Instrumentation)
 * [CSS & Javascript](CSS-&-Javascript)
 * [React](React)
 
