@@ -37,7 +37,8 @@ alias devl='docker-compose logs -f | grep -Ev "redis-persistent"'
 ### devt spec/controllers/the_controller_spec.rb
 ### Note: this filters out annoying messages when running the test suite
 devt() {
-    docker-compose exec platformweb bundle exec rspec $1 | grep -Ev "Libhoney::TransmissionClient|Killing session flusher|Shutting down background worker"
+    # Note: $1 $2 $3 just passes through up to 3 of the args after this is called. E.g. devt spec_name.rb --example 'some_test'
+    docker-compose exec platformweb bundle exec rspec $1 $2 $3 | grep -Ev "Libhoney::TransmissionClient|Killing session flusher|Shutting down background worker"
 }
 ```
 </details>
