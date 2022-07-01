@@ -1,4 +1,4 @@
-TODO: write an overview of what Canvas is and what we use it for
+Canvas is our Learning Management System (LMS) located at https://braven.instructure.com. It has all the course content, like Modules and Projects that Fellows go through when taking the course.
 
 # Development Environment Setup
 
