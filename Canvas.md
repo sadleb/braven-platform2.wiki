@@ -3,7 +3,11 @@ Canvas is our Learning Management System (LMS) located at https://braven.instruc
 # Development Environment Setup
 
 ## Create your Canvas admin user
-**TODO**: I think we should create a Salesforce Contact in production with their email and enroll them as a Teaching Assistant Participant in [this Program](https://bebraven.lightning.force.com/lightning/r/Program__c/a2Y5c000000s6BdEAI/view) which is tied to the "Course Template - Braven Accelerator" course. Then just run the sync [from here](https://platform.braven.org/salesforce/sync_salesforce_program). Then they will have an account that can login to prod through SSO. Then go give them Canvas Admin permissions and continue with the rest of the instructions.
+**TODO**: I think we should create a Salesforce Contact in production with their email and enroll them as a Teaching Assistant Participant in [this Program](https://bebraven.lightning.force.com/lightning/r/Program__c/a2Y5c000000s6BdEAI/view) which is tied to the "Course Template - Braven Accelerator" course. Then just run the sync [from here](https://platform.braven.org/salesforce/sync_salesforce_program). Then they will have an account that can login to prod through SSO. Then go give them Canvas Admin permissions [here](https://braven.instructure.com/accounts/1/settings#tab-users) using the "+Account Admins" button at the bottom like so:
+
+<img width="345" alt="image" src="https://user-images.githubusercontent.com/5596986/176953765-857f6ce2-4a84-4ea5-94bf-88e269f46414.png">
+
+Then continue with the rest of the instructions.
 
 This will be the same user used for the tokens and LTI extension below.
 
