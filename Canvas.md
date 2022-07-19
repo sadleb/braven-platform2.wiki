@@ -11,6 +11,8 @@ Then continue with the rest of the instructions.
 
 This will be the same user used for the tokens and LTI extension below.
 
+**Note**: be careful not to enroll your admin Canvas user as a student in a course you're testing, or you may see strange permissions issues. Some testing notes from Brian: "Since I was both an admin in Canvas and a Student in the course, I could half see some stuff, like the fact that there were users in sections, but I cound't actually see them b/c my student role took precedence. This also impacted the sync and grading and stuff b/c now my CanvasAPI user also had student permissions so Canvas would return things like "resource doesn't exist" even though it did, it's just that it was preventing me from seeing them b/c of my Student permissions."
+
 ## Create a course
 Create a course in Canvas [here](https://braven.instructure.com/accounts/1?) using the "+Course" button. This will be your sandbox/development environment. Call it `Playground - <insert your name>` like so (leave enrollment term blank):
 
