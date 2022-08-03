@@ -27,6 +27,7 @@
 * [Form Assembly](Form-Assembly) - TODO
 * [Attendance](Attendance) - TODO
 * [Evaluations](Evaluations) - TODO
+* [Zoom](Zoom)
 
 # Discord
 * [Discord Bot](Discord-Bot)
