@@ -1,8 +1,3 @@
-TODO- Remove this after we finish updating
-**We currently used a JWT Zoom App for all of our Zoom API authentication, Zoom JWT is being deprecated June 1, 2023 so we are cutting over to user a Server-to-Server OAuth Zoom app instead. 
-
-**Zoom Info once we finish cutting over to Server-to-server oauth**:
-
 ## Zoom General Information
 We use the Zoom API to generate Zoom links for users with the "Generate Zoom Links" and to create Zoom links during our Salesforce Sync. Zoom Links are stored in the Salesforce participant under the fields "Webinar Access 1", "Webinar Access 2" and "Webinar Access 3". The "Webinar Access 1" field is used for Learning Labs, the "Webinar Access 2" field is used for Orientation (not all regions have orientation so this isn't always applicable) and the "Webinar Access 3" field is used for Mock Interviews. 
 
