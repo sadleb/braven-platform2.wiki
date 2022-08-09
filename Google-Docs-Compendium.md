@@ -1,5 +1,7 @@
 Much of our best documentation lives in Google Docs, which are easier to draw up than GitHub wiki pages, and opens us up to input from non-developers. Here are some of the best Google Docs documentation we have. Please feel free to add new ones as they are created.
 
+[Engineering Google Drive](https://drive.google.com/drive/folders/1NGGFJbDHVYhfpFOz0XuCmbMhUK95yQlX)
+
 ### Documentation
 [CK Editor documentation](https://docs.google.com/document/d/1gRek1zlTmf6F-s81spO8BgUy5_wLqIcIyq5xE1FpCgo/edit)
 
