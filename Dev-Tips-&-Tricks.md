@@ -85,3 +85,10 @@ Things to try when development environment isn’t working properly:
 - Check the console for errors
 - Make sure ngrok is running
 
+# Noisy logs
+
+By default, there's a Sidekiq job that runs HerokuConnect sync code, and reports on every line of SQL it runs, which can be very noisy. To disable it, edit your `.env` and add:
+
+    SIDEKIQ_SCHEDULER_ENABLED=false
+
+Then restart your container for that to take effect.
