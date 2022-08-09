@@ -1,6 +1,8 @@
 Much of our best documentation lives in Google Docs, which are easier to draw up than GitHub wiki pages, and opens us up to input from non-developers. Here are some of the best Google Docs documentation we have. Please feel free to add new ones as they are created.
 
 ### Documentation
+[CK Editor documentation](https://docs.google.com/document/d/1gRek1zlTmf6F-s81spO8BgUy5_wLqIcIyq5xE1FpCgo/edit)
+
 [Course Setup Checklist (Prod)](https://docs.google.com/document/d/1tCMDWKkrxhSx0gY4YuI87Yq0bzXv-2EIWcxvgAWpQsI/edit#heading=h.483cufevfaq0)
 
 [Creating Test Users in Prod](https://docs.google.com/document/d/1lDfndhHNhw9LezKmXKT4yVKDc3a2uanqQJw4VfTPzs0/edit)
