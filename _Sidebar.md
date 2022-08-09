@@ -4,6 +4,7 @@
 * [Git Workflow](Git-Workflow)
 * [Creating Test Users](Test-&-Demo-Accounts)
 * [Braven Data Flows](Braven-Data-Flows)
+* [Google Docs Compendium](Google-Docs-Compendium)
 * [Tips & Tricks](Dev-Tips-&-Tricks)
 
 # Salesforce
