@@ -1,7 +1,9 @@
 # Prerequisites
 1. [Follow the instructions here](https://github.com/bebraven/platform/wiki/Canvas#development-environment-setup) to get setup in Canvas with an admin account, a dev Playground course, a dev LTI extension, and a `CANVAS_TOKEN`. 
 
-2. [Follow the instructions here](https://github.com/bebraven/platform/wiki/Salesforce) to get setup in Salesforce with an admin account in the dev Sandbox and a Connected App with it's associated `ENV` variables. 
+2. [Follow the instructions here](https://github.com/bebraven/platform/wiki/Salesforce) to get setup in Salesforce with an admin account in the dev Sandbox and a Connected App with it's associated `ENV` variables.
+
+Further notes may be [in this doc](https://docs.google.com/document/d/1Qg4yc5zdGtQ1tOGD0OjpbVrl1fJfx-TQLLfZYRM7GzI/edit#heading=h.v39jgrib2g0n). We should integrate anything useful from that document here.
 
 # Get the app running
 1. Get the code on your machine. Assuming you'll store your code in `~/src` run the following (you can use a different directory too):
