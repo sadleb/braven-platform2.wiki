@@ -26,6 +26,7 @@ Further notes may be [in this doc](https://docs.google.com/document/d/1Qg4yc5zdG
        export AWS_PLATFORM_FILES_BUCKET=<the_dev_file_uploads_bucket>
 
     *Tip: make sure you `source` the file or restart your shell*
+**TODO:** Is AWS_PLATFORM_FILES_BUCKET always `platform-dev-file-uploads` in development? Can this be moved to the .env sample, or is export required for scripts that do not use our .env?- Peter
 
 5. Make sure your SalesforceAPI credentials are in place from the [SalesforceAPI Development Environment Setup instructions](https://github.com/bebraven/platform/wiki/Salesforce#development-environment-setup). They should be set in your shell, just like the AWS values above.
 
