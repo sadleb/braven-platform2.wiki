@@ -49,6 +49,8 @@ TODO:
 - Add example of running a single test
 - docker-compose exec Platformweb bundle exec rspec spec/feature --example “text from context or description”
 
+M1 Max processors aren't able to run the selenium tests as of 11/10/2022. To temporarily resolve this issue, change the platform_chrome image to `seleniarm/standalone-chromium` locally in docker-compose.yml.
+
 JavaScript unit tests (using Jest) may not work inside your container. You can run them outside the container by first
 installing the JS dependencies locally with `yarn`, then running Jest with:
 
