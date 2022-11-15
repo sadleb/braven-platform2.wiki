@@ -35,7 +35,10 @@ Then to get the values that you'll set in the `ENV` variables below do the follo
        export SALESFORCE_PLATFORM_SECURITY_TOKEN=<your_admin_security_token>
 
 *Tips*: 
-1. The security token should be emailed to you. If you don't get one, google how to resend a new one
+1. The security token should be emailed to you. If you don't get one, follow these steps
+* In [highlander salesforce development](https://bebraven--highndrdev.sandbox.lightning.force.com/), select "settings" from the profile picture menu in the upper right.
+* In the left menu, select "Reset My Security Token" under "My Personal Information".
+* Click "Reset My Security Token" and check your email.
 2. If you want to get the key/secret for an existing app click on the little dropdown arrow to the right of it and choose "View".
 3. Whenever you change the password for the account that created the Connected App, a new security token will be emailed to that user in an email titled "Your new Salesforce security token". You'll have to update the `SALESFORCE_PLATFORM_SECURITY_TOKEN`.
 4. `source` or restart your shell after setting the variables
