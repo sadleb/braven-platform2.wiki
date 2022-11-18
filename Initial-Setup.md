@@ -23,10 +23,10 @@ Further notes may be [in this doc](https://docs.google.com/document/d/1Qg4yc5zdG
 
        export AWS_ACCESS_KEY_ID=<your_key>
        export AWS_SECRET_ACCESS_KEY=<your_secret>
-       export AWS_PLATFORM_FILES_BUCKET=<the_dev_file_uploads_bucket>
+       export AWS_PLATFORM_FILES_BUCKET=platform-dev-file-uploads
 
     *Tip: make sure you `source` the file or restart your shell*
-**TODO:** Is AWS_PLATFORM_FILES_BUCKET always `platform-dev-file-uploads` in development? Can this be moved to the .env sample, or is export required for scripts that do not use our .env?- Peter
+**TODO:** These may be placed in the .env file unless they are used by scripts other than for the rails project.
 
 5. Make sure your SalesforceAPI credentials are in place from the [SalesforceAPI Development Environment Setup instructions](https://github.com/bebraven/platform/wiki/Salesforce#development-environment-setup). They should be set in your shell, just like the AWS values above.
 
