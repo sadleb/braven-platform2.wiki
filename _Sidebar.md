@@ -32,4 +32,5 @@
 * [Zoom](Zoom)
 
 # Discord
+* [Discord](Discord)
 * [Discord Bot](Discord-Bot)
