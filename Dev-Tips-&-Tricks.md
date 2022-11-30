@@ -92,3 +92,11 @@ By default, there's a Sidekiq job that runs HerokuConnect sync code, and reports
     SIDEKIQ_SCHEDULER_ENABLED=false
 
 Then restart your container for that to take effect.
+
+## Finding Information
+If you are looking on information on something here are good places to search:
+1. Search the Wiki / Github commits / comments in the code
+2. Search Google Drive (you can do a general search or look in the shared drives in "Systems" folder and then in the "Dept - Engineering" folder)
+3. Search Asana
+4. Search Slack 
+
