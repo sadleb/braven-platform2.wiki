@@ -307,7 +307,9 @@ For troubleshooting ckeditor-specific issues in the content editor, append '?deb
 
 That will attach the [CKEditor Inspector](https://ckeditor.com/docs/ckeditor5/latest/framework/guides/development-tools.html#ckeditor-5-inspector).
 
-For more information on CKEditor check out the [CKEditor developer guide](https://docs.google.com/document/d/1gRek1zlTmf6F-s81spO8BgUy5_wLqIcIyq5xE1FpCgo/edit#heading=h.aa0olbhxduf0). If you still need more assistance you can open an issue in CKEditor Github and they can usually help.  
+For more information on CKEditor check out the [CKEditor developer guide](https://docs.google.com/document/d/1gRek1zlTmf6F-s81spO8BgUy5_wLqIcIyq5xE1FpCgo/edit#heading=h.aa0olbhxduf0). If you still need more assistance you can open an issue in CKEditor Github and they can usually help.
+
+We don't have tests set up for CKEditor, we just do manual testing. 
 
 ## Development environment
 
