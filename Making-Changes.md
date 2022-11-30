@@ -307,6 +307,8 @@ For troubleshooting ckeditor-specific issues in the content editor, append '?deb
 
 That will attach the [CKEditor Inspector](https://ckeditor.com/docs/ckeditor5/latest/framework/guides/development-tools.html#ckeditor-5-inspector).
 
+For more information on CKEditor check out the [CKEditor developer guide](https://docs.google.com/document/d/1gRek1zlTmf6F-s81spO8BgUy5_wLqIcIyq5xE1FpCgo/edit#heading=h.aa0olbhxduf0). If you still need more assistance you can open an issue in CKEditor Github and they can usually help.  
+
 ## Development environment
 
 If when you're running `docker-compose up -d` and running into "file not found"/"no such file/directory" errors, it could be a `LF/CRLF` issue that will cause the scripts to execute, for example, `/bin/bash^M`.
