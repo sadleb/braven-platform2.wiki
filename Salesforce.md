@@ -7,12 +7,14 @@ The [SalesforceAPI](https://github.com/bebraven/platform/blob/main/lib/salesforc
 TODO: link to various docs on the API's it uses, like the sObject REST API and the Apex endpoints and the data query API.
 
 ### Development environment setup
-To setup `SalesforceAPI` access we need to create a Connected App in the Salesforce environment the code needs to connect to.
+Our development environment is linked to the Salesforce Development environment sandbox, to log in go to https://bebraven--highndrdev.lightning.force.com/lightning/page/home, there is no card for this in OKTA.
+
+To setup `SalesforceAPI` access we need to create a Connected App in the [Salesforce development environment](https://bebraven--highndrdev.lightning.force.com/lightning/page/home) the code needs to connect to.
 [Here is an article](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/quickstart_oauth.htm) to help you through the below steps.
 
 First you need a Salesforce admin user in the Sandbox. Ask your team about getting one of these.
 
-Then to get the values that you'll set in the `ENV` variables below do the following to create the Connected Appp:
+Then to get the values that you'll set in the `ENV` variables below do the following to create the Connected App:
 
 1. Login and go to **Setup** (the little gear in the top right)
 <img width="790" alt="image" src="https://user-images.githubusercontent.com/5596986/164248093-a2f3de52-8542-4fb1-8a79-25735e0b2e79.png">
@@ -103,3 +105,8 @@ Maybe someone paused Heroku connect? On the same page as the "Recover" button ab
   * In other words, removes the dependency on someone learning APEX and SOQL (Salesforce technologies).
 * Allows us to more easily perform complex joins across many Salesforce objects. This is much harder to do using the API or APEX.
 
+### Production Salesforce
+If you need to view things in the real Salesforce you can log in using the "Salesforce (salesforce.team)" card in OKTA (sometimes you need higher permissions to view certain things and if that's the case, log in using the "Salesforce - Service Account" card).
+
+### Staging Salesforce
+The staging Salesforce is located here https://bebraven--staging.my.salesforce.com/. Our development environment is linked up to the [Staging App](https://dashboard.heroku.com/pipelines/0017371f-020c-434b-b666-c5b9870468ea)'s HerokuConnect and database. We aren't using the app for anything else right now, but we used to push code from development to staging and then test in staging before pushing to production. If we decide to use it again in this way we should rebase staging off of Highlander, if not we should probably rename the app "HerokuConnect Developer" or something along those lines since that's what it's used for. 
