@@ -352,7 +352,7 @@ Once the dependencies are updated, you will need to rebuild your container:
 
     ./docker-compose/scripts/rebuild.sh
 
-You can look in the [dependabot alerts](https://github.com/bebraven/platform/security/dependabot) alerts to see any recommended upgrades. We should pay most attention to 'High' or 'Critical' Ruby upgrade recommendations. 
+You can look in the [dependabot alerts](https://github.com/bebraven/platform/security/dependabot) alerts to see any recommended upgrades. We should pay most attention to 'High' or 'Critical' Ruby upgrade recommendations.
 
 # Accessibility testing
 
