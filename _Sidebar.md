@@ -1,6 +1,6 @@
 # Getting Started
 * [Initial Setup](Initial-Setup)
-* [Making Changes](Making-Changes)
+* [Making Changes / Upgrading Dependencies](Making-Changes / Upgrading Dependencies)
 * [Git Workflow](Git-Workflow)
 * [Creating Test Users](Test-&-Demo-Accounts)
 * [Braven Data Flow](Braven-Data-Flow)
