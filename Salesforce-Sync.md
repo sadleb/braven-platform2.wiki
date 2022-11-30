@@ -75,5 +75,10 @@ SyncSalesforceProgram.new(program, 10.minutes.to_i, true).run
 3. Rare: maybe someone completely disabled the recurring jobs gem? Check for if `SIDEKIQ_SCHEDULER_ENABLED` is set to false.
 </details>
 
+### Someone is not properly synced
+1. Run SyncSalesforceProgramJob with force_canvas_update set to true - this is really used if Canvas goes down or somehow we get in a bad state and a lot of people are out of sync, otherwise the sync should take care of properly syncing people automatically
+2. If a user isn't dropping properly you can re-enroll them, let a sync run, then drop them again and when the next sync runs they should drop properly (this shouldn't really happen, but it was an issue when we first switched over to the new sync architecture)
+
+
 ## Discord
 The Salesforce Sync to/from Discord is handled separately by the Bot. See [Discord Bot](https://github.com/bebraven/platform/wiki/Discord-Bot) for more info.
