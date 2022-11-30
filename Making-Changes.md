@@ -354,6 +354,8 @@ Once the dependencies are updated, you will need to rebuild your container:
 
 You can look in the [dependabot alerts](https://github.com/bebraven/platform/security/dependabot) alerts to see any recommended upgrades. We should pay most attention to 'High' or 'Critical' Ruby upgrade recommendations.
 
+Rails does a yearly release of a new major version around Christmas, we usually update to this after the spring semester wraps up in case it breaks anything. 
+
 # Accessibility testing
 
 This project includes [axe](https://www.deque.com/axe/) in development, for live, in-browser accessibility reporting
