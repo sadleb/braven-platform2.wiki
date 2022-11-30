@@ -2,6 +2,8 @@
 The "Salesforce Sync" takes changes made in Salesforce and applies them to Canvas, Platform, Zoom, etc. It also sends information about those 
 services/platforms back to Salesforce to be used in reports, dashboards, and by Campaign Monitor communications.
 
+To turn the sync on in your development environment make sure you set `SIDEKIQ_SCHEDULER_ENABLED=true` in your `.env`, if you don't want the sync to run just set this to false. The sync is set to run every five minutes (300 seconds). You can also change how often the sync runs in your development environment by changing `SALESFORCE_SYNC_EVERY=300` in your `.env`.
+
 Below is an overview of how the sync works.
 
 ### A recurring job runs kicking off the sync
