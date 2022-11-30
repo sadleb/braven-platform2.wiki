@@ -334,9 +334,9 @@ To update JavaScript dependencies, run:
 
     yarn upgrade-interactive --latest
 
-CKEditor updates tend to have major breaking changes often, so be sure to test and make sure everything still works, or exclude CKEditor from the yarn update entirely.
+CKEditor updates tend to have major breaking changes often, so be sure to test and make sure everything still works, or exclude CKEditor from the yarn update entirely. If you do upgrade CKEditor, there are detailed migration notes in each release. 
 
-From time to time, it may be useful to check for JS packages with known vulnerabilities. To do so, run:
+From time to time, it may be useful to check for JS packages with known vulnerabilities (most of these vulnerabilities don't affect us since we use minimal amounts of Javascript, but still good to do). To do so, run:
 
     yarn audit
 
@@ -347,6 +347,8 @@ If there is anything to fix, you should be able to upgrade them automatically wi
 Once the dependencies are updated, you will need to rebuild your container:
 
     ./docker-compose/scripts/rebuild.sh
+
+You can look in the [dependabot alerts](https://github.com/bebraven/platform/security/dependabot) alerts to see any recommended upgrades. We should pay most attention to 'High' or 'Critical' Ruby upgrade recommendations. 
 
 # Accessibility testing
 
