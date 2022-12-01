@@ -9,6 +9,10 @@ Much of our best documentation lives in Google Docs, which are easier to draw up
 
 [Creating Test Users in Prod](https://docs.google.com/document/d/1lDfndhHNhw9LezKmXKT4yVKDc3a2uanqQJw4VfTPzs0/edit)
 
+[Rotating Security Secrets and Tokens](https://docs.google.com/document/d/1db3DH9mCKbQGTUCtzCj0Wnn9m3wxp2X9V03bw3TI0IM/edit#)
+
+[Salesforce Refresh Info For Devs](https://docs.google.com/document/d/1f0XP0ldp1zosgegzQwfdKSlzER1FS_DeXzTqVG7aems/edit?usp=sharing)
+
 ### Technical Conversations Archive
 [PAF Access to Portal](https://docs.google.com/document/d/1KkwWJJUM-5FvQc0_UAbrtuzHK3GX9KB5WOB95lKzdEw/edit)
 
