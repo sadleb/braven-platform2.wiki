@@ -1,5 +1,6 @@
 For more information on the Discord Bot (`lib/discord_bot.rb`, `bin/discord_*`), search for the "Discord Guide: Tech/Product Support" document in Braven's Google Drive.
 
+One thing to know about the Discord Bot is that it doesn't have access to the Database so instead of using HerokuConnect to get participant/program info, we need to use the Salesforce API. 
 
 We have a test bot that you can use to try things out, which is only available in the "Braven Test Server". To use the test bot, make sure you have the following variables set in your .env file (if you don't know the values of these ask someone on the team for them):
 ```
