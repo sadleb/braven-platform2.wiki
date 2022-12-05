@@ -33,6 +33,23 @@ then live reloading doesn't work. To fix this for vim, add the following to your
 See [this](https://github.com/guard/listen/issues/434) for more info and a link talking about other editors and
 how they interact with gaurd.
 
+# Flow for Making Changes
+1. Make the changes in the code 
+2. Run rubocop on any files you worked on (`docker-compose exec platformweb bundle exec rubocop -x directory/file_name` -fix any necessary changes)
+3. Run eslint if you worked on any Javascript files on the files you worked on (`yarn eslint directory/filename` - fix any necessary changes)
+4. Open a draft PR with a description, the Asana task linked next to `task` and any helpful screenshots in the description of PR
+5. Make sure all checks are successful (you should see three green checkmarks in your PR for rubocop, eslint and the continuous integration/heroku tests near the bottom of the PR above the button to mark the PR "Ready for review")
+6. Once you see the three green checkmarks, click the button to mark the PR "Ready for Review" and add all other engineers as reviewers for your PR
+7. After the PR is reviewed and you have made any requested changes, click the button to "Squash and Merge"
+8. In the Asana task, add a comment that says 'Link to PR: 'https://actual_pr_link'
+9. If this is a user facing task:
+* add another comment on the Asana task with QA instructions and choose the option to pin the comment to the top in the Asana task (we don't typically do this for any tech-debt tasks) - see below for how to add QA instructions
+* In the Asana task next to projects change the dropdown next to 'Projects' from 'Current Sprint' to 'Ready to QA' and unassign the task from yourself
+10. If this is not a user facing task (tech debt), mark the task complete
+
+# Adding QA Instructions to Asana Tasks
+TODO
+
 # Testing
 
 You can run all tests like this:
@@ -43,7 +60,18 @@ Or only tests in a particular directory, like our feature tests which use Seleni
 
     docker-compose exec platformweb bundle exec rspec spec/feature
 
-You can also run a single spec in the same manner.
+You can also run a single spec in the same manner:
+```
+docker-compose exec platformweb bundle exec rspec spec/feature --example "#run"
+```
+Whatever the text for the test in the `it` or `context` block is what you should put in the quotes above, after `--example`.
+
+One other way to run tests is by specifying a directory and what line in the code you want to start running the tests from:
+```
+docker-compose exec platformweb bundle exec rspec spec/feature:300
+```
+In the example above, all tests in the specified file that occur starting at line 300 and after would run.
+
 
 TODO:
 - Add example of running a single test
