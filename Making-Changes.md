@@ -39,8 +39,8 @@ how they interact with gaurd.
 3. Run eslint if you worked on any Javascript files on the files you worked on (`yarn eslint directory/filename` - fix any necessary changes)
 4. Open a draft PR with a description, the Asana task linked next to `task` and any helpful screenshots in the description of PR
 5. Make sure all checks are successful (you should see three green checkmarks in your PR for rubocop, eslint and the continuous integration/heroku tests near the bottom of the PR above the button to mark the PR "Ready for review")
-6. Once you see the three green checkmarks, click the button to mark the PR "Ready for Review" and add all other engineers as reviewers for your PR
-7. After the PR is reviewed and you have made any requested changes, click the button to "Squash and Merge"
+6. Once you see the three green checkmarks, click the button to mark the PR "Ready for Review" and add all other engineers as reviewers for your PR (only one engineer needs to approve)
+7. After the PR is reviewed and you have made any requested changes and it gets approved by at least one other engineer, click the button to "Squash and Merge"
 8. In the Asana task, add a comment that says 'Link to PR: 'https://actual_pr_link'
 9. If this is a user facing task:
 * add another comment on the Asana task with QA instructions and choose the option to pin the comment to the top in the Asana task (we don't typically do this for any tech-debt tasks) - see below for how to add QA instructions
