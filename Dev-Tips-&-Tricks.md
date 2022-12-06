@@ -103,9 +103,9 @@ If you are looking on information on something here are good places to search:
 ## Common Errors
 1. 502 Bad Gateway
 * This is a common error I see in my development environment, you will often see it when platformweb is still starting up
-* If I just started up the Platformweb container, first I will check my docker logs with the command `docker-compose logs -f` (or `devl` if you set up your alias commands) and check to see for the "Compiled Successfully" and then test https://platformweb again to see if it is working
+* If I just started up the Platformweb container, first I will check my docker logs with the command `docker-compose logs -f` (or `devl` if you set up your alias commands) and check to see for the "Compiled Successfully" and then test https://platformweb/cas/logout again to see if it is working
 * If my container had already been started (or if I still see that error after it has "Compiled Successfully") I restart Platformweb by making sure I'm in the Platform directory and running `docker-compose down; docker-compose up -d` (or `devrs` if you have your alias commands set up)
 * Then I open the logs with logs the command `docker-compose logs -f` (or `devl` if you set up your alias commands) and check to see for the "Compiled Successfully" 
 * After platformweb compiles successfully, I make sure I am in the nginx-dev directory and restart that as well by running `docker-compose down; docker-compose up -d` (or `devrs` if you have your alias commands set up)
-* Then test https://platformweb again to see if it is working
+* Then test https://platformweb/cas/logout again to see if it is working
 
