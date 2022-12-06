@@ -71,7 +71,7 @@ everything's working correctly, you should be brought to the app's homepage.
     1. Set up [ngrok.io](https://dashboard.ngrok.com/) to expose it to the public internet as follows:
     2. Ask the team for an invite to [ngrok.io](https://dashboard.ngrok.com/). Create your account, download the tool, and configure it.
     3. Reserve an ngrok subdomain [here](https://dashboard.ngrok.com/endpoints/domains) - call it `<insertyourname>platform` (e.g. `brianplatform`)
-    4. Start an ngrok tunnel with the command: `ngrok http https://platformweb -subdomain=<insertyourname>platform`
+    4. Start an ngrok tunnel by changing into the directory where you have ngrok downloaded and using the command: `./ngrok http https://platformweb -subdomain=<insertyourname>platform`
     5. Check that you can hit your local dev env from the public internet at: `https://<insertyourname>platform.ngrok.io`
 
     *Tip: I leave `ngrok` running at all times. Remember to re-start `ngrok` if you reboot your computer.*
