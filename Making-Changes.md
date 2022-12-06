@@ -44,11 +44,21 @@ how they interact with gaurd.
 8. In the Asana task, add a comment that says 'Link to PR: 'https://actual_pr_link'
 9. If this is a user facing task:
 * add another comment on the Asana task with QA instructions and choose the option to pin the comment to the top in the Asana task (we don't typically do this for any tech-debt tasks) - see below for how to add QA instructions
-* In the Asana task next to projects change the dropdown next to 'Projects' from 'Current Sprint' to 'Ready to QA' and unassign the task from yourself
-10. If this is not a user facing task (tech debt), mark the task complete
+* In the Asana task next to projects change the dropdown next to 'Projects' from 'Current Sprint' to 'Ready to QA' and unassign the task from yourself, someone from product support will QA the task and demo it at scrum
+10. If this is not a user facing task, mark the task complete (it will go straight to ready to demo - we don't demo tech debt)
 
 # Adding QA Instructions to Asana Tasks
-TODO
+After you finish a task you need to add QA instructions in a comment (and pin the comment to the top) on the Asana task so someone from Product Support can test out your change to make sure it's working as expected. You want to be as detailed as possible in your instructions so people know where to look to test your code changes. When you are finished adding the QA comment, you will pin the comment to the top, unassign the task from yourself and move the task from "current sprint" to "ready to QA". Here are some sample QA instructions below:
+```
+QA Instructions:
+1. Sign into the Braven Platform Admin Dashboard (https://platform.braven.org/) as an admin user
+2. Go to the courses tab and open a test Canvas course
+3. In the course, go to the people tab and masquerade as a Fellow
+4. As the Fellow, go to the assignments tab and open a project
+5. Leave the project open overnight
+6. The next day, click submit in the proejct
+7. Make sure you see a green success message
+```
 
 # Testing
 
