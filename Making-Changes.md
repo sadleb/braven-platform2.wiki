@@ -51,12 +51,11 @@ how they interact with gaurd.
 After you finish a task you need to add QA instructions in a comment (and pin the comment to the top) on the Asana task so someone from Product Support can test out your change to make sure it's working as expected. You want to be as detailed as possible in your instructions so people know where to look to test your code changes. When you are finished adding the QA comment, you will pin the comment to the top, unassign the task from yourself and move the task from "current sprint" to "ready to QA". Here are some sample QA instructions below:
 ```
 QA Instructions:
-1. Sign into the Braven Platform Admin Dashboard (https://platform.braven.org/) as an admin user
-2. Go to the courses tab and open a test Canvas course
-3. In the course, go to the people tab and masquerade as a Fellow
-4. As the Fellow, go to the assignments tab and open a project
+1. Open a test course in Canvas
+3. Masquerade as a Fellow
+4. Go to the assignments tab and open a project
 5. Leave the project open overnight
-6. The next day, click submit in the proejct
+6. The next day, click submit in the project
 7. Make sure you see a green success message
 ```
 
