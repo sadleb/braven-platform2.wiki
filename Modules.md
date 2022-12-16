@@ -1,7 +1,14 @@
 ## xAPI
 xAPI is the protocol our Rise modules use to send data back and forth to our server. This includes data for mastery questions, quiz answers, progress in the module and autograding info. This is used with LRS (Learning Record Store) - we build our own mock LRS that has the bare minimum functionality to just work with our modules and our grading (info for this can be found in `/lib/lrs_xapi_mock` and `/app/controllers/lrs_xapi_mock_controller`). If Rise360 ever updates module stuff we might need to change some of what we have set up, but we hopefully won't need to touch this. 
 
+Rise360Modules are not submitted, instead the rise360_zipfile automatically emits xAPI events for user interactions with the content that are recorded in Rise360ModuleInteractions, which is then used to automatically grade students for participation/engagement.
+
 There are a lot of comments in `lib/lrs_xapi_mock.rb` that explain the data that comes back from Rise and the format it comes back in so for more information make sure to read all of the comments in that file. 
+
+For additional information on xApi and Rise360:
+ - https://articulate.com/support/article/Implementing-Tin-Can-API-to-Support-Articulate-Content#launching-public-content
+ - https://xapi.com/try-developer/
+ - https://learningpool.com/how-to-launch-elearning-content-using-xapi/
 
 ## Rise360 Modules
 To view course modules in Articulate Rise360 sign in using the admin.rise@bebraven.org OKTA card and then go to [rise.articulate.com/folder/all](https://rise.articulate.com/folder/all). To export modules to upload to Canvas, click into the module you want to use, click "Export" and make sure the 'Export Type' is set to 'LMS' and the 'LMS' dropdown is set to 'xAPI'. For 'Tracking' the first one should be selected ('Track using course completion' set to 100%). Once you export, it should be in your downloads and you can add it to one of your test courses by going to https://platformweb/rise360_modules and clicking 'Add Module'. If you are just using it in your test environment you can name it whatever you'd like, choose the downloaded file and click 'Save', it takes a minute or two to save so just hang tight. 
@@ -10,22 +17,7 @@ To view course modules in Articulate Rise360 sign in using the admin.rise@bebrav
 
 
 
-
-
-Rise360Modules are not submitted. The rise360_zipfile automatically emits xAPI events for user interactions with the content that are recorded in Rise360ModuleInteractions, which is then used to automatically grade students for participation/engagement, so we just need a link to the particular version of the module to do an LTI launch.
-
-Helps configure Rise 360 module to be able to send xAPI statements to our mock Learning Record Store (LRS). Note: The endpoint for the LRS is set to the LRS_PATH on this server and requests are mocked as though we are an actual LRS using LrsXapiMock.
-
- - https://articulate.com/support/article/Implementing-Tin-Can-API-to-Support-Articulate-Content#launching-public-content
- - https://xapi.com/try-developer/
- - https://learningpool.com/how-to-launch-elearning-content-using-xapi/
-
-  def launch_query
-    lrs_mock_url = URI(root_url)
-    lrs_mock_url.path = LrsXapiMock::LRS_PATH
-    {
-
-Mocks responses to LRS/xAPI requests. This allows us to support Rise 360 content, without actually having an LRS. Rise360 sends and receives payloads to the /activities/state xAPI endpoint that are things like the following, both JSON and just plain content, but for both it expects the Content-Type to be 'application/octet-stream' (or perhaps something equivalent, but this is what the browser shows).
+Rise360 sends and receives payloads to the /activities/state xAPI endpoint that are things like the following, both JSON and just plain content, but for both it expects the Content-Type to be 'application/octet-stream' (or perhaps something equivalent, but this is what the browser shows).
    stateId=cumulative_time:    123456 or NaN
    stateId=bookmark:           #/lessons/xQvXXBKjohmGHnPUlyck9VqMlQ0hgcgy
    stateId=suspend_data:       {"v":1,"d":[123,34]]}
