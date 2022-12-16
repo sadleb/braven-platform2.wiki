@@ -31,7 +31,6 @@
 * [Attendance](Attendance) - TODO
 * [Evaluations](Evaluations) - TODO
 * [Zoom](Zoom)
-* [ArticulateRise360 & xAPI](ArticulateRise360-&-xAPI)
 
 # Discord
 * [Discord](Discord)
