@@ -34,4 +34,14 @@ To turn the flag ON, simply change the value from `false` to `true`. Should you 
 ### After Stability
 Once the new feature is rolled out and has been proven to be reliable, write a new PR to remove the flag-wrapping and the old code. (The end result should look like normal code.) Once that has been merged in, you can safely delete the flag from Heroku config and your local environment.
 
+```
+def illuminate_room
+  # ...other code...
+
+  flip_light_switch()
+
+  # ...other code...
+end
+```
+
 Congratulations! You just merged in a big chunk of scary code without blowing up Braven! (Or at least not too badly.)
