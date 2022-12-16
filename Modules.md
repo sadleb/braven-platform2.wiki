@@ -16,6 +16,8 @@ To view course modules in Articulate Rise360 sign in using the admin.rise@bebrav
 
 
 
+## Reading Returned Data from Rise360 Modules
+If I want to look at Rise360 Module data for a specific student (maybe because their grade was not what they expected), I would start by masquerading as that student in Canvas (by going to the Canvas course they are enrolled in, going to the people tab, finding the user and masquerading as them). Then in the "grades" tab, I would find the module they submitted and click into it to view the submission details so I could see what time they submitted the module at. At the top of the module it will always say them submitted, Jan 1, 1970, but if you look in the "On Time" section it will show when they actually submitted the module (the only time you won't see this here is when someone did not actually submit the module and it got autosubmitted for them - this can happen if they don't scroll all the way to the bottom of the module since it only submits after you complete 100% of the module by scrolling to the bottom. If a Fellow submits late you should still be able to see their submitted at time). 
 
 Rise360 sends and receives payloads to the /activities/state xAPI endpoint that are things like the following, both JSON and just plain content, but for both it expects the Content-Type to be 'application/octet-stream' (or perhaps something equivalent, but this is what the browser shows).
    stateId=cumulative_time:    123456 or NaN
@@ -31,9 +33,6 @@ The resulting object should look something like this:
    2: {a: 4, c: 1, ps: 80, p: 100, s: 33, ...},  // Quiz!
   }
  }
-Where each lesson represents one section in the module, and is either a quiz or a non-quiz section.
-      lessons = unpacked_data.dig('progress', 'lessons')
-      return data_json unless lessons
 
 IFF the lesson value has an `a` key, it's a mastery quiz.
      
