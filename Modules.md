@@ -1,5 +1,5 @@
 ## xAPI
-xAPI is the protocol our Rise modules use to send data back and forth to our server. This includes data for mastery questions, quiz answers, progress in the module and autograding info. This is used with LRS (Learning Record Store) - we build our own mock LRS that has the bare minimum functionality to just work with our modules and our grading (info for this can be found in `/lib/lrs_xapi_mock` and `/app/controllers/lrs_xapi_mock_controller`). If Rise ever update module stuff we might need to change some of what we have set up, but we hopefully won't need to touch this. 
+xAPI is the protocol our Rise modules use to send data back and forth to our server. This includes data for mastery questions, quiz answers, progress in the module and autograding info. This is used with LRS (Learning Record Store) - we build our own mock LRS that has the bare minimum functionality to just work with our modules and our grading (info for this can be found in `/lib/lrs_xapi_mock` and `/app/controllers/lrs_xapi_mock_controller`). If Rise360 ever updates module stuff we might need to change some of what we have set up, but we hopefully won't need to touch this. 
 
 There are a lot of comments in `lib/lrs_xapi_mock.rb` that explain the data that comes back from Rise and the format it comes back in so for more information make sure to read all of the comments in that file. 
 
@@ -12,139 +12,41 @@ To view course modules in Articulate Rise360 sign in using the admin.rise@bebrav
 
 
 
+Rise360Modules are not submitted. The rise360_zipfile automatically emits xAPI events for user interactions with the content that are recorded in Rise360ModuleInteractions, which is then used to automatically grade students for participation/engagement, so we just need a link to the particular version of the module to do an LTI launch.
 
+Helps configure Rise 360 module to be able to send xAPI statements to our mock Learning Record Store (LRS). Note: The endpoint for the LRS is set to the LRS_PATH on this server and requests are mocked as though we are an actual LRS using LrsXapiMock.
 
-  # This launch URL is different from Projects and Surveys, which use
-  # new_*_submission_url(). This is because Rise360Modules are not submitted.
-  # The rise360_zipfile automatically emits xAPI events for user interactions
-  # with the content that are recorded in Rise360ModuleInteractions, which is
-  # then used to automatically grade students for participation/engagement, so
-  # we just need a link to the particular version of the module to do an LTI
-  # launch.
+ - https://articulate.com/support/article/Implementing-Tin-Can-API-to-Support-Articulate-Content#launching-public-content
+ - https://xapi.com/try-developer/
+ - https://learningpool.com/how-to-launch-elearning-content-using-xapi/
 
-
-
-# Pretend to be an LRS, so Rise 360 content works.
-# Most of the code is in the lib below.
-require 'lrs_xapi_mock'
-
-class LrsXapiMockController < ApplicationController
-
-
-
-
-  # Helps configure Rise 360 module to be able to send xAPI statements to
-  # our mock Learning Record Store (LRS).
-  #
-  # Note: The endpoint for the LRS is set to the LRS_PATH on this server and
-  # requests are mocked as though we are an actual LRS using LrsXapiMock.
-  #
-  # See:
-  # - https://articulate.com/support/article/Implementing-Tin-Can-API-to-Support-Articulate-Content#launching-public-content
-  # - https://xapi.com/try-developer/
-  # - https://learningpool.com/how-to-launch-elearning-content-using-xapi/
-
-  # TODO: we can also provide an activity_id and registration. These are ways to group xApi statements together.
-  # I'm thinking each rise360_module_version or project has an activity_id to group the statements for that and then we have a
-  # registration for the course to get all statements for a user for a particular course (in case they take multiple or drop and try again).
-  # However, will we need a finer grained level to group statements than just project / rise360_module_version?
   def launch_query
     lrs_mock_url = URI(root_url)
     lrs_mock_url.path = LrsXapiMock::LRS_PATH
     {
-      :endpoint => lrs_mock_url.to_s,
-      :auth => "#{LtiConstants::AUTH_HEADER_PREFIX} #{get_lti_launch&.state}",
-      # Our LRS mock will ignore these, but Rise 360 modules complain if they're not set.
-      # Send empty values to get the Rise 360 Tincan code won't error out on missing keys.
-      :actor => '{"name":"'"#{USERNAME_PLACEHOLDER}"'", "mbox":["mailto:'"#{PASSWORD_PLACEHOLDER}"'"]}',
-      # Note: in case you try to set the activity_id through the launch params, it doesn't work. Rise360 packages
-      # set it to whatever was specified when you exported the package. We should use their IDs but we need to coordinate
-      # with designers on what to do here b/c we have the potential to be inconsistent making the data hard to gather.
-      # Actually, this means a single export that is imported into different courses needs the registration set so we can
-      # pull data for that rise360_module_version just for the current course and not just any course.
-      # ALSO, we *could* set the activity id either when we publish it or on the fly by changing the
-      # TC_COURSE_ID variable in tc-config.js
-      # ALSO note that the "experienced" statement send the activity ID appended with another ID to identify the section
-      # of the rise360_module_version. The IDs are defined in tincan.xml. See here for an example:
-      # https://the-file-uploads-bucket.s3.amazonaws.com/lessons/ytec17h3ckbr92vcf7nklxmat4tc/tincan.xml
-      #      :activity_id => url_encode('https://braven.instructure.com/courses/48/assignments/158')
 
+Mocks responses to LRS/xAPI requests. This allows us to support Rise 360 content, without actually having an LRS. Rise360 sends and receives payloads to the /activities/state xAPI endpoint that are things like the following, both JSON and just plain content, but for both it expects the Content-Type to be 'application/octet-stream' (or perhaps something equivalent, but this is what the browser shows).
+   stateId=cumulative_time:    123456 or NaN
+   stateId=bookmark:           #/lessons/xQvXXBKjohmGHnPUlyck9VqMlQ0hgcgy
+   stateId=suspend_data:       {"v":1,"d":[123,34]]}
 
-
-
-
-# Mocks responses to LRS/xAPI requests.
-#
-# This allows us to support Rise 360 content, without actually having an LRS.
-# Rise360 sends and receives payloads to the /activities/state xAPI endpoint that are things like
-# like the following, both JSON and just plain content, but for both it expects the Content-Type to
-# be 'application/octet-stream' (or perhaps something equivalent, but this is what the browser shows).
-#   stateId=cumulative_time:    123456 or NaN
-#   stateId=bookmark:           #/lessons/xQvXXBKjohmGHnPUlyck9VqMlQ0hgcgy
-#   stateId=suspend_data:       {"v":1,"d":[123,34]]}
-
-
-
-
-      # The resulting object should look something like this:
-      # {
-      #   progress: {
-      #     lessons: {
-      #       0: {c: 1, p: 100, i: {...}},  // Not a quiz
-      #       1: {c: 1, p: 100, i: {...}},  // Not a quiz
-      #       2: {a: 4, c: 1, ps: 80, p: 100, s: 33, ...},  // Quiz!
-      #     }
-      #   }
-      # }
-      # Where each lesson represents one section in the module, and is
-      # either a quiz or a non-quiz section.
+The resulting object should look something like this:
+ {
+  progress: {
+  lessons: {
+   0: {c: 1, p: 100, i: {...}},  // Not a quiz
+   1: {c: 1, p: 100, i: {...}},  // Not a quiz
+   2: {a: 4, c: 1, ps: 80, p: 100, s: 33, ...},  // Quiz!
+  }
+ }
+Where each lesson represents one section in the module, and is either a quiz or a non-quiz section.
       lessons = unpacked_data.dig('progress', 'lessons')
       return data_json unless lessons
 
-      # IFF the lesson value has an `a` key, it's a mastery quiz.
-      # We only care about mastery quizzes, since that's where the bug is.
-      # We also only care when `a` is equal to the number of questions in this
-      # quiz, plus one; when the user is on the "results" page of the quiz.
-      # Finally, we only care when the other values that are supposed to be
-      # there, are not there.
-      found_bug = false
-      quiz_number = -1
-      Honeycomb.start_span(name: 'xapi.fix_broken_suspend_data.loop') do
-        lessons.each do |key, value|
-          next if value['a'].nil?
-
-          # If this is a quiz, increment the quiz_number.
-          quiz_number += 1
-
-          quiz_questions = quiz_breakdown[quiz_number] || 0
-          next unless value['a'] == quiz_questions + 1
-          next if value['c'] && value['rr']
-
-          # Here's the bug!
-          found_bug = true
-          Honeycomb.add_alert('xapi_suspend_data_bug',
-                              'We have encountered the xAPI suspend_data bug. ' \
-                              'We attempt to repair this automatically, but  ' \
-                              'may want to look into it anyway.')
-          Honeycomb.add_field('xapi.suspend_data.lessons', lessons.to_json)
-          # Fix it!
-          # The bug shows up when you're on the Quiz results screen
-          # (`a` = number_of_questions + 1)
-          # but somehow Rise didn't correctly compute all the other values
-          # it's supposed to put into the object once you hit that screen
-          # (`c`, `rr`, and `pq`).
-          # `c` should always = 1 once you've finished the quiz (c: completed);
-          # when it's nil, the module thinks you haven't completed the quiz and
-          # doesn't let you continue to the next section.
-          # `rr` should always = true once you've finished the quiz (no idea what
-          # it stands for); when it's nil, the module shows a broken screen
-          # instead of the nice results animation.
-          # There are some other values that are supposed to be in there too,
-          # but they don't seem to break anything when they're missing, so we
-          # leave them alone.
-          # If we just set `c` and `rr` to what the module expects them to be,
-          # we can un-break the module the next time the user refreses the page.
-
+IFF the lesson value has an `a` key, it's a mastery quiz.
+     
+(`c`, `rr`, and `pq`).
+`c` should always = 1 once you've finished the quiz (c: completed); when it's nil, the module thinks you haven't completed the quiz and doesn't let you continue to the next section. `rr` should always = true once you've finished the quiz (no idea what it stands for); when it's nil, the module shows a broken screen instead of the nice results animation. 
 
 
 - Quiz opened
