@@ -18,6 +18,7 @@
 
 # Platform
 * [Deployment](Heroku-Tips-&-Tricks)
+* [Registering Participants for Zoom](Registering-Participants-for-Zoom)
 * [Honeycomb Instrumentation](Honeycomb-Instrumentation)
 * [Feature Flags](Feature-Flags)
 * [CSS & Javascript](CSS-&-Javascript)
