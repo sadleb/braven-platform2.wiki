@@ -7,6 +7,8 @@ This page will explain how to write code using feature flags, and how to turn th
 
 ### Code
 ```
+require 'feature_flag'
+
 def illuminate_room
   # ...other code...
 
