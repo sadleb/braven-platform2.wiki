@@ -1,1 +1,33 @@
-...
+This page is to help troubleshoot Halp tickets and Alerts in that come up in Slack
+
+***
+**Manually giving points for surveys and forms when they aren't awarded in Canvas**<br> 
+<u>Problem</u>: Student submitted their post-accelerator survey, but did not receive credit - we could see in FormAssembly it had in fact been submitted. We have also had to do this before when someone was excused from needing to do a survey. 
+<br><u>Solution</u>:  
+1. We need to mimick submitted the pre-accelerator survey without the fellow actually doing it
+2. To do so, we will give the student credit with the curl command `curl -d "state=put_the_state_param_value_here" -X POST https://platform.braven.org/preaccelerator_survey_submissions`
+3. Before we can run the curl command we need to get find the state parameter
+4. Go to the student's course in Canvas (you can search the course at https://braven.instructure.com/accounts/1)
+5. Once in the course, go to the 'People' tab, search the user you are trying to give points to and masquerade as that user
+6. Go to the assignments tab and find the assignment you need to give credit for (in this case it was "TODO: Complete Pre-Accelerator Survey")
+7. Click the button to launch the assignment and then open the inspector (right click, "inspect")
+8. Search for the state parameter in the HTML (make sure you have "elements" selected in the inspector and search in the <head> element dropdown - it is in a meta tag with the name state ex: `<meta name="state" content="...">`)
+9. Copy everything inside of the quotes after `content=`, this is the state parameter
+10. In your terminal, run the curl command from step 2 with the state parameter you just found
+
+<u>Links</u>:  [Help ticket in Slack](https://bebraven.slack.com/archives/G01LFG5B0TB/p1673879443770909)
+
+Additional info:  
+This example was for the pre-accelerator survey, but you would follow the same steps for granting points for the forms and post-accelerator survey assignments, but would just change the URL you're posting too.
+* for the forms assignment: `curl -d "state=put_the_state_param_value_here" -X POST https://platform.braven.org/form_submissions`
+* for the post-accelerator survey assignment: `curl -d "state=put_the_state_param_value_here" -X POST https://platform.braven.org/postaccelerator_survey_submissions`
+***
+
+**Add PAF Portal enrollment to a Canvas user**<br> 
+<u>Problem</u>: 
+<br><u>Solution</u>:  
+
+<u>Links</u>:  []()
+
+Additional info:  
+***
