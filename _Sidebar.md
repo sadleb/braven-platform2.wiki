@@ -6,6 +6,7 @@
 * [Braven Data Flow](Braven-Data-Flow)
 * [Google Docs Compendium](Google-Docs-Compendium)
 * [Tips & Tricks](Dev-Tips-&-Tricks)
+* [Help Tickets & Alerts](Solving-Help-Tickets-&-Alerts)
 
 # Salesforce
 * [SalesforceAPI](Salesforce#salesforceapi)
