@@ -23,8 +23,8 @@ This example was for the pre-accelerator survey, but you would follow the same s
 * for the post-accelerator survey assignment: `curl -d "state=put_the_state_param_value_here" -X POST https://platform.braven.org/postaccelerator_survey_submissions`
 ***
 
-**Add PAF Portal enrollment to a Canvas user**<br> 
-<u>Problem</u>: 
+**Add PAF Portal enrollment to a Canvas user and remove their PAF Portal user**<br> 
+<u>Problem</u>: Prior to Fall of 2021 we used a self-build Canvas (that was called Portal, now we use real Canvas and call it Platform although you will often times still here people calling it Portal, within code naming conventions we refer to it as Platform). We had MOUs (memorandums of understanding) with our University partners that legally required us to continue providing access to Portal materials to PAFs (Post-Accelerator Fellows) forever. We wanted to shut down the Portal so we didn't have to continue maintaining the code and resources that were not really being used, so we migrated all of the Portal PAFs over to Platform/Canvas. We made a new course in Canvas called "Pre-Fall 2021 Braven Accelerator PAFs" (https://braven.instructure.com/courses/409) and then created users in the Platform database and on Canvas using an SIS Import and added an enrollment for the new users in the course we created. There were some Portal PAF users that were already in Platform/Canvas, so when migrating them, if we found an already existed Platform user/Canvas Account, we just added the enrollment in the new course, otherwise we created the Canvas and Platform user and then enrolled them. When using an SIS Import you give all users SIS IDs, which act as unique identifiers on Canvas- for all PAF portal users we imported, we formatted their SIS IDs as "paf_portal_{salesforce_contact_ID}" (all of our Portal PAF users and current platform users have Salesforce contacts IDs since we've been using Salesforce from the start). All of our standard Platform users (post-Fall 2021) have their Canvas SIS IDs formatted as ....   The problem we've run int
 <br><u>Solution</u>:  
 
 <u>Links</u>:  []()
