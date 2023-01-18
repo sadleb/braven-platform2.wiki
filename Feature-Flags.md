@@ -37,7 +37,7 @@ If the codebase cannot find that flag, it will return false; which is why it is 
 To turn the flag ON, simply change the value from `0` to `100`. If you want to split the flow of users, use a number 0-100 for what percentage  should pass through the new functionality.
 
 ### After Stability
-Once the new feature is rolled out and has been proven to be reliable, write a new PR to remove the flag-wrapping and the old code. (See below.) Once that code has been deployed to production, you can safely delete the flag from Heroku config and your local environment.
+Once the new feature is rolled out and has been proven to be reliable, write a new PR to remove the flag-wrapping and the old code. (See below.) Once that code has been deployed to production, you can safely delete the flag from Heroku config and your local environment. [(Example PR)](https://github.com/bebraven/platform/pull/1279)
 
 ```
 def illuminate_room
