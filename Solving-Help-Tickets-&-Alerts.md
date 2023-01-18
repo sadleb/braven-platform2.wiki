@@ -15,7 +15,7 @@ This page is to help troubleshoot Halp tickets and Alerts in that come up in Sla
 9. Copy everything inside of the quotes after `content=`, this is the state parameter
 10. In your terminal, run the curl command from step 2 with the state parameter you just found
 
-<u>Links</u>:  [Help ticket in Slack](https://bebraven.slack.com/archives/G01LFG5B0TB/p1673879443770909)
+<u>Links</u>:  1) [Help ticket in Slack](https://bebraven.slack.com/archives/G01LFG5B0TB/p1673879443770909) 2) [Another help ticket in Slack](https://bebraven.slack.com/archives/C02H6RE7DB5/p1644250364090319)
 
 Additional info:  
 This example was for the pre-accelerator survey, but you would follow the same steps for granting points for the forms and post-accelerator survey assignments, but would just change the URL you're posting too.
