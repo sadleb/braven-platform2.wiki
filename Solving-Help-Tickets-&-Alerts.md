@@ -38,24 +38,25 @@ This example was for the pre-accelerator survey, but you would follow the same s
 > Old user:
 ![Screen Shot 2023-01-24 at 8 47 46 AM](https://user-images.githubusercontent.com/30561514/214356469-e4c02072-2993-4c4d-bcc8-5e7ab9cc034c.png)
 3. Now we need to create an SIS Import to add the "Pre-Fall 2021 Braven Accelerator PAFs" enrollment to the new Canvas User we just identified
-3. In Google Drive create a new Google Sheet
-4. Title the sheet enrollments.csv
-5. In the first row make the headers "course_id", "user_id", "role", "section_id", "status", "limit_section_privileges"
-6. In the second row, for course ID put "BVCourseID_90", for user_id put the SIS ID you just found on the new Canvas user, for role put "student", for section_id put "paf_default_section1", for status put "active" and for limit_section_privileges put "TRUE" - it should look like the image below:
-<img width="825" alt="Screen Shot 2023-01-17 at 1 37 08 PM" src="https://user-images.githubusercontent.com/30561514/214358255-bada2906-ea41-43b4-acce-7cd1720a12b9.png">
-7. Save your Google sheet as a CSV (file -> download -> comma separated values (.csv))
-8. Make sure you are logged in as a Canvas admin and go to SIS imports (https://braven.instructure.com/accounts/1/sis_import)
-9. Click "choose file" and select the file you just downloaded and make sure the import type dropdown is selected as "Instructure Formatted CSV..."
-10. It is very important that you DO NOT CHECK OFF either of the checkboxes below the import type dropwdown or it will delete all other enrollments for the course 
+4. In Google Drive create a new Google Sheet
+5. Title the sheet enrollments.csv
+6. In the first row make the headers "course_id", "user_id", "role", "section_id", "status", "limit_section_privileges"
+7. In the second row, for course ID put "BVCourseID_90", for user_id put the SIS ID you just found on the new Canvas user, for role put "student", for section_id put "paf_default_section1", for status put "active" and for limit_section_privileges put "TRUE" - it should look like the image below:
+<img width="825" alt="Screen Shot 2023-01-17 at 1 37 08 PM" src="https://user-images.githubusercontent.com/30561514/214364352-5ba9fd78-b9dc-4df8-98b9-944e618c5f70.png">
+
+8. Save your Google sheet as a CSV (file -> download -> comma separated values (.csv))
+9. Make sure you are logged in as a Canvas admin and go to SIS imports (https://braven.instructure.com/accounts/1/sis_import)
+10. Click "choose file" and select the file you just downloaded and make sure the import type dropdown is selected as "Instructure Formatted CSV..."
+11. It is very important that you DO NOT CHECK OFF either of the checkboxes below the import type dropwdown or it will delete all other enrollments for the course 
 ![Screen Shot 2023-01-24 at 9 07 00 AM](https://user-images.githubusercontent.com/30561514/214360315-d5674547-4953-4840-9eeb-5c43e626a76d.png)
-11. Then click process data
-12. After the import is complete, go back to the new Canvas user, refresh the page and make sure the enrollment in the PAF Portal course is there
+12. Then click process data
+13. After the import is complete, go back to the new Canvas user, refresh the page and make sure the enrollment in the PAF Portal course is there
 ![Screen Shot 2023-01-24 at 9 09 17 AM](https://user-images.githubusercontent.com/30561514/214360629-738da9df-51f0-4352-a032-9960377d9131.png)
-13. Go to the old user PAF Portal user in Canvas and get their Canvas user id out of the URL (https://braven.instructure.com/accounts/1/users/5307 --> canvas user ID here is 5307)
-14. Delete the user from our production platform database --> open the prod console and run `User.find_by(canvas_user_id: 5307).destroy!` 
-15. Delete the old user in Canvas --> looking at the old PAF Portal Canvas user page and click "Delete from Braven"
-![Screen Shot 2023-01-24 at 9 16 28 AM](https://user-images.githubusercontent.com/30561514/214363187-93d8b239-c2e5-4d85-b9cb-f464664e9ec1.png)
-16. On the next page click the button to confirm deleting the user
+14. Go to the old user PAF Portal user in Canvas and get their Canvas user id out of the URL (https://braven.instructure.com/accounts/1/users/5307 --> canvas user ID here is 5307)
+15. Delete the user from our production platform database --> open the prod console and run `User.find_by(canvas_user_id: 5307).destroy!` 
+16. Delete the old user in Canvas --> looking at the old PAF Portal Canvas user page and click "Delete from Braven"
+![Screen Shot 2023-01-24 at 9 16 28 AM](https://user-images.githubusercontent.com/30561514/214363476-c3c2f273-2ab4-4a56-b652-448af526513a.png)
+17. On the next page click the button to confirm deleting the user
 
 <u>Links</u>:  [Slack Ticket](https://bebraven.slack.com/archives/C01KRFYM4JG/p1673623278088269)
 
