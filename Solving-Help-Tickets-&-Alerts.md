@@ -30,10 +30,32 @@ This example was for the pre-accelerator survey, but you would follow the same s
 ### Add PAF Portal enrollment to a Canvas user and remove their PAF Portal user <a name="add-paf-portal-enrollment"/>
 <u>Problem</u>: Prior to Fall of 2021 we used a self-built Canvas (that was called Portal, we switched over to using actual Canvas and integrating our code through our codebase we call Platform, although you will often times still here people calling it Portal, within code naming conventions we refer to it as Platform). We had MOUs (memorandums of understanding) with our University partners that legally required us to continue providing access to Portal materials to PAFs (Post-Accelerator Fellows) forever. We wanted to shut down the Portal so we didn't have to continue maintaining the code and resources that were not really being used, so we migrated all of the Portal PAFs over to Platform/Canvas. We made a new course in Canvas called "Pre-Fall 2021 Braven Accelerator PAFs" (https://braven.instructure.com/courses/409 - this course does not ever get synced since it is not tied to a real Salesforce program, it just brings in all participants in SF programs that went on prior to the Fall 2021 semester) and then created new users in the Platform database and on Canvas for all of the PAF Portal users using an SIS Import. Then added an enrollment for the new users in the course we created with another SIS Import. When using an SIS Import you give all users SIS IDs, which act as unique identifiers on Canvas- for all PAF portal users we imported, we formatted their SIS IDs as "paf_portal_{salesforce_contact_ID}" (all of our Portal PAF users and current platform users have Salesforce contacts IDs since we've been using Salesforce from the start). All of our standard Platform users (post-Fall 2021) have their Canvas SIS IDs formatted as "BVUserId_{platform user id}_SFContactId_{salesforce contact id}". There were some Portal PAF users that were already in Platform/Canvas, so when migrating them, if we found an already existed Platform user/Canvas Account, we just added the enrollment in the new course, otherwise we created the Canvas and Platform user and then enrolled them. The problem we've run into is that the majority Portal PAFs we migrated over that didn't already have a Canvas User got a new Canvas user created with the paf_portal... SIS ID. Some of these users are now having a Canvas user created for them in addition to their PAF Portal user we brought over because they may be returning to Braven as an LC or TA. We did not account for this when migrating and we don't want to have one person with two separate Canvas users, we want them to have one Canvas user that has all of their enrollments (their PAF Portal course and whatever other courses they are enrolled in). 
 <br><u>Solution</u>:  
-1. Create SIS Import in proper formatting to add the "Pre-Fall 2021 Braven Accelerator PAFs" enrollment to the new Canvas User that was created for the Portal PAF
-2. 
-3. upload
-4. Delete the PAF Portal user in platform db and in Canvas
+1. Open up the two Canvas users that the person has (you can find the users by logging into Canvas as an admin and searching their name here https://braven.instructure.com/accounts/1/users)
+2. Open the two users and figure out which one is the new user by looking at their SIS Ids- their SIS ID is located under their "Login Information" and the new user will be the Canvas user with their SIS ID formatted as "BVUserId_{platform user id}_SFContactId_{salesforce contact id}"
+> New user: 
+![Screen Shot 2023-01-24 at 8 49 31 AM](https://user-images.githubusercontent.com/30561514/214356446-909b10c9-764f-49a3-953a-fe4a3a56aa2f.png)
+
+> Old user:
+![Screen Shot 2023-01-24 at 8 47 46 AM](https://user-images.githubusercontent.com/30561514/214356469-e4c02072-2993-4c4d-bcc8-5e7ab9cc034c.png)
+3. Now we need to create an SIS Import to add the "Pre-Fall 2021 Braven Accelerator PAFs" enrollment to the new Canvas User we just identified
+3. In Google Drive create a new Google Sheet
+4. Title the sheet enrollments.csv
+5. In the first row make the headers "course_id", "user_id", "role", "section_id", "status", "limit_section_privileges"
+6. In the second row, for course ID put "BVCourseID_90", for user_id put the SIS ID you just found on the new Canvas user, for role put "student", for section_id put "paf_default_section1", for status put "active" and for limit_section_privileges put "TRUE" - it should look like the image below:
+<img width="825" alt="Screen Shot 2023-01-17 at 1 37 08 PM" src="https://user-images.githubusercontent.com/30561514/214358255-bada2906-ea41-43b4-acce-7cd1720a12b9.png">
+7. Save your Google sheet as a CSV (file -> download -> comma separated values (.csv))
+8. Make sure you are logged in as a Canvas admin and go to SIS imports (https://braven.instructure.com/accounts/1/sis_import)
+9. Click "choose file" and select the file you just downloaded and make sure the import type dropdown is selected as "Instructure Formatted CSV..."
+10. It is very important that you DO NOT CHECK OFF either of the checkboxes below the import type dropwdown or it will delete all other enrollments for the course 
+![Screen Shot 2023-01-24 at 9 07 00 AM](https://user-images.githubusercontent.com/30561514/214360315-d5674547-4953-4840-9eeb-5c43e626a76d.png)
+11. Then click process data
+12. After the import is complete, go back to the new Canvas user, refresh the page and make sure the enrollment in the PAF Portal course is there
+![Screen Shot 2023-01-24 at 9 09 17 AM](https://user-images.githubusercontent.com/30561514/214360629-738da9df-51f0-4352-a032-9960377d9131.png)
+13. Go to the old user PAF Portal user in Canvas and get their Canvas user id out of the URL (https://braven.instructure.com/accounts/1/users/5307 --> canvas user ID here is 5307)
+14. Delete the user from our production platform database --> open the prod console and run `User.find_by(canvas_user_id: 5307).destroy!` 
+15. Delete the old user in Canvas --> looking at the old PAF Portal Canvas user page and click "Delete from Braven"
+![Screen Shot 2023-01-24 at 9 16 28 AM](https://user-images.githubusercontent.com/30561514/214363187-93d8b239-c2e5-4d85-b9cb-f464664e9ec1.png)
+16. On the next page click the button to confirm deleting the user
 
 <u>Links</u>:  [Slack Ticket](https://bebraven.slack.com/archives/C01KRFYM4JG/p1673623278088269)
 
