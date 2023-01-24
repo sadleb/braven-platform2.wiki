@@ -39,11 +39,24 @@ This example was for the pre-accelerator survey, but you would follow the same s
 
 ***
 ###  Looking up request IDs in Honeycomb <a name="request-id-lookup"/>
-<u>Problem</u>: ... 
+<u>Problem</u>: When users hit error messages on Platform it typically shows them an error page with a request id and the path they were hitting. We can use the request ID to look up what the error was. Sometimes when we search using the request.id nothing comes up, in which case we can try some other methods to search the error the user was having. 
 <br><u>Solution</u>:  
-1. 
+1. Get the request.id from the help ticket and go to [Honeycomb](https://ui.honeycomb.io/braven/datasets/platform.braven.org)
+2. Make sure you are searching production Honeycomb (in the top left corner, the dropdown should have "platform.braven.org" selected)
+![Screen Shot 2023-01-24 at 7 06 26 AM](https://user-images.githubusercontent.com/30561514/214330465-e6f3d299-d1d2-4c21-b74a-0dd5aa7300b1.png)
+3. In the WHERE box, search `request.id = your_request_id_here`, then click "Run Query"
+4. If no results come back, I usually start by making sure the dropdown in the top right corner is set to the timespan I want to search - it defaults to "Last 2 hours" so I'll usually changes this to "Last 24 hours" or "Last 7 days" depending on how long ago the request was made and then search again
+5.  If no results come back still, sometimes I will type out the request.id in the WHERE box instead of copying and pasting (you don't need to add the dashes, but it's OK if you do)
+6. After typing out the request.id, if I still do see any results I will try searching another way
+7. In the WHERE box I will try searching `app.user.email = email_of_user_with_error` and `error exists`
+8. If nothing comes back for this, I try searching with just a `app.user.email = email_of_user_with_error` and set the search window to "Last 7 days"
+9. If nothing comes back for that I will search the user's name in the [Platform Admin Dashboard](https://platform.braven.org/) and make sure I am using their correct email
+10. Once I know I'm searching with the right email in the 'WHERE' area I will search using the email and the path (if the path was provided in the help ticket) by searching `app.user.email = email_of_user_with_error` and `request.path = request_path_given`
+11. Once the results come back for any of steps 8-10, on the left hand side in Honeycomb where you can search for specific fields, I will search error and then check `error` and `error_detail` to see what the errors might have been for this user
+12. If you don't have the option to check `error` or `error_detail` then this persons errors weren't coming through, sometimes this is a result of their session somehow being invalidated and the best option is for the user to log out by going to 'https://platform.braven.org/cas/logout' and then logging back in and trying to do whatever they were doing previously again
+<img width="363" alt="Screen Shot 2023-01-24 at 7 42 18 AM" src="https://user-images.githubusercontent.com/30561514/214339314-f933c01f-a901-466c-bb87-aa87d7ae9584.png">
 
-<u>Links</u>:  []()
+<u>Links</u>:  [Slack Ticket](https://bebraven.slack.com/archives/C01KRFYM4JG/p1674528095335899)
 
 ***
 ###  <a name=""/>
