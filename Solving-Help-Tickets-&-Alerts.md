@@ -3,6 +3,7 @@ This page is to help troubleshoot Halp tickets and Alerts in that come up in Sla
 ##### Table of Contents  
 * [Manually Giving points / full credit for surveys and forms in Canvas](#give-survey-form-points)  
 * [Add PAF Portal enrollment to a Canvas user and remove their PAF Portal user](#add-paf-portal-enrollment)  
+* [Looking up request IDs in Honeycomb](#request-id-lookup)
 
 ***
 ### Manually giving points for surveys and forms when they aren't awarded in Canvas <a name="give-survey-form-points"/>
@@ -37,3 +38,17 @@ This example was for the pre-accelerator survey, but you would follow the same s
 <u>Links</u>:  [Slack Ticket](https://bebraven.slack.com/archives/C01KRFYM4JG/p1673623278088269)
 
 ***
+###  Looking up request IDs in Honeycomb <a name="request-id-lookup"/>
+<u>Problem</u>: ... 
+<br><u>Solution</u>:  
+1. 
+
+<u>Links</u>:  []()
+
+***
+###  <a name=""/>
+<u>Problem</u>: ... 
+<br><u>Solution</u>:  
+1. 
+
+<u>Links</u>:  []()
