@@ -10,7 +10,7 @@ This page is to help troubleshoot Halp tickets and Alerts in that come up in Sla
 <u>Problem</u>: Student submitted their post-accelerator survey, but did not receive credit - we could see in FormAssembly it had in fact been submitted. We have also had to do this before when someone was excused from needing to do a survey. 
 <br><u>Solution</u>:  
 1. We need to mimick submitted the pre-accelerator survey without the fellow actually doing it
-2. To do so, we will give the student credit with the curl command `curl -d "state=put_the_state_param_value_here" -X POST https://platform.braven.org/preaccelerator_survey_submissions`
+2. To do so, we will give the student credit with the curl command `curl -d "state=put_the_state_param_value_here" -X POST https://platform.braven.org/preaccelerator_survey_submissions` (**the URL changes based on what you are submitting for, check their curl command below in 'additional info' for submitting for forms or post-accelerator survey**)
 3. Before we can run the curl command we need to get find the state parameter
 4. Go to the student's course in Canvas (you can search the course at https://braven.instructure.com/accounts/1)
 5. Once in the course, go to the 'People' tab, search the user you are trying to give points to and masquerade as that user
