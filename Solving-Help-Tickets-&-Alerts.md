@@ -8,7 +8,7 @@ This page is to help troubleshoot Halp tickets and Alerts in that come up in Sla
 ***
 ### Manually giving points for surveys and forms when they aren't awarded in Canvas <a name="give-survey-form-points"/>
 <u>Problem</u>: Student submitted their post-accelerator survey, but did not receive credit - we could see in FormAssembly it had in fact been submitted. We have also had to do this before when someone was excused from needing to do a survey. 
-<br><u>Solution</u>:  
+<br/><u>Solution</u>:  
 1. We need to mimick submitted the pre-accelerator survey without the fellow actually doing it
 2. To do so, we will give the student credit with the curl command `curl -d "state=put_the_state_param_value_here" -X POST https://platform.braven.org/preaccelerator_survey_submissions` (**the URL changes based on what you are submitting for, check their curl command below in 'additional info' for submitting for forms or post-accelerator survey**)
 3. Before we can run the curl command we need to get find the state parameter
@@ -19,7 +19,8 @@ This page is to help troubleshoot Halp tickets and Alerts in that come up in Sla
 8. Search for the state parameter in the HTML (make sure you have "elements" selected in the inspector and search in the <head> element dropdown - it is in a meta tag with the name state ex: `<meta name="state" content="...">`)
 9. Copy everything inside of the quotes after `content=`, this is the state parameter
 10. In your terminal, run the curl command from step 2 with the state parameter you just found
-
+<br/><u>Semi-automated solution</u>
+See lib/developer_support.rb `#get_canvas_submission_workflow_state` and `#submit_preaccelerator_survey`. These methods require an lti launch.
 <u>Links</u>:  1) [Help ticket in Slack](https://bebraven.slack.com/archives/G01LFG5B0TB/p1673879443770909) 2) [Another help ticket in Slack](https://bebraven.slack.com/archives/C02H6RE7DB5/p1644250364090319)
 
 Additional info:  
