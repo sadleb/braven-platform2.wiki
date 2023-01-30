@@ -21,7 +21,7 @@ This page is to help troubleshoot Halp tickets and Alerts in that come up in Sla
 10. In your terminal, run the curl command from step 2 with the state parameter you just found
 
 <br/><u>Semi-automated solution</u><br/>
-See lib/developer_support.rb `#get_canvas_submission_workflow_state` and `#submit_preaccelerator_survey`. These methods require an lti launch.
+See `lib/developer_support.rb` `.get_canvas_submission_workflow_state` and `.submit_preaccelerator_survey`. These methods require an lti launch.
 
 <u>Links</u>:  1) [Help ticket in Slack](https://bebraven.slack.com/archives/G01LFG5B0TB/p1673879443770909) 2) [Another help ticket in Slack](https://bebraven.slack.com/archives/C02H6RE7DB5/p1644250364090319)
 
