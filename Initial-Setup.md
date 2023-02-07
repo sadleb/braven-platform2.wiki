@@ -53,7 +53,7 @@ up. It will also install all the necessary Ruby gems and JavaScript libraries th
 
 10. Now create the needed databases:
 
-        docker-compose run platformweb bundle run rake db:create db:schema:load db:dummies
+        docker-compose run platformweb bundle exec rake db:create db:schema:load db:dummies
 
 11. We've configured Docker to run our Rails app on port 3020, so go to http://platformweb:3020 in your favorite browser. If
 everything's working correctly, you should be brought to the app's homepage.
